@@ -21,7 +21,7 @@ exhaustive enumeration gives:
 | 4 | 6 | 4 | 1 | 0.5000 |
 | 5 | 10 | 4 | 3 | 0.3578 |
 | 6 | 15 | 5 | 5 | 0.3402 |
-| 7 | 21 | 9 | 6 | 0.4861 |
+| 7 | 21 | 9 | 6 | 0.4860 |
 
 These values are finite data only. Their normalized values fluctuate substantially at these orders, so they do not by themselves indicate whether the limit exists.
 
