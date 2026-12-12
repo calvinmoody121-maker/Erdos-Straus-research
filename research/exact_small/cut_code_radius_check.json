@@ -1,0 +1,44 @@
+[
+  {
+    "n": 2,
+    "edges": 1,
+    "cut_code_cosets": 1,
+    "covering_radius": 0,
+    "F": 1
+  },
+  {
+    "n": 3,
+    "edges": 3,
+    "cut_code_cosets": 2,
+    "covering_radius": 0,
+    "F": 3
+  },
+  {
+    "n": 4,
+    "edges": 6,
+    "cut_code_cosets": 8,
+    "covering_radius": 1,
+    "F": 4
+  },
+  {
+    "n": 5,
+    "edges": 10,
+    "cut_code_cosets": 64,
+    "covering_radius": 3,
+    "F": 4
+  },
+  {
+    "n": 6,
+    "edges": 15,
+    "cut_code_cosets": 1024,
+    "covering_radius": 5,
+    "F": 5
+  },
+  {
+    "n": 7,
+    "edges": 21,
+    "cut_code_cosets": 32768,
+    "covering_radius": 6,
+    "F": 9
+  }
+]

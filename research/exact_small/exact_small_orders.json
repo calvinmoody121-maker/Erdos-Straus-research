@@ -1,0 +1,249 @@
+[
+  {
+    "n": 2,
+    "edges": 1,
+    "representatives": 1,
+    "F": 1,
+    "antipodal_cut_covering_radius": 0,
+    "witness_sign_matrix": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "n": 3,
+    "edges": 3,
+    "representatives": 2,
+    "F": 3,
+    "antipodal_cut_covering_radius": 0,
+    "witness_sign_matrix": [
+      [
+        0,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        -1
+      ],
+      [
+        1,
+        -1,
+        0
+      ]
+    ]
+  },
+  {
+    "n": 4,
+    "edges": 6,
+    "representatives": 8,
+    "F": 4,
+    "antipodal_cut_covering_radius": 1,
+    "witness_sign_matrix": [
+      [
+        0,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        -1
+      ],
+      [
+        1,
+        1,
+        0,
+        -1
+      ],
+      [
+        1,
+        -1,
+        -1,
+        0
+      ]
+    ]
+  },
+  {
+    "n": 5,
+    "edges": 10,
+    "representatives": 64,
+    "F": 4,
+    "antipodal_cut_covering_radius": 3,
+    "witness_sign_matrix": [
+      [
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        -1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        1,
+        0,
+        -1
+      ],
+      [
+        1,
+        1,
+        -1,
+        -1,
+        0
+      ]
+    ]
+  },
+  {
+    "n": 6,
+    "edges": 15,
+    "representatives": 1024,
+    "F": 5,
+    "antipodal_cut_covering_radius": 5,
+    "witness_sign_matrix": [
+      [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        -1,
+        -1,
+        1,
+        1
+      ],
+      [
+        1,
+        -1,
+        0,
+        1,
+        -1,
+        1
+      ],
+      [
+        1,
+        -1,
+        1,
+        0,
+        1,
+        -1
+      ],
+      [
+        1,
+        1,
+        -1,
+        1,
+        0,
+        -1
+      ],
+      [
+        1,
+        1,
+        1,
+        -1,
+        -1,
+        0
+      ]
+    ]
+  },
+  {
+    "n": 7,
+    "edges": 21,
+    "representatives": 32768,
+    "F": 9,
+    "antipodal_cut_covering_radius": 6,
+    "witness_sign_matrix": [
+      [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        0,
+        1,
+        1,
+        -1,
+        -1,
+        1
+      ],
+      [
+        1,
+        1,
+        0,
+        1,
+        -1,
+        1,
+        -1
+      ],
+      [
+        1,
+        1,
+        1,
+        0,
+        1,
+        -1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        -1,
+        1,
+        0,
+        -1,
+        -1
+      ],
+      [
+        1,
+        -1,
+        1,
+        -1,
+        -1,
+        0,
+        -1
+      ],
+      [
+        1,
+        1,
+        -1,
+        -1,
+        -1,
+        -1,
+        0
+      ]
+    ]
+  }
+]
