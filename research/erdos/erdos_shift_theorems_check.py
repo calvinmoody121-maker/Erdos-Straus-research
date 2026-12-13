@@ -4,10 +4,10 @@
 For every residual prime p below the limit, compare each theorem's prediction
 with the direct divisor criterion (Lemma 1, via shift_solution):
 
-  Theorem 1 (shift 1): succeeds iff p = 3, 5, 6 (mod 7) or (p+7)/4 has a
-      prime factor q = 3, 5, 6 (mod 7).
-  Theorem 2 (shift 3): succeeds iff p = 2, 3 (mod 5) or (p+15)/4 has a prime
-      factor q with Jacobi symbol (q/15) = -1, i.e. q = 7, 11, 13, 14 (mod 15).
+  Theorem 1 (shift 1): succeeds iff (p+7)/4 has a prime factor
+      q = 3, 5, 6 (mod 7).
+  Theorem 2 (shift 3): succeeds iff (p+15)/4 has a prime factor q with
+      Jacobi symbol (q/15) = -1, i.e. q = 7, 11, 13, 14 (mod 15).
   Corollary: if p is not 1, 121, 169, 289, 361, 529 (mod 840), some shift
       s <= 3 succeeds.
 
@@ -40,14 +40,14 @@ def main() -> None:
         residual += 1
 
         f1 = factorint((p + 7) // 4)
-        predicted1 = p % 7 in (3, 5, 6) or any(q % 7 in (3, 5, 6) for q in f1)
+        predicted1 = any(q % 7 in (3, 5, 6) for q in f1)
         actual1 = shift_solution(p, 1, f1) is not None
         fail1 += not actual1
         if predicted1 != actual1:
             mismatches["theorem_1"].append(p)
 
         f3 = factorint((p + 15) // 4)
-        predicted3 = p % 5 in (2, 3) or any(q % 15 in (7, 11, 13, 14) for q in f3)
+        predicted3 = any(q % 15 in (7, 11, 13, 14) for q in f3)
         actual3 = shift_solution(p, 3, f3) is not None
         fail3 += not actual3
         if predicted3 != actual3:

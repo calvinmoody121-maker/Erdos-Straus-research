@@ -1,0 +1,64 @@
+{
+  "limit": 100000000,
+  "brute_force_below": 1000000,
+  "residual_primes": 289372,
+  "shift_2_outcomes": {
+    "succeeds": 200801,
+    "b": 12351,
+    "a": 76220
+  },
+  "shift_2_failures": 88571,
+  "outcome_by_p_mod_11": {
+    "1:a": 15232,
+    "1:b": 1767,
+    "1:succeeds": 15050,
+    "2:b": 5334,
+    "2:succeeds": 26904,
+    "3:a": 15294,
+    "3:succeeds": 16812,
+    "4:a": 15140,
+    "4:succeeds": 16849,
+    "5:a": 15296,
+    "5:succeeds": 16736,
+    "6:b": 5250,
+    "6:succeeds": 27078,
+    "7:succeeds": 32168,
+    "9:a": 15258,
+    "9:succeeds": 16871,
+    "10:succeeds": 32333
+  },
+  "first_case_b_example_by_p_mod_11": {
+    "1": {
+      "p": 19801,
+      "x": 4953,
+      "factors": {
+        "3": 1,
+        "13": 1,
+        "127": 1
+      }
+    },
+    "2": {
+      "p": 1201,
+      "x": 303,
+      "factors": {
+        "3": 1,
+        "101": 1
+      }
+    },
+    "6": {
+      "p": 193,
+      "x": 51,
+      "factors": {
+        "3": 1,
+        "17": 1
+      }
+    }
+  },
+  "mismatches": {
+    "theorem_3": [],
+    "structure": [],
+    "corollary": [],
+    "brute_force": []
+  },
+  "runtime_seconds": 47.8
+}

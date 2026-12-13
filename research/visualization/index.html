@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Erdős–Straus: proof map and residual primes (3D)</title>
+<meta name="claude:search" content="An interactive 3D map of a number theory research project on the Erdős–Straus conjecture, 4/n = 1/x + 1/y + 1/z. One view is a rotatable graph of statements coloured by status (known, proved, open, conditional) with clickable details and citations; the other is a 3D scatter plot of about 36,000 residual primes by size and minimal shift. Similar to a proof dependency graph or knowledge map.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<!-- Residual-prime data, written by make_data.py. A classic local script works from file://. -->
+<script src="data.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+<style>
+  :root {
+    color-scheme: light;
+    --surface: #ffffff;
+    --surface-2: #f5f5f4;
+    --border: #dcdcda;
+    --text: #191919;
+    --text-2: #5c5c5c;
+    --link: #1757ac;
+    /* status palette: validated (dataviz validate_palette.js, light, all pairs) + neutral grey;
+       every status also has its own shape and a text label, never colour alone */
+    --st-known: #257de0;
+    --st-reviewed: #008a17;
+    --st-unreviewed: #f2a600;
+    --st-computed: #b8338a;
+    --st-open: #ec4647;
+    --st-unverified: #8a8a8a;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--surface); color: var(--text);
+    font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { display: flex; flex-direction: column; }
+  header { padding: 12px 18px 8px; border-bottom: 1px solid var(--border); }
+  header h1 { font-size: 18px; margin: 0 0 4px; }
+  header p { margin: 2px 0; max-width: 1100px; }
+  header .how { color: var(--text-2); font-size: 13px; }
+  .tabs { display: flex; gap: 6px; margin-top: 8px; }
+  .tabs button { font: inherit; padding: 6px 14px; border: 1px solid var(--border); background: var(--surface-2);
+    border-radius: 6px 6px 0 0; cursor: pointer; color: var(--text); }
+  .tabs button[aria-selected="true"] { background: var(--surface); border-bottom-color: var(--surface); font-weight: 600;
+    box-shadow: inset 0 3px 0 var(--link); }
+  main { flex: 1; display: flex; min-height: 0; }
+  #stage { position: relative; flex: 1; min-width: 0; overflow: hidden; background: #fbfbfa; }
+  #stage canvas { display: block; }
+  .overlay { position: absolute; inset: 0; pointer-events: none; }
+  aside { width: 400px; max-width: 45vw; border-left: 1px solid var(--border); overflow-y: auto; padding: 14px 16px; }
+  aside h2 { font-size: 17px; margin: 0 0 6px; }
+  aside h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); margin: 16px 0 6px; }
+  aside .stmt { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; overflow-x: auto; }
+  aside .notes { margin-top: 8px; }
+  aside ul { padding-left: 18px; margin: 4px 0; }
+  aside li { margin: 2px 0; }
+  a { color: var(--link); }
+  .linklike { background: none; border: none; padding: 0; color: var(--link); text-decoration: underline; cursor: pointer; font: inherit; text-align: left; }
+  .btn { font: inherit; padding: 5px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-2); cursor: pointer; color: var(--text); }
+  .btn.primary { background: var(--link); color: #fff; border-color: var(--link); }
+  .statusline { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+  .legend { position: absolute; left: 8px; right: 8px; bottom: 8px; background: rgba(255,255,255,.95); border: 1px solid var(--border);
+    border-radius: 8px; padding: 4px 10px; font-size: 11px; pointer-events: auto; display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; row-gap: 2px; }
+  .legend .row { display: inline-flex; align-items: center; gap: 5px; }
+  .legend .ttl { font-weight: 600; }
+  .legend .br { flex-basis: 100%; height: 0; }
+  .toolbar { position: absolute; right: 10px; top: 10px; display: flex; gap: 6px; pointer-events: auto; }
+  .nlabel { pointer-events: auto; cursor: pointer; background: rgba(255,255,255,.9); border: 1px solid var(--border);
+    border-radius: 5px; padding: 2px 6px; font-size: 11.5px; line-height: 1.2; max-width: 150px; text-align: center; color: var(--text); }
+  .nlabel .st { white-space: nowrap; }
+  .nlabel .st { font-size: 10.5px; color: var(--text-2); display: inline-flex; align-items: center; gap: 3px; }
+  .nlabel.sel { border-color: var(--text); box-shadow: 0 0 0 2px var(--text); }
+  .nlabel.dim { opacity: .35; }
+  .elabel { font-size: 10.5px; color: var(--text); background: rgba(255,255,255,.88); padding: 0 4px; border-radius: 3px; white-space: nowrap; }
+  .axlabel { font-size: 11px; color: var(--text-2); white-space: nowrap; }
+  .axtitle { font-size: 12.5px; font-weight: 600; color: var(--text); white-space: nowrap; }
+  .grplabel { font-size: 11.5px; font-weight: 600; color: var(--text); white-space: nowrap; background: rgba(255,255,255,.85); padding: 0 4px; border-radius: 3px; }
+  .rlabel { pointer-events: auto; cursor: pointer; font-size: 11.5px; font-weight: 600; background: #fff; border: 1.5px solid #191919;
+    border-radius: 4px; padding: 1px 5px; white-space: nowrap; }
+  #tooltip { position: absolute; pointer-events: none; background: #fff; border: 1px solid #999; border-radius: 6px; padding: 6px 9px;
+    font-size: 12.5px; box-shadow: 0 2px 8px rgba(0,0,0,.15); display: none; max-width: 460px; z-index: 5; }
+  #tooltip .katex { font-size: 1.02em; }
+  #fail { display: none; position: absolute; inset: 40px; background: #fff3f3; border: 1px solid #ec4647; padding: 16px; border-radius: 8px; z-index: 9; }
+  table.small { border-collapse: collapse; font-size: 12.5px; }
+  table.small td, table.small th { padding: 2px 8px 2px 0; text-align: left; vertical-align: top; }
+  .muted { color: var(--text-2); }
+  .swatch { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid #333; }
+  select { font: inherit; padding: 3px 6px; }
+  .sr { position: absolute; left: -9999px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Erdős–Straus conjecture: how the pieces fit</h1>
+  <p><b>The problem.</b> For every integer <i>n</i>&nbsp;&gt;&nbsp;2, can 4/<i>n</i> be written as 1/<i>x</i>&nbsp;+&nbsp;1/<i>y</i>&nbsp;+&nbsp;1/<i>z</i> with distinct positive integers <i>x</i>&nbsp;&lt;&nbsp;<i>y</i>&nbsp;&lt;&nbsp;<i>z</i>? This is open; it has been checked by computer for all <i>n</i>&nbsp;≤&nbsp;10<sup>18</sup>.</p>
+  <p class="how"><b>How to read this.</b> <b>1 · Proof map:</b> each shape is one statement, from the full conjecture (top) down to the cases still open; colour <i>and</i> shape give its status (legend at the bottom), and an arrow A&nbsp;→&nbsp;B reads “A reduces to / implies / uses / checks B”. Click a statement for its exact wording, source and section of <code>erdos_straus.md</code>. <b>2 · Residual primes:</b> one dot per prime the simple construction misses (<span id="npts">…</span> below <span id="plim">…</span>): right = larger <i>p</i>, up = shift needed, depth = (<i>p</i> mod 5, <i>p</i> mod 7). Drag to rotate, scroll to zoom, right-drag to pan.</p>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="tab-map" aria-selected="true">1 · Proof map</button>
+    <button role="tab" id="tab-scatter" aria-selected="false">2 · Residual primes</button>
+  </div>
+</header>
+<main>
+  <div id="stage">
+    <div id="overlay-map" class="overlay"></div>
+    <div id="overlay-scatter" class="overlay" style="display:none"></div>
+    <div id="legend-map" class="legend"></div>
+    <div id="legend-scatter" class="legend" style="display:none"></div>
+    <div class="toolbar"><button class="btn" id="reset">Reset view</button><button class="btn" id="toggle-labels">Hide labels</button></div>
+    <div id="tooltip"></div>
+    <div id="fail"><b>The 3D view could not start.</b> <span id="fail-msg"></span><br>
+      This page loads three.js and KaTeX from cdn.jsdelivr.net, so it needs an internet connection and a browser with WebGL.
+      The statement list in the side panel still works without 3D.</div>
+  </div>
+  <aside id="panel" aria-live="polite"></aside>
+</main>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+/* =====================================================================================
+   PROOF-MAP DATA — edit here to update the map. Source of truth: ../erdos_straus.md.
+   - STATUS: the status categories (colour + shape + text label; never colour alone).
+   - NODES:  one entry per statement. `status` must be a key of STATUS.
+             `pos` is [x, y, z]; y is the depth layer (top = the full conjecture).
+             `stmt` / `notes` may contain KaTeX ($...$ inline, $$...$$ display) and simple HTML.
+             `section` is the anchor in ../erdos_straus.md (GitHub-style heading slug).
+             `scatter` (optional) is a filter key for view 2 (see FILTERS below).
+   - EDGES:  [from, to, type, label]. Read "from → to". Types are in EDGE_TYPES.
+   Typical updates: when a statement is reviewed, change its status 'unreviewed' → 'reviewed'
+   (still unreviewed: 'resform'; 'cor3' stays 'conditional' while it rests on the FHRSS preprint).
+   Status as of erdos_straus.md "Review status and credit (2026-12-13)", including the second referee report
+   (review/review_theorem3_lemma3_theorem4.md).
+   ===================================================================================== */
+const STATUS = {
+  known:       { label: 'Known (published)',               color: '#257de0', shape: 'sphere' },
+  rederived:   { label: 'Known – also re-derived here',    color: '#257de0', shape: 'belted' },
+  reviewed:    { label: 'Proved here – reviewed',          color: '#008a17', shape: 'cube' },
+  unreviewed:  { label: 'Proved here – unreviewed',        color: '#f2a600', shape: 'octahedron' },
+  conditional: { label: 'Conditional (on a cited result)', color: '#17becf', shape: 'capsule' },
+  computed:    { label: 'Computed (finite)',               color: '#b8338a', shape: 'drum' },
+  open:        { label: 'Open',                            color: '#ec4647', shape: 'ring' },
+  unverified:  { label: 'Unverified claim',                color: '#8a8a8a', shape: 'cone' },
+};
+
+const MD = '../erdos_straus.md';
+const LIT = '../literature_connections.md';
+const DAHAN_A = ['B. Dahan, arXiv:2608.24035 (v1 Aug 2026, v2 Nov 2026; numbering of v2), not peer reviewed', 'https://arxiv.org/abs/2608.24035'];
+const DAHAN_B = ['B. Dahan, arXiv:2611.08717 (Nov 2026), not peer reviewed', 'https://arxiv.org/abs/2611.08717'];
+const JIANG = ['X. Jiang, arXiv:2609.09204 v1 (Sep 2026), withdrawn in v2 for "some errors"', 'https://arxiv.org/abs/2609.09204v1'];
+const THIS = ['This project (erdos_straus.md)', null];
+const NODES = [
+  // ---------------- top: the problem, the claimed proof, the finite verification ----------------
+  { id: 'conj', label: 'Erdős–Straus conjecture (all n > 2)', status: 'open', pos: [0, 15, 0], size: 1.5,
+    stmt: String.raw`For every integer $n>2$ there are distinct positive integers $x<y<z$ with $$\frac4n=\frac1x+\frac1y+\frac1z.$$`,
+    notes: String.raw`Listed as open on Erdős Problem #242 (checked 2026-12-12). A finite check does not establish the universal statement.`,
+    source: [['T. F. Bloom, Erdős Problem #242', 'https://www.erdosproblems.com/forum/thread/242']],
+    section: 'statement-and-status' },
+  { id: 'verify', label: 'Verified for all n ≤ 10¹⁸', status: 'computed', pos: [-12, 15, -4],
+    stmt: String.raw`The conjecture holds for every $n\le10^{18}$ (finite computer verification).`,
+    notes: String.raw`Reported on Erdős Problem #242, citing a 2025 preprint (not peer reviewed) that extended Salez's 2014 verification up to $10^{17}$. A finite check does not prove the conjecture.`,
+    source: [['Mihnea & Bogdan, arXiv:2509.00128 (2025), not peer reviewed', 'https://arxiv.org/abs/2509.00128'],
+             ['S. E. Salez, arXiv:1406.6307 (2014), to 10^17', 'https://arxiv.org/abs/1406.6307']],
+    section: 'statement-and-status' },
+  { id: 'claim', label: 'Claimed proof (Bradford, Feb 2026)', status: 'unverified', pos: [12, 15, -4],
+    stmt: String.raw`A proof of the full conjecture was claimed in February 2026.`,
+    notes: String.raw`It has not been verified, and the problem is still listed as open. Nothing else on this map relies on it.<br><br>
+      From literature_connections.md: the explicit identities are correct algebra, but everything rests on the final claim that the listed classes form a <b>covering system</b> of all primes $p\equiv1\pmod4$, which is <b>asserted, not proved</b>. Moreover <b>no finite subfamily can cover</b>: none of its classes contains $1$, so the infinitely many primes $p\equiv1$ modulo the lcm of the moduli are missed (Dirichlet). This is the familiar obstruction that covered classes are never squares (Yamamoto Thm 2; Elsholtz–Tao Prop 1.6; Bello-Hernández et al. Thm 8). That finite-subfamily argument is proved in literature_connections.md and is unreviewed. Computed: the families do work for every residual prime below $2\cdot10^5$, so the gap is a missing proof, not a numerical failure.`,
+    source: [['K. Bradford, “A solution to the Straus–Erdős conjecture”, arXiv:2602.11774 (v1 only)', 'https://arxiv.org/abs/2602.11774'],
+             ['literature_connections.md, “The 2026 claimed proof”', LIT + '#the-2026-claimed-proof']],
+    section: 'statement-and-status' },
+  // ---------------- reductions ----------------
+  { id: 'primes', label: 'Reduce to prime n', status: 'known', pos: [0, 10, 0],
+    stmt: String.raw`It suffices to prove the conjecture for prime $n$, together with $n=4$, where $\frac44=\frac12+\frac13+\frac16$.`,
+    notes: String.raw`Noted on the Erdős Problem #242 page. Every $n>2$ is divisible by $4$ or by an odd prime, and a representation of $4/d$ scales to one of $4/(dk)$.`,
+    source: [['T. F. Bloom, Erdős Problem #242', 'https://www.erdosproblems.com/forum/thread/242']],
+    section: 'consequences-and-limits' },
+  { id: 'mordell', label: "Mordell's 840 classes", status: 'known', pos: [-16, 5, -2], scatter: 'mordell',
+    stmt: String.raw`The conjecture holds unless $n\equiv1,\,121,\,169,\,289,\,361,\text{ or }529\pmod{840}$.`,
+    notes: String.raw`Classical polynomial identities handle every class modulo $840$ except these six. Schinzel's theorem says polynomial identities cannot solve the equation on a residue class of squares. Every residual prime is $1\pmod{24}$, consistent with these classes; modulo $(5,7)$ the six classes are exactly the six pairs of quadratic residues.`,
+    source: [['L. J. Mordell, Diophantine Equations, Academic Press, 1969', null],
+             ['Discussed in Elsholtz & Tao, arXiv:1107.1010', 'https://arxiv.org/abs/1107.1010']],
+    section: 'consequences-and-limits' },
+  { id: 'p3', label: 'p ≡ 3 (mod 4)', status: 'known', pos: [-7, 5, 0],
+    stmt: String.raw`For a prime $p\equiv3\pmod4$, with $k=(p+1)/4$, $$\frac4p=\frac1k+\frac1{pk}=\frac1k+\frac1{pk+1}+\frac1{pk(pk+1)},$$ and $k<pk+1<pk(pk+1)$.`,
+    notes: String.raw`A classical identity; this case is settled.`,
+    source: [['Classical identity, as stated in erdos_straus.md', null]],
+    section: 'consequences-and-limits' },
+  { id: 'p1', label: 'p ≡ 1 (mod 4)', status: 'open', pos: [6, 5, 0],
+    stmt: String.raw`The conjecture for primes $p\equiv1\pmod4$. The exact construction covers every such $p$ for which $p(p+3)/4$ has a prime factor $q\equiv2\pmod3$, in particular $p\equiv5\pmod8$ and $p\equiv17\pmod{24}$. What remains are the residual primes.`,
+    notes: String.raw`Open as a whole, because the residual primes are open.`,
+    source: [THIS], section: 'an-exact-construction' },
+  { id: 'constr', label: 'Exact construction (q ≡ 2 mod 3)', status: 'reviewed', pos: [18, 6, 2],
+    stmt: String.raw`Let $p>3$ be prime with $p\equiv1\pmod4$, $a=\frac{p+3}4$, $A=pa$. If $A$ has a prime divisor $q\equiv2\pmod3$, then $$x=a,\qquad y=\frac{A+q}3,\qquad z=\frac{A+A^2/q}3$$ are integers with $x<y<z$ and $\frac4p=\frac1x+\frac1y+\frac1z$.`,
+    notes: String.raw`Proof: $\frac1y+\frac1z=\frac3A=\frac4p-\frac1a$. Proved in erdos_straus.md and covered by the 2026-12-12 audit of the note's earlier claims. literature_connections.md finds the sufficient direction in Ionascu–Wilson (Props 1.2–1.3, by congruences).`,
+    source: [THIS, ['literature_connections.md (credit table)', LIT]],
+    section: 'an-exact-construction' },
+  { id: 'p5m8', label: 'p ≡ 5 (mod 8): q = 2', status: 'reviewed', pos: [-4, 0, 2],
+    stmt: String.raw`If $p\equiv5\pmod8$, then $p+3\equiv0\pmod8$, so $a$ and $A$ are even, and $q=2$ works in the construction.`,
+    notes: String.raw`Settled by the exact construction.`, source: [THIS], section: 'consequences-and-limits' },
+  { id: 'p17', label: 'p ≡ 17 (mod 24): q = p', status: 'reviewed', pos: [4.5, 0, 3],
+    stmt: String.raw`If $p\equiv17\pmod{24}$, then $p\equiv2\pmod3$, so $q=p$ works in the construction.`,
+    notes: String.raw`Settled by the exact construction.`, source: [THIS], section: 'consequences-and-limits' },
+  { id: 'resid', label: 'Residual primes', status: 'open', pos: [13, 0, 0], size: 1.2, scatter: 'all',
+    stmt: String.raw`A prime $p$ is <i>residual</i> (our term, not standard) if $p\equiv1\pmod{24}$ and every prime factor of $(p+3)/4$ is $\equiv1\pmod3$. These are exactly the primes $p\equiv1\pmod4$ with no representation whose first denominator is $(p+3)/4$. The conjecture holds for every $n>2$ if it holds for every residual prime.`,
+    notes: String.raw`This reduction is weaker than Mordell's known result. Dahan's set $B(N)$ (arXiv:2608.24035) is exactly this set. There are 289&thinsp;372 residual primes below $10^8$ and %RESID% below $10^7$ (view 2). Each one tested has a representation; that is a finite computation.`,
+    source: [THIS], section: 'consequences-and-limits' },
+  { id: 's0', label: 'Shift s = 0 always fails', status: 'reviewed', pos: [21, 1, -4],
+    stmt: String.raw`For a residual prime, try $x=a+s$; then $\frac4p-\frac1x=\frac mD$ with $m=4s+3$, $D=px$, and $\frac mD=\frac1y+\frac1z \iff (my-D)(mz-D)=D^2$. At $s=0$: $m=3$, $D=A\equiv1\pmod3$, and every divisor of $D^2$ is $\equiv1\pmod3$, so no divisor $d\equiv-D\equiv2\pmod3$ exists. Hence a shift $s\ge1$ is necessary.`,
+    notes: String.raw`Proved in erdos_straus.md; covered by the 2026-12-12 audit. literature_connections.md also finds the failure direction in Dahan 2608.24035 Cor 4.12 (v2) and Jiang v1 (withdrawn).`,
+    source: [THIS], section: 'shifting-the-first-denominator' },
+  { id: 'resform', label: 'Residual ⇔ p = 4(U²+UV+V²) − 3', status: 'unreviewed', pos: [29, 2, -1],
+    stmt: String.raw`For a prime $p>3$: $p$ is residual if and only if $p=4(U^2+UV+V^2)-3$ for some coprime integers $U,V$.`,
+    notes: String.raw`Proof (in erdos_straus.md): an integer $a$ prime to $3$ is primitively represented by $U^2+UV+V^2$ exactly when every prime factor of $a$ is $\equiv1\pmod3$; such a value is odd; and $a$ odd with $a\equiv1\pmod3$ means $p\equiv1\pmod{24}$. Not listed as independently reviewed. <b>Computed:</b> erdos_residual_form_check.py confirms the equivalence below $10^7$ (both descriptions give the same 35&thinsp;750 primes). This is the route to the lower bound used in Corollary 3.`,
+    source: [THIS, ['erdos_residual_form_check.py', '../erdos_residual_form_check.py']],
+    section: 'density-upper-bounds-from-the-sieve' },
+  // ---------------- the shifts ----------------
+  { id: 's1', label: 'Theorem 1 · s = 1', status: 'rederived', pos: [-4, -5, 2], scatter: 's1',
+    stmt: String.raw`Let $p$ be a residual prime. Shift $1$ succeeds if and only if $(p+7)/4$ has a prime factor $q\equiv3,5,6\pmod7$ (a quadratic nonresidue modulo $7$). In particular, shift $1$ succeeds whenever $p\equiv3,5,6\pmod7$.`,
+    notes: String.raw`<b>Known:</b> Dahan proves the same equivalence for every prime $p\equiv1\pmod{24}$, $p>7$, not only residual primes [Dahan 2026b, Thm 2.9(b),(c), posted 5 Nov 2026], using the divisors $1,2,q,2q$. Our derivation was independent and later; the credit is his. The “in particular” clause is in Ionascu–Wilson's proof of Prop 1.4. <b>Our proof</b> is kept in erdos_straus.md (Theorem 2 uses the same pattern) and was <b>reviewed</b> line by line on 2026-12-13 (review/review_theorems_1_2.md), with an independent program through $5\cdot10^8$. Computed: no mismatch with the direct criterion below $10^8$; shift 1 fails for 54&thinsp;226 of the 289&thinsp;372 residual primes.`,
+    source: [DAHAN_B, THIS, ['review/review_theorems_1_2.md', '../review/review_theorems_1_2.md']],
+    section: 'theorems-for-shifts-1-and-3' },
+  { id: 's2', label: 'Theorem 3 · s = 2', status: 'reviewed', pos: [5, -5, 3], scatter: 'm11',
+    stmt: String.raw`Let $p$ be a residual prime and $x=(p+11)/4$. Then $x$ is odd and divisible by $3$. Shift $2$ fails if and only if one of the following holds:<br>
+      <b>(a)</b> every prime factor of $x$ is a quadratic residue modulo $11$, that is, $\equiv1,3,4,5,9\pmod{11}$; or<br>
+      <b>(b)</b> $x=3uw$, where every prime factor of $w$ is $\equiv1\pmod{11}$, and $u$ is $q$, $q'$, or $qq'$ for primes $q\equiv2$ and $q'\equiv6\pmod{11}$.<br>
+      In particular, shift $2$ succeeds whenever $p\equiv7$ or $10\pmod{11}$.`,
+    notes: String.raw`In words, (b): $3$ divides $x$ exactly once, every other prime factor is $\equiv1,2,6\pmod{11}$, and, with multiplicity, at most one is $\equiv2$ and at most one is $\equiv6$. Smallest (b) examples: $p=193$ ($x=3\cdot17$), $1201$, $19801$. <b>Reviewed</b> (2026-12-13, review/review_theorem3_lemma3_theorem4.md): correct; the referee's standalone program reproduces every count to $10^8$ and checks a proof witness for each success. Computed: no mismatch with Lemma 1 for all residual primes below $10^8$ (and with a full divisor search below $10^6$); shift 2 fails for 88&thinsp;571 of them, 76&thinsp;220 by (a) and 12&thinsp;351 by (b). Prior work: Dahan 2026b Thm 9.9 gives sufficient conditions that overlap case 1 and the Type II count; the exact condition with exception (b) was not found elsewhere.`,
+    source: [THIS, ['erdos_shift2_check.py', '../erdos_shift2_check.py'], ['review/review_theorem3_lemma3_theorem4.md', '../review/review_theorem3_lemma3_theorem4.md']],
+    section: 'theorem-for-shift-2' },
+  { id: 's3', label: 'Theorem 2 · s = 3', status: 'reviewed', pos: [14, -5, 2], scatter: 's3',
+    stmt: String.raw`Let $p$ be a residual prime. Shift $3$ succeeds if and only if $(p+15)/4$ has a prime factor $q$ with $\left(\frac q{15}\right)=-1$, that is, $q\equiv7,11,13,14\pmod{15}$. In particular, shift $3$ succeeds whenever $p\equiv2,3\pmod5$.`,
+    notes: String.raw`A residual prime is never $\equiv2\pmod5$, so the last claim effectively reads $p\equiv3\pmod5$. <b>Reviewed</b> line by line on 2026-12-13 (review/review_theorems_1_2.md), with an independent program through $5\cdot10^8$; one compressed step was written out. The priority search did <b>not</b> find it elsewhere (Dahan treats only prime shifts; $m=15$ is composite). Computed: no mismatch below $10^8$; shift 3 fails for 87&thinsp;425 residual primes.`,
+    source: [THIS, ['review/review_theorems_1_2.md', '../review/review_theorems_1_2.md']],
+    section: 'theorems-for-shifts-1-and-3' },
+  { id: 's4', label: 's ≥ 4 in general · open', status: 'open', pos: [23, -5, 1], scatter: 's4plus',
+    stmt: String.raw`Find exact criteria for shifts $s\ge4$. By Lemma 3, for prime-power $m$ the only failures beyond Lemma 2 are exponent failures; find, for $s=4,5,6,7$, the exact list of exceptional factorization shapes, as case (b) does for $s=2$.`,
+    notes: String.raw`For $s=5$, $6\mid x$, and both $2$ and $3$ have order $11$ modulo $23$. For $s=4$ and $s=10$ no small prime is forced to divide $x$, and exponent failures are common. Theorem 5 handles safe-prime $m$ when $x$ has many prime factors. Some residual primes need large shifts: $p=118801$ needs $s=14$, $p=8803369$ needs $s=26$.`,
+    source: [['This project (erdos_straus.md, Next questions)', null]],
+    section: 'next-questions' },
+  { id: 'thm5', label: 'Theorem 5 · safe-prime shifts', status: 'reviewed', pos: [31, -6, -2],
+    stmt: String.raw`Let $p$ be a residual prime and $s\ge1$, and suppose $m=4s+3<p$ is a safe prime, $m=2r+1$ with $r$ prime. If $x=a+s$ has a prime factor that is a quadratic nonresidue modulo $m$, and $\Omega_m(x)\ge r$, then shift $s$ succeeds. Here $\Omega_m(x)=\sum v_q(x)$ over primes $q\mid x$ with $q\not\equiv\pm1\pmod m$.`,
+    notes: String.raw`Safe-prime shifts: $s=1,2,5,11,14,20,26,\dots$ ($m=7,11,23,47,59,83,107,\dots$). <b>The safe-prime hypothesis is needed:</b> for $m=31$ ($r=15$ not prime) the statement fails at $p=11730913$, $x=2^{14}\cdot179$, and at $p=22740961$, $x=2^{14}\cdot347$ (shift 7 fails although $\Omega_{31}(x)=15$), because $2$ has order $5$ modulo $31$ (11 such failures below $10^8$). <b>Reviewed</b> (2026-12-13, review/review_theorem3_lemma3_theorem4.md): correct. Computed: no counterexample for $m=7,11,23,47,59,83,107$ over the 96&thinsp;724 residual primes in $[124,3\cdot10^7)$, $s\le30$; but <b>below $3\cdot10^7$ the hypothesis is met only for $m=7,11,23$</b>, so for $m\ge47$ that check is vacuous. The referee's independent program checked Theorem 5 to $10^8$, with the same finding. A Selberg–Delange count suggesting Lemma 2 is asymptotically the whole story for these shifts is a heuristic only.`,
+    source: [THIS, ['erdos_safe_prime_check.py', '../erdos_safe_prime_check.py'], ['review/review_theorem3_lemma3_theorem4.md', '../review/review_theorem3_lemma3_theorem4.md']],
+    section: 'safe-prime-shifts-many-prime-factors-suffice' },
+  // ---------------- lemmas ----------------
+  { id: 'et', label: 'Elsholtz–Tao: counting solutions', status: 'known', pos: [-13, -10.5, -3],
+    stmt: String.raw`Elsholtz and Tao study how many representations $\frac4n=\frac1x+\frac1y+\frac1z$ exist. Their §2 records the classical fact that $m/N$ is a sum of two unit fractions exactly when two divisors of $N$ have a sum divisible by $m$; they call a solution Type I if $p$ divides exactly one denominator and Type II if it divides two.`,
+    notes: String.raw`Section numbers follow the arXiv version. Also the source cited for Mordell's six classes and for the Type II reformulation used with Lemma 3.`,
+    source: [['C. Elsholtz & T. Tao, J. Aust. Math. Soc. 94 (2013), 50–105; arXiv:1107.1010', 'https://arxiv.org/abs/1107.1010']],
+    section: 'an-exact-criterion-for-a-fixed-shift' },
+  { id: 'lem1', label: "Lemma 1 = Bradford's criterion", status: 'known', pos: [-3, -10.5, -3],
+    stmt: String.raw`Let $p$ be residual, $s\ge1$, $x=a+s$, $m=4s+3<p$, $D=px$. Then $4/p=1/x+1/y+1/z$ has a solution in integers $y<z$ with this $x$ if and only if $x^2$ has a divisor $t$ with $$t\equiv-x\pmod m\qquad\text{or}\qquad t\equiv-\tfrac14\equiv-(s+1)\pmod m.$$ First case: $d=pt$ (Type II, $p$ divides $y$ and $z$). Second case: $d=p^2t$ (Type I, $p$ divides exactly one). Then $y<z$ are $(D+d)/m$ and $(D+D^2/d)/m$, sorted.`,
+    notes: String.raw`Not new: Bradford's criterion for a fixed first denominator [Bradford 2024, Propositions 1–4]; Dahan states it as untwisted/twisted branches [Dahan 2026a, Thm 2.6 and Cor 2.7]. Restated in this project's notation with a short proof (using Lemma 0: $\gcd(D,m)=1$). It rests on the classical fact in Elsholtz–Tao §2.`,
+    source: [['K. Bradford, “Elemental patterns from the Erdős Straus conjecture”, arXiv:2403.16047 (2024)', 'https://arxiv.org/abs/2403.16047'], DAHAN_A],
+    section: 'an-exact-criterion-for-a-fixed-shift' },
+  { id: 'lem2', label: 'Lemma 2: Jacobi obstruction', status: 'rederived', pos: [6, -10.5, -3],
+    stmt: String.raw`If shift $s$ succeeds, then $x$ has a prime factor $q$ with Jacobi symbol $\left(\frac qm\right)=-1$. More precisely, a Type I solution always requires such a factor, and a Type II solution requires one whenever $\left(\frac xm\right)=1$.`,
+    notes: String.raw`<b>Known:</b> Dahan states this obstruction for primes $p\equiv1\pmod{24}$ at a fixed shift [Dahan 2026a, Thms 4.7–4.8 and the remark after Prop 4.9, v2 numbering]. Jiang stated it with the Jacobi symbol [Jiang 2026 v1, Prop 7.4 and Cor 8.4], but that paper was <b>withdrawn</b> in v2. The Type II half is implicit in Yamamoto (1965, Lemma 4). We derived it independently; the credit belongs to them. Our proof was <b>reviewed</b> by the 2026-12-12 audit. Necessary but in general not sufficient (e.g. $s=2$, $p=193$, explained by Theorem 3 (b)).`,
+    source: [DAHAN_A, JIANG, THIS],
+    section: 'an-exact-criterion-for-a-fixed-shift' },
+  { id: 'lem3', label: 'Lemma 3: subgroup obstruction', status: 'rederived', pos: [15, -10.5, -3],
+    stmt: String.raw`Let $G_x$ be the subgroup of $(\mathbb Z/m)^*$ generated by the residues of the prime factors of $x$. If shift $s$ succeeds, then $-x\in G_x$ or $-\tfrac14\in G_x$. If $m$ is a prime power and $x$ has a prime factor $q$ with $\left(\frac qm\right)=-1$, then $-x\in G_x$. So for such $m$, Lemma 3 gives nothing beyond Lemma 2.`,
+    notes: String.raw`<b>Known:</b> Dahan 2026a, Prop 4.9 (v2); Jiang 2026 v1 (withdrawn), Prop 7.3; the prime-$m$ statement is Dahan 2026b, Thm 2.9(a). Re-derived here; our proof was <b>reviewed</b> (2026-12-13, review/review_theorem3_lemma3_theorem4.md): correct. Consequence: for prime-power $m$, every failure not forced by Lemma 2 is an <i>exponent failure</i> (e.g. Theorem 3 case (b)). Computed below $3\cdot10^6$: Lemma 3 is strictly stronger than Lemma 2 only at $m=51$ among shifts $1$–$12$; at $m=15,35,39$ it never adds anything for residual primes, because a forced prime factor of $x$ generates the kernel of the Jacobi symbol.`,
+    source: [DAHAN_A, DAHAN_B, JIANG, THIS, ['review/review_theorem3_lemma3_theorem4.md', '../review/review_theorem3_lemma3_theorem4.md']],
+    section: 'the-subgroup-obstruction-and-what-fails-at-other-shifts' },
+  { id: 'unb', label: 'Minimal shift unbounded? (heuristic)', status: 'open', pos: [27, -11, 0], scatter: 's4plus',
+    stmt: String.raw`Expected, not proved: the minimal shift is unbounded over residual primes.`,
+    notes: String.raw`A prime fails shifts $1,\dots,S$ whenever each of $a+1,\dots,a+S$ has only prime factors with symbol $+1$ modulo the corresponding $m$ (Lemma 2). These are conditions on factorizations of $S$ different integers, not congruences, so no congruence argument is expected to exclude them. Records grow slowly: the next after $s=26$ is $s=27$ at $p\approx1.2\cdot10^{11}$.`,
+    source: [THIS], section: 'search-below-108' },
+  // ---------------- corollaries, computations, records ----------------
+  { id: 'cor', label: 'Corollary: outside Mordell ⇒ s ≤ 3', status: 'reviewed', pos: [1, -16, 3], scatter: 'notmordell',
+    stmt: String.raw`Every residual prime outside the six classes $1,121,169,289,361,529\pmod{840}$ has minimal shift at most $3$.`,
+    notes: String.raw`Follows from Theorems 1 and 2. <b>Reviewed</b> on 2026-12-13 together with them. This recovers, for residual primes, only the congruence half of Mordell's result; what the theorems add is an exact description, inside the six classes, of when shifts 1 and 3 work.`,
+    source: [THIS, ['review/review_theorems_1_2.md', '../review/review_theorems_1_2.md']],
+    section: 'theorems-for-shifts-1-and-3' },
+  { id: 'cor2', label: 'Corollary 2: s > 3 ⇒ p mod 11 restricted', status: 'rederived', pos: [11, -16, 3], scatter: 's4plus',
+    stmt: String.raw`A residual prime whose minimal shift exceeds $3$ lies in one of Mordell's six classes modulo $840$ and satisfies $p\equiv1,2,3,4,5,6,9\pmod{11}$.`,
+    notes: String.raw`Proof: combine the first corollary with the final claim of Theorem 3. <b>Known</b> as a congruence statement: Ionascu and Wilson's exceptional residues modulo $1320$ reduce to exactly $\{1,2,3,4,5,6,9\}$ modulo $11$ [Ionascu–Wilson 2011, Thm 2.1]. Our proof (which also uses that residual primes are never $\equiv8\pmod{11}$) was <b>reviewed</b> (2026-12-13, review/review_theorem3_lemma3_theorem4.md): correct with a small fix, now made. Computed: all 11&thinsp;250 residual primes below $10^8$ with minimal shift $>3$ satisfy it.`,
+    source: [['E. J. Ionascu & A. Wilson, Rev. Roumaine Math. Pures Appl. 56 (2011), 21–30; arXiv:1001.1100', 'https://arxiv.org/abs/1001.1100'], THIS, ['review/review_theorem3_lemma3_theorem4.md', '../review/review_theorem3_lemma3_theorem4.md']],
+    section: 'theorem-for-shift-2' },
+  { id: 'search', label: 'Our computations (to 10⁸)', status: 'computed', pos: [-9, -16, 3], scatter: 'all',
+    stmt: String.raw`All 289&thinsp;372 residual primes below $10^8$ have a solution with $s\le26$ (criterion search, Lemma 1). Theorems 1, 2, 3 and the first corollary agree with the direct criterion on every one. Theorem 5: no counterexample below $3\cdot10^7$. The counts behind Theorem 4 match its orders up to $10^8$. Below $10^5$, an independent full divisor search agrees exactly (606 residual primes, all with $s\le7$).`,
+    notes: String.raw`Finite computations; every reported representation is re-checked with exact rational arithmetic. View 2 shows the part below $10^7$, regenerated by make_data.py, which re-asserts Theorems 1–3 and the corollary on every point.`,
+    source: [['erdos_shift_criterion.py', '../erdos_shift_criterion.py'], ['erdos_shift_theorems_check.py', '../erdos_shift_theorems_check.py'],
+             ['erdos_shift2_check.py', '../erdos_shift2_check.py'], ['erdos_safe_prime_check.py', '../erdos_safe_prime_check.py'],
+             ['erdos_density_counts.py', '../erdos_density_counts.py'], ['data/', '../data/']],
+    section: 'search-below-108' },
+  { id: 'records', label: 'Record shifts (OEIS A400619/20)', status: 'known', pos: [23, -16, 3], scatter: 'records',
+    stmt: String.raw`OEIS A400619 lists the primes at which $4x(p)-p$ sets a record and A400620 the record values, from a search of all primes below $4\cdot10^{11}$ (M. Witteveen, October 2026). Records $p=73,1129,1201,21169,118801,8803369$ have values $m=7,11,23,31,59,107$, i.e. minimal shifts $s=1,2,5,7,14,26$. The next record is $p=119945383009$ with value $111$ ($s=27$).`,
+    notes: String.raw`Our search to $10^8$ reproduces these records independently. We confirmed that $119945383009$ is residual with minimal shift $27$; we did not check that it is a record.`,
+    source: [['OEIS A400619', 'https://oeis.org/A400619'], ['OEIS A400620', 'https://oeis.org/A400620'], ['OEIS A257839', 'https://oeis.org/A257839']],
+    section: 'counterexample-shifts-1-to-7-do-not-always-suffice' },
+  // ---------------- density ----------------
+  { id: 'thm4', label: 'Theorem 4 · sieve upper bounds', status: 'reviewed', pos: [0, -20.5, 0], scatter: 'thm1fail',
+    stmt: String.raw`For $X\ge3$, with absolute implied constants:<br>
+      1. the number of residual primes $p\le X$ is $\ll X/(\log X)^{3/2}$;<br>
+      2. the number of residual primes $p\le X$ for which shift $1$ fails is $\ll X/(\log X)^{2}$;<br>
+      3. the number of residual primes $p\le X$ for which shifts $1$ and $3$ both fail is $\ll X/(\log X)^{5/2}$.`,
+    notes: String.raw`<b>Item 1 is known</b>: Dahan 2026a, Prop 4.14 (v2); his counts below $10^4,\dots,10^7$ (84, 606, 4540, 35&thinsp;750) agree with ours. <b>Items 2–3 are ours</b> (not found stated; they follow from the same standard upper-bound sieve, using Theorems 1 and 2). <b>Reviewed</b> (2026-12-13, review/review_theorem3_lemma3_theorem4.md): correct with fixes (sieve theorem and hypotheses now written out in erdos_straus.md). Computed: ratios to the predicted orders are stable up to $10^8$ (about $0.23$, $0.18$, $0.43$).`,
+    source: [THIS, DAHAN_A, ['erdos_density_counts.py', '../erdos_density_counts.py'], ['review/review_theorem3_lemma3_theorem4.md', '../review/review_theorem3_lemma3_theorem4.md']],
+    section: 'density-upper-bounds-from-the-sieve' },
+  { id: 'cor3', label: 'Corollary 3: almost all succeed at s = 1', status: 'conditional', pos: [11, -20.5, 0], scatter: 'thm1fail',
+    stmt: String.raw`Assume [FHRSS 2025, Thm 1.1], which is a preprint. Then the number of residual primes up to $X$ is $\asymp X/(\log X)^{3/2}$. Among them, the share for which shift $1$ fails is $O((\log X)^{-1/2})$, and the share for which shifts $1$ and $3$ both fail is $O((\log X)^{-1})$. In particular, almost all residual primes succeed at shift $1$.`,
+    notes: String.raw`<b>Proved modulo the FHRSS preprint; unreviewed.</b> Proof: divide items 2 and 3 of Theorem 4 by the FHRSS lower bound for $4(U^2+UV+V^2)-3$. The hypotheses of FHRSS Thm 1.1 were checked against its <i>statement</i> (arXiv:2504.20289 v1, 2026-12-13): $A$ may be any nonzero integer with $\gcd(A,B)=1$; the hypothesis $2\mid AB$ holds ($AB=-12$), so $D=-3\equiv5\pmod8$ is allowed; and it counts primes once each, $\asymp N/(\log N)^{3/2}$. Its §4 (local admissibility) was not read, nor its proof, and FHRSS is an unrefereed preprint. Observed shift-1 failure share: $21.6\%$ below $10^5$, $20.0\%$ below $10^7$, $18.7\%$ below $10^8$ — consistent with a slow $(\log X)^{-1/2}$ decay.`,
+    source: [THIS, ['Fuchs, Hsu, Rickards, Schindler & Stange, arXiv:2504.20289 (2025), Thm 1.1', 'https://arxiv.org/abs/2504.20289']],
+    section: 'density-upper-bounds-from-the-sieve' },
+  { id: 'fhrss', label: 'FHRSS 2025: primes Bf(x,y)+A', status: 'known', pos: [21, -21, -3],
+    stmt: String.raw`Lower bound $\gg N/(\log N)^{3/2}$ for primes primitively represented by $Bf(x,y)+A$, for $f$ primitive positive definite with leading coefficient prime to $2D$, $\gcd(A,B)=1$, and $2\mid AB$ or $D\not\equiv5\pmod8$ [FHRSS 2025, Thm 1.1].`,
+    notes: String.raw`With $f=x^2+xy+y^2$, $D=-3$, $B=4$, $A=-3$: checked against the statement (2026-12-13) — $A$ is any nonzero integer, $2\mid AB$ holds, and primes are counted once with $\asymp N/(\log N)^{3/2}$. Its §4 (local admissibility) and proof were not read. Dahan uses the same theorem for his Thm 4.15. Unrefereed preprint.`,
+    source: [['E. Fuchs, C. Hsu, J. Rickards, D. Schindler, K. E. Stange, arXiv:2504.20289 (2025)', 'https://arxiv.org/abs/2504.20289']],
+    section: 'density-upper-bounds-from-the-sieve' },
+  { id: 'dahan', label: 'Dahan 2026 preprints', status: 'known', pos: [-10, -21, -3],
+    stmt: String.raw`Dahan 2026a: fixed-shift criterion, quadratic-residue and subgroup obstructions, the residual-prime count $\ll N(\log N)^{-3/2}$ (Prop 4.14), and Thm 4.3: each independent witness condition adds $1/2$ to the sieve dimension. Dahan 2026b: Theorem 2.9 (our Theorem 1), and an exceptional-set bound $E(N)\ll N\exp(-c(\log N)^{5/7}/(\log\log N)^{2/7})$.`,
+    notes: String.raw`Not peer reviewed. Thm 4.3's mechanism is the general form of our Theorem 4. His Thm 4.15 counts primes $\equiv1\pmod{24}$ failing shift 1 by Lemma 2, not intersected with the residual primes. Summary from literature_connections.md.`,
+    source: [DAHAN_A, DAHAN_B, ['literature_connections.md', LIT]],
+    section: 'density-upper-bounds-from-the-sieve' },
+  { id: 'tryb', label: 'Trybushnyi: exponent 3/4', status: 'known', pos: [-19, -20, -2],
+    stmt: String.raw`$E_K(N)\le N\exp\bigl(-c((\log N)^3/K)^{1/4}\bigr)$ uniformly for $4\le K\le(\log N)^3/B$, with explicit constants and a Lean 4 formalization: the “exponent $3/4$” for the exceptional sets of $K/n=1/x+1/y+1/z$.`,
+    notes: String.raw`Preprint, <b>unrefereed</b>. It bounds the <b>exceptional set</b> (the $n$ with no representation at all), which is far smaller than our shift-failure sets; it neither implies nor contains Theorem 4.`,
+    source: [['D. Trybushnyi, arXiv:2611.14167 (v2 Dec 2026), not peer reviewed', 'https://arxiv.org/abs/2611.14167']],
+    section: 'references' },
+];
+
+const EDGE_TYPES = {
+  reduces:  { label: 'reduces to (enough to prove)', dash: null,        color: '#3a3a3a' },
+  implies:  { label: 'implies',                       dash: [0.7, 0.25], color: '#3a3a3a' },
+  uses:     { label: 'uses / builds on',              dash: [0.2, 0.2],  color: '#3a3a3a' },
+  checks:   { label: 'checks (finite computation / data)', dash: [0.06, 0.2], color: '#3a3a3a' },
+  relates:  { label: 'consistent with / context for', dash: [0.5, 0.15, 0.08, 0.15], color: '#7a7a7a' },
+  claims:   { label: 'claims (unverified)',           dash: [0.06, 0.2], color: '#9a9a9a' },
+};
+
+const EDGES = [
+  ['conj', 'primes', 'reduces', 'enough: prime n (and n = 4)'],
+  ['conj', 'mordell', 'reduces', 'enough: six classes mod 840'],
+  ['primes', 'p3', 'reduces', 'case p ≡ 3 mod 4'],
+  ['primes', 'p1', 'reduces', 'case p ≡ 1 mod 4'],
+  ['p1', 'p5m8', 'reduces', 'case'],
+  ['p1', 'p17', 'reduces', 'case'],
+  ['p1', 'resid', 'reduces', 'what the construction leaves'],
+  ['constr', 'p5m8', 'implies', 'q = 2'],
+  ['constr', 'p17', 'implies', 'q = p'],
+  ['constr', 'resid', 'relates', 'leaves only the residual primes'],
+  ['s0', 'resid', 'relates', 'so a shift s ≥ 1 is needed'],
+  ['mordell', 'resid', 'relates', 'residual primes are 1 mod 24'],
+  ['resform', 'resid', 'relates', 'equivalent description'],
+  ['resid', 's1', 'reduces', 'enough: for each p, some shift works'],
+  ['resid', 's2', 'reduces', 'some shift works'],
+  ['resid', 's3', 'reduces', 'some shift works'],
+  ['resid', 's4', 'reduces', 'some shift works'],
+  ['lem1', 'et', 'uses', 'classical two-unit-fraction fact (§2)'],
+  ['lem2', 'lem1', 'uses', 'targets have symbol −1'],
+  ['lem3', 'lem1', 'uses', ''],
+  ['lem3', 'lem2', 'relates', 'adds nothing for prime-power m'],
+  ['s1', 'lem1', 'uses', ''],
+  ['s1', 'lem2', 'uses', ''],
+  ['s2', 'lem1', 'uses', ''],
+  ['s2', 'lem2', 'uses', 'case (a)'],
+  ['s3', 'lem1', 'uses', ''],
+  ['s3', 'lem2', 'uses', ''],
+  ['s4', 'lem1', 'uses', ''],
+  ['s4', 'lem3', 'uses', 'only exponent failures (prime-power m)'],
+  ['thm5', 'lem1', 'uses', 'Type I target'],
+  ['thm5', 's4', 'implies', 'partial: safe-prime m, Ω_m(x) ≥ r'],
+  ['s1', 'cor', 'implies', 'p nonresidue mod 7'],
+  ['s3', 'cor', 'implies', 'p nonresidue mod 5'],
+  ['cor', 'mordell', 'relates', 'recovers its congruence half (residual p)'],
+  ['cor', 'cor2', 'implies', ''],
+  ['s2', 'cor2', 'implies', 'p ≡ 7, 10 mod 11 ⇒ s ≤ 2'],
+  ['search', 's1', 'checks', 'no mismatch below 10⁸'],
+  ['search', 's2', 'checks', 'no mismatch below 10⁸'],
+  ['search', 's3', 'checks', 'no mismatch below 10⁸'],
+  ['search', 'cor', 'checks', 'no mismatch below 10⁸'],
+  ['search', 'lem2', 'checks', 'asserted on every shift tried'],
+  ['search', 'thm5', 'checks', 'no counterexample below 3·10⁷'],
+  ['search', 'thm4', 'checks', 'orders match the counts to 10⁸'],
+  ['search', 'resform', 'checks', 'same primes below 10⁷'],
+  ['search', 'records', 'relates', 'reproduces the records'],
+  ['records', 's4', 'checks', 'shifts up to 26 are needed below 10⁸'],
+  ['records', 'unb', 'checks', 'records keep appearing (evidence, not proof)'],
+  ['unb', 'lem2', 'uses', 'heuristic'],
+  ['thm4', 's1', 'uses', 'sieve condition from Theorem 1'],
+  ['thm4', 's3', 'uses', 'sieve condition from Theorem 2'],
+  ['thm4', 'cor3', 'implies', 'with the lower bound'],
+  ['cor3', 'fhrss', 'uses', 'lower bound (conditional)'],
+  ['cor3', 'resform', 'uses', 'residual primes as a shifted form'],
+  ['dahan', 'thm4', 'relates', 'item 1 = Prop 4.14; same sieve mechanism'],
+  ['dahan', 'cor3', 'relates', 'uses FHRSS for Thm 4.15'],
+  ['tryb', 'thm4', 'relates', 'bounds the exceptional set, not shift failures'],
+  ['verify', 'conj', 'checks', 'all n ≤ 10¹⁸ only'],
+  ['claim', 'conj', 'claims', 'covering step asserted, not proved'],
+];
+
+/* Filters for view 2 (residual-prime scatter). f = flags (1 Thm1 cond, 2 Thm2 cond, 4 shift 3 ok, 8 Mordell). */
+const FILTERS = {
+  all:        { label: 'All residual primes',                       test: (s, f, p) => true },
+  s1:         { label: 'Minimal shift 1 (Theorem 1 condition holds)', test: (s) => s === 1 },
+  s2:         { label: 'Minimal shift 2',                           test: (s) => s === 2 },
+  m11:        { label: 'p ≡ 7 or 10 mod 11 (Theorem 3: s ≤ 2)',    test: (s, f, p) => p % 11 === 7 || p % 11 === 10 },
+  thm3fail:   { label: 'Theorem 3 condition (a) or (b): shift 2 fails', test: (s, f) => (f & 32) !== 0 },
+  s3:         { label: 'Minimal shift 3',                           test: (s) => s === 3 },
+  s4plus:     { label: 'Minimal shift ≥ 4',                         test: (s) => s >= 4 },
+  s8plus:     { label: 'Minimal shift ≥ 8',                         test: (s) => s >= 8 },
+  mordell:    { label: "In Mordell's six classes mod 840",          test: (s, f) => (f & 8) !== 0 },
+  notmordell: { label: "Outside Mordell's classes (Corollary: s ≤ 3)", test: (s, f) => (f & 8) === 0 },
+  thm1fail:   { label: 'Theorem 1 condition fails (shift 1 fails)', test: (s, f) => (f & 1) === 0 },
+  bothfail:   { label: 'Shifts 1 and 3 both fail (Thms 1, 2)',      test: (s, f) => (f & 3) === 0 },
+  allthree:   { label: 'Shifts 1, 2 and 3 all fail (Thms 1–3)',     test: (s, f) => (f & 3) === 0 && (f & 32) !== 0 },
+  records:    { label: 'Record primes only',                        test: (s, f, p) => RECORD_SET.has(p) },
+};
+const RECORD_SET = new Set([73, 1129, 1201, 21169, 118801, 8803369]);
+
+/* Minimal-shift colour bins (one-hue ordinal ramp, validated). y position also encodes s. */
+const SHIFT_BINS = [
+  { lo: 1, hi: 1, label: 's = 1', color: '#84b9f3' },
+  { lo: 2, hi: 2, label: 's = 2', color: '#519ced' },
+  { lo: 3, hi: 3, label: 's = 3', color: '#257de0' },
+  { lo: 4, hi: 7, label: 's = 4–7', color: '#1b64be' },
+  { lo: 8, hi: 999, label: 's ≥ 8', color: '#0f4a96' },
+];
+
+// BEGIN ES-MATH (pure functions; also exercised by the offline test)
+function factorSmall(n) {
+  // Trial division, primes in increasing order (n is at most a few million here).
+  const out = [];
+  for (let q = 2; q * q <= n; q += (q === 2 ? 1 : 2)) {
+    if (n % q === 0) { let v = 0; while (n % q === 0) { n /= q; v++; } out.push([q, v]); }
+  }
+  if (n > 1) out.push([n, 1]);
+  return out;
+}
+function shiftSolution(p, s) {
+  // Lemma 1 (Bradford's criterion), same search order as shift_solution in erdos_shift_criterion.py.
+  // Returns {x, y, z, m, type} with BigInt y, z, or null if shift s fails.
+  const x = (p + 3) / 4 + s, m = 4 * s + 3;
+  if (m >= p) throw new Error('needs 4s+3 < p');
+  const reps = new Map([[1 % m, 1]]);
+  for (const [q, v] of factorSmall(x)) {
+    const add = [];
+    for (const [r, t] of reps) {
+      let power = 1;
+      for (let i = 0; i < 2 * v; i++) { power *= q; add.push([r * (power % m) % m, t * power]); }
+    }
+    for (const [r, t] of add) if (!reps.has(r)) reps.set(r, t);
+  }
+  const D = BigInt(p) * BigInt(x), M = BigInt(m);
+  const targets = [[((-x % m) + m) % m, BigInt(p), 'Type II'], [((-(s + 1)) % m + m) % m, BigInt(p) * BigInt(p), 'Type I']];
+  for (const [target, scale, type] of targets) {
+    if (!reps.has(target)) continue;
+    const d = scale * BigInt(reps.get(target)), e = D * D / d;
+    let y = (D + d) / M, z = (D + e) / M;
+    if (y > z) [y, z] = [z, y];
+    const X = BigInt(x), P = BigInt(p);
+    // exact check: 4xyz = p(yz + xz + xy)
+    if (4n * X * y * z !== P * (y * z + X * z + X * y)) throw new Error('identity failed at p=' + p);
+    return { x, y, z, m, type, t: reps.get(target) };
+  }
+  return null;
+}
+function minimalShift(p, smax = 60) {
+  for (let s = 1; s <= smax && 4 * s + 3 < p; s++) { const r = shiftSolution(p, s); if (r) return { s, ...r }; }
+  return null;
+}
+// END ES-MATH
+
+/* ===================================== common setup ===================================== */
+const stage = document.getElementById('stage');
+const panel = document.getElementById('panel');
+const tooltip = document.getElementById('tooltip');
+const fmt = (n) => n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function typeset(el) {
+  if (window.renderMathInElement) {
+    window.renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false });
+  } else {
+    // KaTeX scripts are deferred; retry shortly.
+    setTimeout(() => window.renderMathInElement && typeset(el), 300);
+  }
+}
+function tex(s, display = false) {
+  return window.katex ? window.katex.renderToString(s, { throwOnError: false, displayMode: display }) : esc(s);
+}
+
+function statusIcon(key, size = 14) {
+  const c = STATUS[key].color, k = '#191919', h = size, w = size;
+  const shapes = {
+    sphere: `<circle cx="7" cy="7" r="5.5" fill="${c}" stroke="${k}" stroke-width="1"/>`,
+    cube: `<rect x="1.5" y="1.5" width="11" height="11" fill="${c}" stroke="${k}" stroke-width="1"/>`,
+    octahedron: `<polygon points="7,0.8 13.2,7 7,13.2 0.8,7" fill="${c}" stroke="${k}" stroke-width="1"/>`,
+    drum: `<rect x="1.5" y="3" width="11" height="8" fill="${c}" stroke="${k}" stroke-width="1"/><ellipse cx="7" cy="3" rx="5.5" ry="1.8" fill="${c}" stroke="${k}" stroke-width="1"/>`,
+    ring: `<circle cx="7" cy="7" r="4.6" fill="none" stroke="${k}" stroke-width="4.2"/><circle cx="7" cy="7" r="4.6" fill="none" stroke="${c}" stroke-width="2.6"/>`,
+    cone: `<polygon points="7,1 13,13 1,13" fill="${c}" stroke="${k}" stroke-width="1"/>`,
+    belted: `<circle cx="7" cy="7" r="5.5" fill="${c}" stroke="${k}" stroke-width="1"/><ellipse cx="7" cy="7" rx="6.3" ry="2" fill="none" stroke="#008a17" stroke-width="2.2"/>`,
+    capsule: `<rect x="0.8" y="3.5" width="12.4" height="7" rx="3.5" fill="${c}" stroke="${k}" stroke-width="1"/>`,
+  };
+  return `<svg width="${w}" height="${h}" viewBox="0 0 14 14" aria-hidden="true">${shapes[STATUS[key].shape]}</svg>`;
+}
+function edgeIcon(type) {
+  const t = EDGE_TYPES[type];
+  const dash = t.dash ? `stroke-dasharray="${t.dash.map((d) => Math.max(1.5, d * 14)).join(' ')}"` : '';
+  return `<svg width="38" height="10" aria-hidden="true"><line x1="1" y1="5" x2="30" y2="5" stroke="${t.color}" stroke-width="2.4" ${dash}/><polygon points="30,1 37,5 30,9" fill="${t.color}"/></svg>`;
+}
+
+let renderer, css2dMap, css2dScatter;
+try {
+  renderer = new THREE.WebGLRenderer({ antialias: true });
+} catch (e) {
+  document.getElementById('fail').style.display = 'block';
+  document.getElementById('fail-msg').textContent = 'WebGL is not available: ' + e.message;
+}
+const views = {};
+let active = 'map';
+let labelsOn = true;
+
+if (renderer) {
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0xfbfbfa);
+  stage.prepend(renderer.domElement);
+  css2dMap = new CSS2DRenderer({ element: document.getElementById('overlay-map') });
+  css2dScatter = new CSS2DRenderer({ element: document.getElementById('overlay-scatter') });
+}
+
+function makeView(key, css2d, camPos, target) {
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 500);
+  camera.position.set(...camPos);
+  const controls = new OrbitControls(camera, renderer.domElement);
+  controls.target.set(...target);
+  controls.enableDamping = true;
+  controls.dampingFactor = 0.1;
+  controls.enabled = key === active;
+  controls.update();
+  scene.add(new THREE.AmbientLight(0xffffff, 1.4));
+  const dl = new THREE.DirectionalLight(0xffffff, 1.6); dl.position.set(10, 20, 15); scene.add(dl);
+  const dl2 = new THREE.DirectionalLight(0xffffff, 0.6); dl2.position.set(-15, -5, -10); scene.add(dl2);
+  views[key] = { scene, camera, controls, css2d, home: { pos: camPos, target } };
+  return views[key];
+}
+
+function resize() {
+  if (!renderer) return;
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h);
+  css2dMap.setSize(w, h); css2dScatter.setSize(w, h);
+  for (const v of Object.values(views)) { v.camera.aspect = w / h; v.camera.updateProjectionMatrix(); }
+  pointScale = h / (2 * Math.tan(THREE.MathUtils.degToRad(45) / 2));
+  const sv = views.scatter;
+  if (sv) for (const o of [sv.on, sv.off]) if (o) o.material.uniforms.uScale.value = pointScale;
+}
+
+/* ===================================== VIEW 1: proof map ===================================== */
+const nodeById = Object.fromEntries(NODES.map((n) => [n.id, n]));
+const selected = { map: null };
+
+// Global spread of the proof-map layout (node `pos` values are multiplied by these).
+const LAYOUT_SCALE = [1.2, 1.15, 1];
+const layoutPos = (n) => new THREE.Vector3(n.pos[0] * LAYOUT_SCALE[0], n.pos[1] * LAYOUT_SCALE[1], n.pos[2] * LAYOUT_SCALE[2]);
+
+function shapeGeometry(shape, r) {
+  switch (shape) {
+    case 'sphere': return new THREE.SphereGeometry(r, 32, 20);
+    case 'cube': return new THREE.BoxGeometry(r * 1.55, r * 1.55, r * 1.55);
+    case 'octahedron': return new THREE.OctahedronGeometry(r * 1.2);
+    case 'drum': return new THREE.CylinderGeometry(r * 1.05, r * 1.05, r * 0.9, 32);
+    case 'ring': return new THREE.TorusGeometry(r * 0.85, r * 0.32, 16, 40);
+    case 'cone': return new THREE.ConeGeometry(r * 1.05, r * 1.7, 4);
+    case 'belted': return new THREE.SphereGeometry(r, 32, 20);
+    case 'capsule': return new THREE.CapsuleGeometry(r * 0.62, r * 1.3, 8, 20);
+  }
+}
+
+function buildMap() {
+  const v = makeView('map', css2dMap, [-1, -4, 64], [6, -8, 0]);
+  const meshes = [];
+  for (const n of NODES) {
+    const st = STATUS[n.status];
+    const r = 0.6 * (n.size || 1);
+    const geo = shapeGeometry(st.shape, r);
+    const mat = new THREE.MeshStandardMaterial({ color: st.color, roughness: 0.55, metalness: 0.0, transparent: true });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.copy(layoutPos(n));
+    if (st.shape === 'drum') mesh.rotation.x = 0.35;
+    if (st.shape === 'cube') mesh.rotation.set(0.4, 0.6, 0);
+    if (st.shape === 'capsule') mesh.rotation.z = Math.PI / 2;
+    if (st.shape === 'belted') {
+      // known result, also re-derived here: blue sphere with a green 'proved here' belt
+      const belt = new THREE.Mesh(new THREE.TorusGeometry(r * 1.08, r * 0.17, 12, 40), new THREE.MeshStandardMaterial({ color: '#008a17', roughness: 0.5, transparent: true }));
+      belt.rotation.x = Math.PI / 2 - 0.35;
+      mesh.add(belt);
+    }
+    const outline = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0x191919, side: THREE.BackSide, transparent: true }));
+    outline.scale.setScalar(1.09);
+    mesh.add(outline);
+    mesh.userData = { node: n, r, outline };
+    v.scene.add(mesh);
+    meshes.push(mesh);
+    const div = document.createElement('div');
+    div.className = 'nlabel';
+    div.innerHTML = `${esc(n.label)}<br><span class="st">${statusIcon(n.status, 10)} ${esc(st.label)}</span>`;
+    div.addEventListener('click', (e) => { e.stopPropagation(); selectNode(n.id); });
+    const lab = new CSS2DObject(div);
+    lab.position.set(0, -r * 1.25, 0);
+    lab.center.set(0.5, 0);
+    mesh.add(lab);
+    n._mesh = mesh; n._label = div;
+  }
+  // edges
+  const up = new THREE.Vector3(0, 1, 0);
+  for (const [from, to, type, label] of EDGES) {
+    const a = nodeById[from], b = nodeById[to];
+    if (!a || !b) { console.warn('edge with unknown node', from, to); continue; }
+    const et = EDGE_TYPES[type];
+    const A = layoutPos(a), B = layoutPos(b);
+    const dir = B.clone().sub(A); const len = dir.length(); dir.normalize();
+    const ra = a._mesh.userData.r * 1.35, rb = b._mesh.userData.r * 1.35, head = 0.5;
+    const start = A.clone().addScaledVector(dir, ra), end = B.clone().addScaledVector(dir, -(rb + head));
+    const L = Math.max(0.01, len - ra - rb - head);
+    const group = new THREE.Group();
+    const mat = new THREE.MeshBasicMaterial({ color: et.color, transparent: true, opacity: 0.85 });
+    const quat = new THREE.Quaternion().setFromUnitVectors(up, dir);
+    const radius = type === 'checks' || type === 'claims' ? 0.07 : 0.045;
+    const pieces = [];
+    if (!et.dash) pieces.push([0, L]);
+    else {
+      let pos = 0, i = 0;
+      while (pos < L) { const d = et.dash[i % et.dash.length]; if (i % 2 === 0) pieces.push([pos, Math.min(L, pos + d)]); pos += d; i++; }
+    }
+    for (const [s0, s1] of pieces) {
+      const seg = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, Math.max(0.01, s1 - s0), 6), mat);
+      seg.quaternion.copy(quat);
+      seg.position.copy(start).addScaledVector(dir, (s0 + s1) / 2);
+      group.add(seg);
+    }
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(0.2, head, 12), mat);
+    cone.quaternion.copy(quat);
+    cone.position.copy(end).addScaledVector(dir, head / 2);
+    group.add(cone);
+    const ldiv = document.createElement('div');
+    ldiv.className = 'elabel';
+    ldiv.textContent = `${EDGE_TYPES[type].label.split(' (')[0]}${label ? ': ' + label : ''}`;
+    const lobj = new CSS2DObject(ldiv);
+    lobj.position.copy(A).lerp(B, 0.5);
+    lobj.visible = false;
+    group.add(lobj);
+    group.userData = { from, to, type, mat, lobj };
+    v.scene.add(group);
+    (a._edges ||= []).push(group); (b._edges ||= []).push(group);
+  }
+  v.meshes = meshes;
+  v.edges = v.scene.children.filter((c) => c.userData && c.userData.mat);
+  // legend
+  const lg = document.getElementById('legend-map');
+  lg.innerHTML = `<div class="ttl">Status (colour + shape)</div>` +
+    Object.keys(STATUS).map((k) => `<div class="row">${statusIcon(k)} ${esc(STATUS[k].label)}</div>`).join('') +
+    `<div class="br"></div><div class="ttl">Arrow A → B: A …</div>` +
+    Object.keys(EDGE_TYPES).map((k) => `<div class="row">${edgeIcon(k)} ${esc(EDGE_TYPES[k].label)}</div>`).join('');
+}
+
+function selectNode(id) {
+  selected.map = id;
+  const v = views.map;
+  if (v) {
+    const rel = new Set([id]);
+    for (const [f, t] of EDGES) { if (f === id) rel.add(t); if (t === id) rel.add(f); }
+    for (const n of NODES) {
+      const on = !id || rel.has(n.id);
+      n._mesh.traverse((o) => { if (o.isMesh && o !== n._mesh.userData.outline) o.material.opacity = on ? 1 : 0.25; });
+      n._mesh.userData.outline.material.opacity = on ? 1 : 0.2;
+      n._mesh.scale.setScalar(n.id === id ? 1.25 : 1);
+      n._label.classList.toggle('sel', n.id === id);
+      n._label.classList.toggle('dim', !on);
+    }
+    for (const g of v.edges) {
+      const inc = id && (g.userData.from === id || g.userData.to === id);
+      g.userData.mat.opacity = !id ? 0.85 : inc ? 1 : 0.12;
+      g.userData.lobj.visible = !!inc && labelsOn;
+    }
+  }
+  renderPanel();
+}
+
+function sourceHtml(n) {
+  return n.source.map(([t, u]) => u ? `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>` : `<li>${esc(t)}</li>`).join('');
+}
+
+function renderNodePanel(n) {
+  const st = STATUS[n.status];
+  const out = EDGES.filter((e) => e[0] === n.id), inn = EDGES.filter((e) => e[1] === n.id);
+  const conn = (list, dirOut) => list.map(([f, t, type, label]) => {
+    const other = nodeById[dirOut ? t : f];
+    const verb = EDGE_TYPES[type].label.split(' (')[0];
+    return `<li>${dirOut ? `<i>${esc(verb)}</i> ` : ''}<button class="linklike" data-node="${other.id}">${esc(other.label)}</button>${dirOut ? '' : ` <i>${esc(verb)}</i> this`}${label ? ` <span class="muted">(${esc(label)})</span>` : ''}</li>`;
+  }).join('');
+  const residCount = window.RESIDUAL_DATA ? fmt(window.RESIDUAL_DATA.count) : '?';
+  panel.innerHTML = `
+    <button class="linklike" id="back">← all statements</button>
+    <h2>${esc(n.label)}</h2>
+    <div class="statusline">${statusIcon(n.status, 16)} ${esc(st.label)}</div>
+    <h3>Statement</h3>
+    <div class="stmt">${n.stmt}</div>
+    <div class="notes">${n.notes.replace('%RESID%', residCount)}</div>
+    <h3>Source</h3><ul>${sourceHtml(n)}</ul>
+    <p><a href="${MD}#${n.section}" target="_blank">Section in erdos_straus.md ↗</a>
+      <span class="muted">(GitHub-style anchor <code>#${esc(n.section)}</code>)</span></p>
+    ${n.scatter ? `<p><button class="btn primary" id="to-scatter">Show these primes in view 2 →</button></p>` : ''}
+    ${out.length ? `<h3>This statement …</h3><ul>${conn(out, true)}</ul>` : ''}
+    ${inn.length ? `<h3>… and is the target of</h3><ul>${conn(inn, false)}</ul>` : ''}`;
+  panel.querySelector('#back').onclick = () => selectNode(null);
+  panel.querySelectorAll('[data-node]').forEach((b) => (b.onclick = () => selectNode(b.dataset.node)));
+  const ts = panel.querySelector('#to-scatter');
+  if (ts) ts.onclick = () => { switchTab('scatter'); setFilter(n.scatter); };
+  typeset(panel);
+}
+
+function renderMapOverview() {
+  const groups = Object.keys(STATUS).map((k) => {
+    const items = NODES.filter((n) => n.status === k);
+    if (!items.length) return '';
+    return `<h3>${statusIcon(k)} ${esc(STATUS[k].label)} (${items.length})</h3><ul>` +
+      items.map((n) => `<li><button class="linklike" data-node="${n.id}">${esc(n.label)}</button></li>`).join('') + '</ul>';
+  }).join('');
+  panel.innerHTML = `<h2>Proof map</h2>
+    <p>The spine runs top to bottom: the conjecture for all <i>n</i> reduces to primes; primes <i>p</i> ≡ 3 (mod 4) are classical; for <i>p</i> ≡ 1 (mod 4) an exact construction settles everything except the <b>residual primes</b>; for those we shift the first denominator to <i>x</i> = (<i>p</i>+3)/4 + <i>s</i> and ask which shift <i>s</i> works. Shifts 1, 2 and 3 now have exact criteria: Theorem 1 (known, Dahan), Theorem 2 and Theorem 3 (ours, both reviewed). Shifts ≥ 4 in general are open. At the bottom, sieve bounds (Theorem 4, reviewed) show shift failures are rare, and, modulo an unrefereed cited lower bound, almost all residual primes succeed at shift 1 (Corollary 3).</p>
+    <p class="muted">Nothing here proves the conjecture: the residual primes remain open, and “almost all” is not “all”. All statements, grouped by status (click one):</p>${groups}`;
+  panel.querySelectorAll('[data-node]').forEach((b) => (b.onclick = () => selectNode(b.dataset.node)));
+}
+
+function renderPanel() {
+  if (active === 'map') {
+    if (selected.map) renderNodePanel(nodeById[selected.map]); else renderMapOverview();
+  } else renderScatterPanel();
+}
+
+/* ===================================== VIEW 2: residual primes ===================================== */
+const DATA = window.RESIDUAL_DATA;
+const PTS = { p: [], s: [], f: [], pos: null };
+const SX = 4.2, SY = 0.6; // world units per decade of p, per unit of shift
+const X0 = 1.8;
+// z lanes: the 24 (p mod 5, p mod 7) pairs, grouped by quadratic character.
+const QR5 = [1, 4], NR5 = [2, 3], QR7 = [1, 2, 4], NR7 = [3, 5, 6];
+const LANE_GROUPS = [
+  { key: 'A', label: "Mordell's six classes (p QR mod 5 and mod 7)", m5: QR5, m7: QR7 },
+  { key: 'C', label: 'p NR mod 5 → Thm 2: s ≤ 3', m5: NR5, m7: QR7 },
+  { key: 'B', label: 'p NR mod 7 → Thm 1: s = 1', m5: QR5, m7: NR7 },
+  { key: 'D', label: 'p NR mod 5 and 7 → Thm 1: s = 1', m5: NR5, m7: NR7 },
+];
+const LANES = []; // {m5, m7, z, group}
+{
+  let z = 0;
+  LANE_GROUPS.forEach((g, gi) => {
+    g.z0 = z;
+    for (const a of g.m5) for (const b of g.m7) { LANES.push({ m5: a, m7: b, z, group: g }); z += 0.75; }
+    g.z1 = z - 0.75;
+    z += 1.6;
+  });
+}
+const laneOf = (p) => LANES.find((l) => l.m5 === p % 5 && l.m7 === p % 7);
+const binOf = (s) => SHIFT_BINS.find((b) => s >= b.lo && s <= b.hi);
+let currentFilter = 'all';
+let pointScale = 1000; // pixels per world unit at depth 1; set in resize()
+let selectedPoint = -1;
+
+function decode() {
+  let p = 1;
+  for (let i = 0; i < DATA.count; i++) {
+    p += 24 * DATA.p_gap_over_24[i];
+    PTS.p.push(p); PTS.s.push(DATA.min_shift[i]); PTS.f.push(DATA.flags[i]);
+  }
+  PTS.pos = new Float32Array(DATA.count * 3);
+  for (let i = 0; i < DATA.count; i++) {
+    const p = PTS.p[i], lane = laneOf(p);
+    // deterministic jitter inside the lane so that dots do not sit on one line
+    const h = Math.sin(p * 12.9898) * 43758.5453, j = (h - Math.floor(h)) - 0.5;
+    PTS.pos[3 * i] = (Math.log10(p) - X0) * SX;
+    PTS.pos[3 * i + 1] = (PTS.s[i] - 1) * SY;
+    PTS.pos[3 * i + 2] = lane.z + j * 0.5;
+  }
+}
+
+const pointVS = `
+  attribute vec3 aColor; varying vec3 vColor; uniform float uSize; uniform float uScale;
+  void main() { vColor = aColor; vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    gl_PointSize = uSize * uScale / -mv.z; gl_Position = projectionMatrix * mv; }`;
+const pointFS = `
+  varying vec3 vColor; uniform float uAlpha;
+  void main() { vec2 c = gl_PointCoord - 0.5; float r = length(c); if (r > 0.5) discard;
+    vec3 col = r > 0.42 ? vColor * 0.62 : vColor; gl_FragColor = vec4(col, uAlpha); }`;
+
+function makePoints(indices, alpha, sizeMul, grey) {
+  const pos = new Float32Array(indices.length * 3), col = new Float32Array(indices.length * 3);
+  const c = new THREE.Color();
+  indices.forEach((i, k) => {
+    pos.set(PTS.pos.subarray(3 * i, 3 * i + 3), 3 * k);
+    c.set(grey ? '#bdbdbd' : binOf(PTS.s[i]).color);
+    col.set([c.r, c.g, c.b], 3 * k);
+  });
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute('aColor', new THREE.BufferAttribute(col, 3));
+  const mat = new THREE.ShaderMaterial({
+    vertexShader: pointVS, fragmentShader: pointFS, transparent: alpha < 1, depthWrite: alpha >= 1,
+    uniforms: { uSize: { value: 0.2 * sizeMul }, uScale: { value: pointScale }, uAlpha: { value: alpha } },
+  });
+  const pts = new THREE.Points(geo, mat);
+  pts.userData.indices = indices;
+  return pts;
+}
+
+function buildScatter() {
+  decode();
+  const zMax = LANES[LANES.length - 1].z, xMax = (7 - X0) * SX, yMax = 25 * SY;
+  const center = [xMax / 2, 4, zMax / 2];
+  const v = makeView('scatter', css2dScatter, [-12, 17, zMax + 20], [center[0] + 1, 3, center[2]]);
+  v.center = center;
+  // floor bands per lane group
+  for (const g of LANE_GROUPS) {
+    const band = new THREE.Mesh(new THREE.PlaneGeometry(xMax + 1, g.z1 - g.z0 + 0.7),
+      new THREE.MeshBasicMaterial({ color: g.key === 'A' ? 0xf3dede : 0xececec, side: THREE.DoubleSide }));
+    band.rotation.x = -Math.PI / 2;
+    band.position.set(xMax / 2, -0.35, (g.z0 + g.z1) / 2);
+    v.scene.add(band);
+    const gl = document.createElement('div'); gl.className = 'grplabel'; gl.textContent = g.label;
+    const o = new CSS2DObject(gl); o.position.set(xMax + 1.2, -0.35, (g.z0 + g.z1) / 2); o.center.set(0, 0.5);
+    v.scene.add(o); (v.labels ||= []).push(o);
+  }
+  // lane tick labels at the left edge
+  for (const l of LANES) {
+    const d = document.createElement('div'); d.className = 'axlabel'; d.textContent = `(${l.m5}, ${l.m7})`;
+    const o = new CSS2DObject(d); o.position.set(-0.7, -0.35, l.z); o.center.set(1, 0.5); v.scene.add(o); v.labels.push(o);
+  }
+  // axes
+  const axMat = new THREE.LineBasicMaterial({ color: 0x555555 });
+  const line = (a, b, m = axMat) => v.scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(...a), new THREE.Vector3(...b)]), m));
+  const zb = zMax + 0.8;
+  line([0, -0.35, zb], [xMax, -0.35, zb]);
+  line([0, -0.35, zb], [0, yMax, zb]);
+  line([0, -0.35, -0.8], [0, -0.35, zb]);
+  const gridMat = new THREE.LineBasicMaterial({ color: 0xd6d6d6 });
+  const addLabel = (txt, pos, cls = 'axlabel', center = [0.5, 0.5]) => {
+    const d = document.createElement('div'); d.className = cls; d.innerHTML = txt;
+    const o = new CSS2DObject(d); o.position.set(...pos); o.center.set(...center); v.scene.add(o); v.labels.push(o); return o;
+  };
+  for (let e = 2; e <= 7; e++) {
+    const x = (e - X0) * SX;
+    line([x, -0.35, zb], [x, -0.35, zb + 0.3]);
+    line([x, -0.34, -0.5], [x, -0.34, zb], gridMat);
+    addLabel(`10<sup>${e}</sup>`, [x, -0.9, zb + 0.6]);
+  }
+  addLabel('prime p (log scale) →', [xMax / 2, -1.9, zb + 0.9], 'axtitle');
+  for (const s of [1, 2, 3, 4, 5, 7, 10, 14, 20, 26]) {
+    const y = (s - 1) * SY;
+    line([-0.3, y, zb], [0, y, zb]);
+    line([0, y, zb], [xMax, y, zb], gridMat);
+    addLabel(String(s), [-0.6, y, zb], 'axlabel', [1, 0.5]);
+  }
+  addLabel('minimal shift s ↑<br><span style="font-weight:400">(first denominator x = (p+3)/4 + s)</span>', [-0.6, yMax + 1.3, zb], 'axtitle', [0.5, 0.5]);
+  addLabel('(p mod 5, p mod 7) ↘', [-0.7, -0.35, -1.4], 'axtitle', [1, 0.5]);
+  // records
+  for (const rec of DATA.records) {
+    const i = PTS.p.indexOf(rec.p);
+    const pos = PTS.pos.subarray(3 * i, 3 * i + 3);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.06, 10, 30), new THREE.MeshBasicMaterial({ color: 0x191919 }));
+    ring.position.set(pos[0], pos[1], pos[2]);
+    ring.userData.billboard = true;
+    v.scene.add(ring);
+    const d = document.createElement('div'); d.className = 'rlabel'; d.textContent = `p = ${fmt(rec.p)} · s = ${rec.s}`;
+    d.addEventListener('click', (e) => { e.stopPropagation(); selectPoint(i); });
+    const o = new CSS2DObject(d); o.position.set(pos[0], pos[1] + 0.35, pos[2]); o.center.set(0.5, 1); v.scene.add(o); v.labels.push(o);
+    (v.rings ||= []).push(ring);
+  }
+  // legend
+  const lg = document.getElementById('legend-scatter');
+  lg.innerHTML = `<div class="ttl">Colour = minimal shift (also the height)</div>` +
+    SHIFT_BINS.map((b) => `<div class="row"><span class="swatch" style="background:${b.color}"></span> ${b.label}</div>`).join('') +
+    `<div class="row"><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="none" stroke="#191919" stroke-width="2"/></svg> record prime (OEIS A400619)</div>
+     <div class="row"><span class="swatch" style="background:#bdbdbd;border-color:#999"></span> not in current filter</div>
+     <div class="row"><span class="swatch" style="background:#f3dede;border-radius:2px"></span> floor band: Mordell's six classes</div>
+     <div class="muted" style="margin-top:4px">Depth position inside a lane is jittered for visibility.</div>`;
+  setFilter('all', true);
+}
+
+function setFilter(key, silent) {
+  currentFilter = key;
+  const v = views.scatter;
+  if (!v) { if (!silent) renderPanel(); return; }
+  if (v.on) { v.scene.remove(v.on); v.on.geometry.dispose(); }
+  if (v.off) { v.scene.remove(v.off); v.off.geometry.dispose(); }
+  const test = FILTERS[key].test, on = [], off = [];
+  for (let i = 0; i < PTS.p.length; i++) (test(PTS.s[i], PTS.f[i], PTS.p[i]) ? on : off).push(i);
+  v.on = makePoints(on, 1, 1, false);
+  v.off = makePoints(off, 0.22, 0.75, true);
+  v.scene.add(v.off); v.scene.add(v.on);
+  v.nOn = on.length;
+  if (!silent) renderPanel();
+}
+
+function pointFacts(i) {
+  const p = PTS.p[i], s = PTS.s[i], f = PTS.f[i];
+  const sol = shiftSolution(p, s);
+  const f7 = factorSmall((p + 7) / 4), f11 = factorSmall((p + 11) / 4), f15 = factorSmall((p + 15) / 4);
+  const fstr = (fs) => fs.map(([q, e]) => (e > 1 ? `${q}^{${e}}` : `${q}`)).join('\\cdot ');
+  return { p, s, f, sol, f7, f11, f15, fstr };
+}
+
+function selectPoint(i) { selectedPoint = i; renderPanel(); }
+
+function renderScatterPanel() {
+  const opts = Object.entries(FILTERS).map(([k, fl]) => `<option value="${k}" ${k === currentFilter ? 'selected' : ''}>${esc(fl.label)}</option>`).join('');
+  const v = views.scatter;
+  let detail = '<p class="muted">Hover a dot to see its representation; click a dot (or a record label) to pin its details here.</p>';
+  if (selectedPoint >= 0) {
+    const { p, s, f, sol, f7, f11, f15, fstr } = pointFacts(selectedPoint);
+    const mord = (f & 8) !== 0;
+    const t1 = (f & 1) !== 0, t2 = (f & 2) !== 0;
+    detail = `<h3>Selected prime</h3>
+      <div class="stmt">${tex(`\\frac{4}{${p}}=\\frac{1}{${sol.x}}+\\frac{1}{${sol.y}}+\\frac{1}{${sol.z}}`, true)}</div>
+      <table class="small">
+        <tr><th>p</th><td>${fmt(p)} &nbsp;(p mod 5 = ${p % 5}, p mod 7 = ${p % 7}, p mod 840 = ${p % 840})</td></tr>
+        <tr><th>minimal shift</th><td>s = ${s}, m = 4s+3 = ${sol.m}, x = (p+3)/4 + s = ${fmt(sol.x)}</td></tr>
+        <tr><th>solution</th><td>${sol.type} (Lemma 1, divisor t = ${fmt(sol.t)} of x²)</td></tr>
+        <tr><th>(p+7)/4</th><td>${tex(fstr(f7))}: Theorem 1 condition <b>${t1 ? 'holds' : 'fails'}</b> → shift 1 ${t1 ? 'succeeds' : 'fails'}</td></tr>
+        <tr><th>(p+11)/4</th><td>${tex(fstr(f11))}: Theorem 3 says shift 2 <b>${(f & 32) ? 'fails' : 'succeeds'}</b>${(f & 32) ? ' (case ' + (f11.every(([q]) => [1, 3, 4, 5, 9].includes(q % 11)) ? 'a' : 'b') + ')' : ''}</td></tr>
+        <tr><th>(p+15)/4</th><td>${tex(fstr(f15))}: Theorem 2 condition <b>${t2 ? 'holds' : 'fails'}</b> → shift 3 ${t2 ? 'succeeds' : 'fails'}</td></tr>
+        <tr><th>Mordell class</th><td>${mord ? 'yes (one of the six classes mod 840)' : 'no → the Corollary guarantees s ≤ 3'}</td></tr>
+      </table>
+      <p>${RECORD_SET.has(p) ? '<b>Record prime</b> (OEIS A400619). ' : ''}Read more:
+        <button class="linklike" data-node="${s === 1 ? 's1' : s === 2 ? 's2' : s === 3 ? 's3' : 's4'}">${s === 1 ? 'Theorem 1' : s === 2 ? 'Theorem 3' : s === 3 ? 'Theorem 2' : 'shifts ≥ 4 (open)'}</button>
+        · <button class="linklike" data-node="lem1">Lemma 1</button>
+        · <button class="linklike" data-node="${mord ? 'mordell' : 'cor'}">${mord ? "Mordell's classes" : 'Corollary'}</button></p>
+      <p class="muted">y, z are recomputed in the browser from Lemma 1 (same search order as erdos_shift_criterion.py) and checked with exact BigInt arithmetic.</p>`;
+  }
+  const counts = DATA ? Object.entries(DATA.min_shift_counts).map(([k, n]) => `<tr><td>${k}</td><td>${fmt(n)}</td></tr>`).join('') : '';
+  panel.innerHTML = `<h2>Residual primes below 10<sup>${Math.round(Math.log10(DATA.limit))}</sup></h2>
+    <p>${fmt(DATA.count)} primes <i>p</i> ≡ 1 (mod 24) for which every prime factor of (<i>p</i>+3)/4 is 1 (mod 3). For each, the smallest shift <i>s</i> ≥ 1 such that <i>x</i> = (<i>p</i>+3)/4 + <i>s</i> starts a representation (Lemma 1). Every prime here has one: this is a <b>finite computation</b>, not a proof.</p>
+    <p><b>What to look for.</b> Dots above <i>s</i> = 3 appear only in the pink floor band (Mordell's six classes): that is the Corollary. In the two bands marked “Thm 1: s = 1” (p a nonresidue, NR, mod 7) every dot is at <i>s</i> = 1. QR = quadratic residue. Try the filter “p ≡ 7 or 10 mod 11” for Theorem 3. Large shifts are rare and get rarer slowly; the records are ringed.</p>
+    <label>Highlight: <select id="filter">${opts}</select></label>
+    <p class="muted">${v ? fmt(v.nOn) : '?'} of ${fmt(DATA.count)} highlighted.</p>
+    ${detail}
+    <h3>Minimal-shift counts (p &lt; 10<sup>${Math.round(Math.log10(DATA.limit))}</sup>)</h3>
+    <table class="small"><tr><th>s</th><th>primes</th></tr>${counts}</table>
+    <p class="muted">Data: <code>data.js</code>, generated by <code>make_data.py</code>, which also asserts Theorems 1–2 and the Corollary on every point.</p>`;
+  panel.querySelector('#filter').onchange = (e) => setFilter(e.target.value);
+  panel.querySelectorAll('[data-node]').forEach((b) => (b.onclick = () => { switchTab('map'); selectNode(b.dataset.node); }));
+}
+
+/* ===================================== interaction ===================================== */
+const raycaster = new THREE.Raycaster();
+const mouse = new THREE.Vector2();
+let down = null, hoverPending = null;
+
+function pick(ev) {
+  const r = renderer.domElement.getBoundingClientRect();
+  mouse.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
+  const v = views[active];
+  raycaster.setFromCamera(mouse, v.camera);
+  if (active === 'map') {
+    const hit = raycaster.intersectObjects(v.meshes, false)[0];
+    return hit ? hit.object.userData.node : null;
+  }
+  const dist = v.camera.position.distanceTo(v.controls.target);
+  raycaster.params.Points.threshold = 0.006 * dist;
+  const hits = raycaster.intersectObject(v.on, false);
+  if (!hits.length) return null;
+  // nearest to the ray, then nearest to the camera
+  hits.sort((a, b) => a.distanceToRay - b.distanceToRay || a.distance - b.distance);
+  return v.on.userData.indices[hits[0].index];
+}
+
+function onMove(ev) {
+  if (!renderer) return;
+  hoverPending = ev;
+}
+function processHover() {
+  const ev = hoverPending; hoverPending = null;
+  if (!ev || down) return;
+  const res = pick(ev);
+  const r = stage.getBoundingClientRect();
+  if (res === null || res === undefined) { tooltip.style.display = 'none'; renderer.domElement.style.cursor = ''; return; }
+  renderer.domElement.style.cursor = 'pointer';
+  if (active === 'map') {
+    tooltip.innerHTML = `<b>${esc(res.label)}</b><br>${statusIcon(res.status, 11)} ${esc(STATUS[res.status].label)}<br><span class="muted">click for the statement</span>`;
+  } else {
+    const p = PTS.p[res], s = PTS.s[res], sol = shiftSolution(p, s);
+    tooltip.innerHTML = `<b>p = ${fmt(p)}</b> · minimal shift <b>s = ${s}</b> · m = ${sol.m}<br>
+      x = (p+3)/4 + s = ${fmt(sol.x)}<br>${tex(`\\frac{4}{${p}}=\\frac{1}{${sol.x}}+\\frac{1}{${sol.y}}+\\frac{1}{${sol.z}}`)}<br>
+      <span class="muted">(p mod 5, p mod 7) = (${p % 5}, ${p % 7}) · ${(PTS.f[res] & 8) ? "Mordell class" : 'not a Mordell class'}${RECORD_SET.has(p) ? ' · record' : ''}</span>`;
+  }
+  tooltip.style.display = 'block';
+  const x = ev.clientX - r.left + 14, y = ev.clientY - r.top + 14;
+  tooltip.style.left = Math.min(x, r.width - tooltip.offsetWidth - 8) + 'px';
+  tooltip.style.top = Math.min(y, r.height - tooltip.offsetHeight - 8) + 'px';
+}
+
+function switchTab(key) {
+  if (active === key) { renderPanel(); return; }
+  active = key;
+  document.getElementById('tab-map').setAttribute('aria-selected', key === 'map');
+  document.getElementById('tab-scatter').setAttribute('aria-selected', key === 'scatter');
+  document.getElementById('overlay-map').style.display = key === 'map' ? '' : 'none';
+  document.getElementById('overlay-scatter').style.display = key === 'scatter' ? '' : 'none';
+  document.getElementById('legend-map').style.display = key === 'map' ? '' : 'none';
+  document.getElementById('legend-scatter').style.display = key === 'scatter' ? '' : 'none';
+  for (const [k, v] of Object.entries(views)) v.controls.enabled = k === key;
+  tooltip.style.display = 'none';
+  renderPanel();
+}
+
+document.getElementById('tab-map').onclick = () => switchTab('map');
+document.getElementById('tab-scatter').onclick = () => switchTab('scatter');
+document.getElementById('reset').onclick = () => {
+  const v = views[active]; if (!v) return;
+  v.camera.position.set(...v.home.pos); v.controls.target.set(...v.home.target); v.controls.update();
+};
+document.getElementById('toggle-labels').onclick = (e) => {
+  labelsOn = !labelsOn;
+  e.target.textContent = labelsOn ? 'Hide labels' : 'Show labels';
+  document.getElementById('overlay-map').style.visibility = labelsOn ? '' : 'hidden';
+  document.getElementById('overlay-scatter').style.visibility = labelsOn ? '' : 'hidden';
+  if (active === 'map') selectNode(selected.map);
+};
+
+function animate() {
+  requestAnimationFrame(animate);
+  const v = views[active];
+  if (!v) return;
+  v.controls.update();
+  if (hoverPending) processHover();
+  if (v.rings) for (const r of v.rings) r.quaternion.copy(v.camera.quaternion);
+  renderer.render(v.scene, v.camera);
+  v.css2d.render(v.scene, v.camera);
+}
+
+if (renderer) {
+  try {
+    buildMap();
+    if (!DATA) throw new Error('data.js did not load (window.RESIDUAL_DATA is missing); run make_data.py');
+    buildScatter();
+  } catch (e) {
+    document.getElementById('fail').style.display = 'block';
+    document.getElementById('fail-msg').textContent = e.message;
+    console.error(e);
+  }
+  resize();
+  window.addEventListener('resize', resize);
+  const cv = renderer.domElement;
+  cv.addEventListener('pointermove', onMove);
+  cv.addEventListener('pointerleave', () => { tooltip.style.display = 'none'; });
+  cv.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; tooltip.style.display = 'none'; });
+  cv.addEventListener('pointerup', (e) => {
+    const moved = down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5;
+    down = null;
+    if (moved) return;
+    const res = pick(e);
+    if (active === 'map') selectNode(res ? res.id : null);
+    else if (res !== null && res !== undefined) selectPoint(res);
+  });
+  animate();
+}
+if (DATA) {
+  document.getElementById('npts').textContent = fmt(DATA.count);
+  document.getElementById('plim').innerHTML = `10<sup>${Math.round(Math.log10(DATA.limit))}</sup>`;
+}
+renderPanel();
+// Deep links: index.html#scatter, #scatter=s4plus (a FILTERS key), #node=s1 (a NODES id).
+function applyHash() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h.startsWith('scatter')) { switchTab('scatter'); const k = h.split('=')[1]; if (k && FILTERS[k]) setFilter(k); }
+  else if (h.startsWith('node=') && nodeById[h.slice(5)]) { switchTab('map'); selectNode(h.slice(5)); }
+  else if (h === 'map') switchTab('map');
+}
+applyHash();
+window.addEventListener('hashchange', applyHash);
+window.__esReady = true;
+</script>
+<script>
+  // If the module never ran (CDN blocked, very old browser), say so instead of showing a blank stage.
+  setTimeout(function () {
+    if (!window.__esReady) {
+      var f = document.getElementById('fail'); f.style.display = 'block';
+      document.getElementById('fail-msg').textContent = 'The three.js module did not load.';
+    }
+  }, 6000);
+</script>
+</body>
+</html>

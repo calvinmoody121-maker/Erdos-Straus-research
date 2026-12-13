@@ -1,0 +1,163 @@
+{
+ "limit": 100000000,
+ "sieve_seconds": 0.7,
+ "main_seconds": 12.3,
+ "total_seconds": 21.0,
+ "residual": 289372,
+ "s1_ok": 235146,
+ "s1_fail": 54226,
+ "s3_ok": 201947,
+ "s3_fail": 87425,
+ "mismatch1": [],
+ "mismatch3": [],
+ "cor_violations": [],
+ "outside_mordell": 191998,
+ "both_fail": 29171,
+ "s1_fail_s3_ok": 25055,
+ "repeated_factor_x1": 28495,
+ "repeated_factor_x3": 16259,
+ "brute_checked": 84,
+ "brute_mismatch": [],
+ "first_residual": [
+  73,
+  193,
+  241,
+  313,
+  409,
+  433,
+  601,
+  673,
+  769,
+  1033,
+  1129,
+  1201,
+  1249,
+  1321,
+  1489
+ ],
+ "proof_branches": {
+  "T1 (x/7)=+1, q=3 mod 7": 15096,
+  "T1 (x/7)=+1, q=5 mod 7": 61433,
+  "T1 (x/7)=+1, q=6 mod 7": 15472,
+  "T1 (x/7)=-1, t=1": 47692,
+  "T1 (x/7)=-1, t=2": 47792,
+  "T1 (x/7)=-1, t=4": 47661,
+  "T2 all N-primes 7, p=13: t=2q^2": 20969,
+  "T2 all N-primes 7, p=1: t=2u (u=q1^2 q2)": 2584,
+  "T2 all N-primes 7, p=1: t=2u (u=q^3)": 1380,
+  "T2 all N-primes 7, p=4: t=2u (u=q1^2 q2)": 4310,
+  "T2 all N-primes 7, p=4: t=2u (u=q^3)": 1381,
+  "T2 some q=11 mod 15 -> Type I": 75628,
+  "T2 some q=13 mod 15 -> Type I": 55881,
+  "T2 some q=14 mod 15 -> Type I": 39814
+ },
+ "stress_limit": 10000000,
+ "stress": {
+  "n_1mod8": 165976,
+  "mis1_1mod8": 0,
+  "mis3_1mod8": 0,
+  "n_5mod8": 166202,
+  "mis1_5mod8": 13292,
+  "mis3_5mod8": 33795,
+  "ex_5mod8": [
+   [
+    29,
+    "s1",
+    {
+     "3": 2
+    },
+    false
+   ],
+   [
+    37,
+    "s3",
+    {
+     "13": 1
+    },
+    false
+   ],
+   [
+    61,
+    "s1",
+    {
+     "17": 1
+    },
+    false
+   ],
+   [
+    157,
+    "s3",
+    {
+     "43": 1
+    },
+    false
+   ],
+   [
+    181,
+    "s3",
+    {
+     "7": 2
+    },
+    false
+   ],
+   [
+    277,
+    "s3",
+    {
+     "73": 1
+    },
+    false
+   ],
+   [
+    349,
+    "s3",
+    {
+     "7": 1,
+     "13": 1
+    },
+    false
+   ],
+   [
+    373,
+    "s3",
+    {
+     "97": 1
+    },
+    false
+   ],
+   [
+    397,
+    "s3",
+    {
+     "103": 1
+    },
+    false
+   ],
+   [
+    613,
+    "s3",
+    {
+     "157": 1
+    },
+    false
+   ]
+  ],
+  "proof_branches_all_primes": {
+   "T1 (x/7)=+1, q=3 mod 7": 45842,
+   "T1 (x/7)=+1, q=5 mod 7": 13934,
+   "T1 (x/7)=+1, q=6 mod 7": 4377,
+   "T1 (x/7)=-1, t=1": 27729,
+   "T1 (x/7)=-1, t=2": 27659,
+   "T1 (x/7)=-1, t=4": 27703,
+   "T2 all N-primes 7, p=13: t=2q^2": 4560,
+   "T2 all N-primes 7, p=1: t=2u (u=q1^2 q2)": 484,
+   "T2 all N-primes 7, p=1: t=2u (u=q^3)": 327,
+   "T2 all N-primes 7, p=4: t=2u (u=q1^2 q2)": 900,
+   "T2 all N-primes 7, p=4: t=2u (u=q^3)": 342,
+   "T2 all N-primes 7, p=7: t=2": 5737,
+   "T2 some q=11 mod 15 -> Type I": 20728,
+   "T2 some q=13 mod 15 -> Type I": 15844,
+   "T2 some q=14 mod 15 -> Type I": 13551
+  }
+ }
+}

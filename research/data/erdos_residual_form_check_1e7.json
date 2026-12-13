@@ -1,0 +1,8 @@
+{
+  "limit": 10000000,
+  "residual_primes": 35750,
+  "form_primes": 35750,
+  "residual_not_form": [],
+  "form_not_residual": [],
+  "agree": true
+}

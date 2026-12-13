@@ -1,7 +1,7 @@
 # Erdős–Straus conjecture: first investigation
 
-**Status checked:** 2026-12-12  
-**Scope:** an exact construction for one family of primes, plus a finite search beyond it. This is not a claim of a full solution.
+**Status checked:** 2026-12-13  
+**Scope:** an exact construction for one family of primes, exact criteria for the shifts $s=1$, $2$ and $3$, sieve upper bounds for how often they fail, and finite searches. Known results are credited where they appear. This is not a claim of a full solution.
 
 ## Statement and status
 
@@ -11,7 +11,7 @@ $$
 \frac4n=\frac1x+\frac1y+\frac1z.
 $$
 
-Thomas Bloom's [Erdős Problem #242](https://www.erdosproblems.com/forum/thread/242) lists the conjecture as open. That page notes that it suffices to prove the claim for prime $n$, and it reports computational verification for all $n\le10^{18}$. A finite check does not establish the universal statement. Elsholtz and Tao's [paper on counting solutions](https://arxiv.org/abs/1107.1010) also states the conjecture and studies how many representations exist.
+Thomas Bloom's [Erdős Problem #242](https://www.erdosproblems.com/forum/thread/242) lists the conjecture as open. That page notes that it suffices to prove the claim for prime $n$. It reports verification for all $n\le10^{18}$, citing a 2025 preprint ([arXiv:2509.00128](https://arxiv.org/abs/2509.00128), not peer reviewed) that extended Salez's 2014 verification up to $10^{17}$. A claimed proof was posted in February 2026 ([arXiv:2602.11774](https://arxiv.org/abs/2602.11774)); it has not been verified, and the problem is still listed as open. A finite check does not establish the universal statement. Elsholtz and Tao's [paper on counting solutions](https://arxiv.org/abs/1107.1010) also states the conjecture and studies how many representations exist.
 
 ## An exact construction
 
@@ -47,7 +47,7 @@ Thus every prime $p\equiv1\pmod4$ for which $p(p+3)/4$ has a prime factor congru
 
 - If $p\equiv5\pmod8$, then $p+3\equiv0\pmod8$, so $a$ and $A$ are even, and $q=2$ works.
 - If $p\equiv17\pmod{24}$, then $p\equiv2\pmod3$, so $q=p$ works.
-- The construction leaves a prime $p\equiv1\pmod4$ untreated only if $p\equiv1\pmod{24}$ and every prime factor of $(p+3)/4$ is congruent to $1$ modulo $3$. We call these primes *residual*.
+- The construction leaves a prime $p\equiv1\pmod4$ untreated only if $p\equiv1\pmod{24}$ and every prime factor of $(p+3)/4$ is congruent to $1$ modulo $3$. We call these primes *residual*. This is our own term, not a standard one. As shown below, they are exactly the primes $p\equiv1\pmod4$ that have no representation with first denominator $(p+3)/4$, the smallest value possible.
 
 Primes $p\equiv3\pmod4$ are covered by a classical identity: with $k=(p+1)/4$,
 
@@ -55,7 +55,7 @@ $$
 \frac4p=\frac1k+\frac1{pk}=\frac1k+\frac1{pk+1}+\frac1{pk(pk+1)},
 $$
 
-and $k<pk+1<pk(pk+1)$. Combined with the construction above and the reduction to prime $n$, the conjecture therefore holds for every $n>2$ if it holds for every residual prime. This reduction is weaker than known results: Mordell showed that the conjecture holds unless $n$ is congruent to $1$, $121$, $169$, $289$, $361$, or $529$ modulo $840$ (see the discussion in Elsholtz and Tao). Every residual prime is $1$ modulo $24$, consistent with those six classes.
+and $k<pk+1<pk(pk+1)$. Combined with the construction above and the reduction to prime $n$ (together with $n=4$, where $4/4=1/2+1/3+1/6$), the conjecture therefore holds for every $n>2$ if it holds for every residual prime. This reduction is weaker than known results: Mordell showed that the conjecture holds unless $n$ is congruent to $1$, $121$, $169$, $289$, $361$, or $529$ modulo $840$ (see the discussion in Elsholtz and Tao). Every residual prime is $1$ modulo $24$, consistent with those six classes.
 
 A failed construction is not a counterexample. For example, $p=73\equiv1\pmod{24}$ is residual, since $A=73\cdot19$ has no prime factor congruent to $2$ modulo $3$. Shifting $x$ by one works: take $x=20$, so that $m=4x-p=7$ and $D=px=1460$. The factorization $(my-D)(mz-D)=D^2$ with factors $10$ and $213160$ gives $y=210$ and $z=30660$. Thus
 
@@ -114,67 +114,264 @@ $$
 
 ## An exact criterion for a fixed shift
 
-Throughout this section, $p$ is a residual prime (so $p\equiv1\pmod{24}$ and $p\ge73$), $s\ge1$, $x=a+s$, $m=4s+3$, and $D=px$. We assume $m<p$, which holds for every shift used here. The symbol $\left(\frac{\cdot}{m}\right)$ is the Jacobi symbol.
+Throughout this section, $p$ is a residual prime (so $p\equiv1\pmod{24}$ and $p\ge73$), $s\ge1$, $x=a+s$, $m=4s+3$, and $D=px$. We assume $m<p$, which holds for every shift used here and implies $x<p/2$. The symbol $\left(\frac{\cdot}{m}\right)$ is the Jacobi symbol.
+
+**Prior work.** Lemma 1 is not new. It is Bradford's criterion for a fixed first denominator [Bradford 2024, Propositions 1–4]. It rests on the classical fact that $m/N$ is a sum of two unit fractions exactly when two divisors of $N$ have a sum divisible by $m$ (see Elsholtz and Tao, §2). In the terminology of Elsholtz and Tao, its two cases are the *Type II* solutions, in which $p$ divides two denominators, and the *Type I* solutions, in which $p$ divides one. Dahan states the same criterion as two branches, untwisted (Type II) and twisted (Type I) [Dahan 2026a, Thm 2.6 and Cor 2.7]. We give a short proof in our notation because the later results use this form.
 
 **Lemma 0.** $\gcd(D,m)=1$.
 
-*Proof.* Since $m<p$, we have $0<x<p$, so $\gcd(x,m)=\gcd(x,4x-p)=\gcd(x,p)=1$. Also $\gcd(p,m)=\gcd(p,4x)=1$, because $p$ is odd and does not divide $x$. $\square$
+*Proof.* Since $0<m<p$ and $p$ is prime, $\gcd(p,m)=1$. Any common divisor of $x$ and $m$ divides $4x-m=p$, so $\gcd(x,m)=1$. $\square$
 
-**Lemma 1 (divisor criterion).** The equation $4/p=1/x+1/y+1/z$ has a solution in integers $x<y<z$ with this $x$ if and only if $x^2$ has a divisor $t$ with
+**Lemma 1 (Bradford's criterion).** The equation $4/p=1/x+1/y+1/z$ has a solution in integers $y<z$ with this $x$ if and only if $x^2$ has a divisor $t$ with
 
 $$
 t\equiv-x\pmod m\qquad\text{or}\qquad t\equiv-\tfrac14\equiv-(s+1)\pmod m.
 $$
 
-In the first case take $d=pt$; in the second, $d=p^2t$. Then $y$ and $z$ are $(D+d)/m$ and $(D+D^2/d)/m$, in increasing order.
+In the first case put $d=pt$; this gives a Type II solution, with $p$ dividing both $y$ and $z$. In the second case put $d=p^2t$; this gives a Type I solution, with $p$ dividing exactly one of $y$ and $z$. In both cases $y<z$ are the two numbers $(D+d)/m$ and $(D+D^2/d)/m$, sorted. Every solution has $x<y$, so $x$ is automatically the smallest denominator.
 
-*Proof.* As shown above, solutions $y<z$ correspond to divisors $d<D^2/d$ of $D^2$ with $d\equiv-D$ and $D^2/d\equiv-D\pmod m$. By Lemma 0, $d$ is invertible modulo $m$, and then $D^2/d\equiv D^2(-D)^{-1}=-D$, so the second congruence follows from the first. The pair $\{d,D^2/d\}$ is never a repeated divisor $d=D$, since $2D\not\equiv0\pmod m$ for odd $m$. The condition $y>x$ is automatic: $y>D/m=px/m>x$ because $p>m$.
+*Proof.* As shown above, solutions $y<z$ correspond to divisors $d<D^2/d$ of $D^2$ with $d\equiv-D$ and $D^2/d\equiv-D\pmod m$. By Lemma 0, $d$ is invertible modulo $m$, and then $D^2/d\equiv D^2(-D)^{-1}=-D$, so the second congruence follows from the first. The case $d=D$ cannot occur, because $m$ is odd and coprime to $D$, so $m\nmid2D$. Also $y>D/m=px/m>x$, because $p>m$.
 
-Since $\gcd(p,x)=1$, every divisor of $D^2=p^2x^2$ is $d=p^kt$ with $k\in\{0,1,2\}$ and $t\mid x^2$. Modulo $m$ we have $4x\equiv p$, so $-D=-px\equiv-4x^2$, and the condition $d\equiv-D$ becomes
+Since $x<p$, we have $\gcd(p,x)=1$, so every divisor of $D^2=p^2x^2$ is $d=p^kt$ with $k\in\{0,1,2\}$ and $t\mid x^2$. Modulo $m$ we have $4x\equiv p$, so $-D=-px\equiv-4x^2$, and the condition $d\equiv-D$ becomes
 
 $$
 k=0:\ t\equiv-4x^2,\qquad k=1:\ t\equiv-x,\qquad k=2:\ t\equiv-\tfrac14 .
 $$
 
-The cases $k=0$ and $k=2$ are exchanged by $t\mapsto x^2/t$, which is the swap $d\leftrightarrow D^2/d$. Finally $4(s+1)=m+1$, so $\tfrac14\equiv s+1$. $\square$
+The cases $k=0$ and $k=2$ are exchanged by $t\mapsto x^2/t$, which is the swap $d\leftrightarrow D^2/d$. Finally, $4(s+1)=m+1$, so $\tfrac14\equiv s+1$. For the types: if $k=1$, both $D+d=p(x+t)$ and $D+D^2/d=p(x+x^2/t)$ are divisible by $p$; if $k=2$, only $D+d$ is. Since $\gcd(p,m)=1$, the same holds for $y$ and $z$. $\square$
 
 The criterion involves only $x$ and $m$: the prime $p=4x-m$ enters only through the residue of $x$.
 
-**Lemma 2 (Jacobi obstruction).** If $\left(\frac pm\right)=1$ and every prime factor $q$ of $x$ has $\left(\frac qm\right)=1$, then shift $s$ fails.
+**Lemma 2 (Jacobi obstruction).** If shift $s$ succeeds, then $x$ has a prime factor $q$ with $\left(\frac qm\right)=-1$. More precisely, a Type I solution always requires such a factor, and a Type II solution requires one whenever $\left(\frac xm\right)=1$.
 
-*Proof.* Since $m\equiv3\pmod4$, $\left(\frac{-1}m\right)=-1$. From $4x\equiv p$ we get $\left(\frac xm\right)=\left(\frac pm\right)=1$, so both targets in Lemma 1 have Jacobi symbol $-1$:
+*Proof.* Since $m\equiv3\pmod4$, $\left(\frac{-1}m\right)=-1$; also $\left(\frac4m\right)=1$. So the Type I target always has symbol $\left(\frac{-1/4}m\right)=-1$, and the Type II target has symbol $\left(\frac{-x}m\right)=-\left(\frac xm\right)$. If every prime factor of $x$ had symbol $+1$, every divisor $t$ of $x^2$ would too, and no divisor could hit a target with symbol $-1$. This proves the second sentence. For the first, note that if $\left(\frac xm\right)=-1$, then some prime factor of $x$ has symbol $-1$ by multiplicativity. $\square$
+
+Because $4x\equiv p\pmod m$, we have $\left(\frac xm\right)=\left(\frac pm\right)$. In particular, if $\left(\frac pm\right)=-1$, then $x$ always has a prime factor with symbol $-1$.
+
+The same reciprocity mechanism drives Schinzel's theorem that polynomial identities cannot solve the equation on a residue class of squares, and the proof of Proposition 1.6 in Elsholtz and Tao. **Prior work (found 2026-12-13).** Lemma 2 is not new. Dahan states this obstruction for primes $p\equiv1\pmod{24}$ at a fixed shift [Dahan 2026a, Thms 4.7–4.8 and the remark after Prop 4.9, numbered as in v2; v1 posted 25 Aug 2026]. Jiang stated it with the Jacobi symbol [Jiang 2026, v1, Prop 7.4 and Cor 8.4], but that paper was withdrawn in v2 for "some errors". The Type II half is implicit in Yamamoto (1965, Lemma 4). We derived it independently; the credit belongs to them.
+
+Lemma 2 is only a necessary condition, and in general it is not sufficient. These are the smallest residual primes for which $x$ has a prime factor with symbol $-1$, yet the shift still fails:
+
+| $s$ | $m$ | $p$ | $x=a+s$ | Factor with symbol $-1$ |
+|---:|---:|---:|---|---:|
+| 2 | 11 | 193 | $3\cdot17$ | 17 |
+| 4 | 19 | 193 | $53$ | 53 |
+| 5 | 23 | 7489 | $2\cdot3\cdot313$ | 313 |
+| 6 | 27 | 73 | $5^2$ | 5 |
+| 7 | 31 | 73 | $2\cdot13$ | 13 |
+
+For example, at $p=193$ and $s=2$ the targets are $-x\equiv4$ and $-(s+1)\equiv8\pmod{11}$, but the divisors of $x^2=3^2\cdot17^2$ fall only in the classes $\{1,3,5,6,7,9,10\}$. For $s=1$ and $s=3$, by contrast, the condition is also sufficient.
+
+## Theorems for shifts 1 and 3
+
+**Prior work (found 2026-12-13).** Theorem 1 is not new. Dahan proves the same equivalence for every prime $p\equiv1\pmod{24}$, $p>7$, not only for residual primes: both branches fail if and only if every prime factor of $(p+7)/4$ is $\equiv1,2,4\pmod7$ [Dahan 2026b, Thm 2.9(b),(c), posted 5 Nov 2026]. His proof uses the divisors $1,2,q,2q$. Our derivation was independent and later. We keep the proof below because Theorem 2 uses the same pattern.
+
+**Theorem 1 (shift 1).** Let $p$ be a residual prime. Shift $1$ succeeds if and only if $(p+7)/4$ has a prime factor $q\equiv3,5,6\pmod7$, that is, a quadratic nonresidue modulo $7$. In particular, shift $1$ succeeds whenever $p\equiv3,5,6\pmod7$.
+
+*Proof.* Here $m=7$ and $x=(p+7)/4$. The quadratic residues modulo $7$ are $H=\{1,2,4\}$, and the nonresidues are $\{3,5,6\}$. Because $p\equiv1\pmod8$, we have $p+3\equiv4\pmod8$, so $a$ is odd and $x=a+1$ is even. Hence $1$, $2$, and $4$ all divide $x^2$, and their residues are exactly $H$.
+
+If $x$ has no nonresidue prime factor, shift $1$ fails by Lemma 2. Suppose $x$ has a prime factor $q\equiv3,5,6\pmod7$.
+
+- If $\left(\frac x7\right)=-1$, the Type II target $-x$ has symbol $+1$, so it lies in $H$ and one of $t=1,2,4$ hits it. (Concretely, $t=1$, $4$, or $2$ when $p\equiv3$, $5$, or $6\pmod7$.)
+- If $\left(\frac x7\right)=1$, then $q$, $2q$, and $4q$ all divide $x^2$, since $4\mid x^2$ and $q$ is odd. Their residues form the coset $qH=\{3,5,6\}$, which contains the Type I target $-\tfrac14\equiv5$.
+
+The final claim holds because $\left(\frac x7\right)=\left(\frac p7\right)$. $\square$
+
+For example, $p=73\equiv3\pmod7$, so shift $1$ succeeds. For $p=1129$, $x=284=2^2\cdot71$ with $71\equiv1\pmod7$, so shift $1$ fails, as the direct search found.
+
+**Theorem 2 (shift 3).** Let $p$ be a residual prime. Shift $3$ succeeds if and only if $(p+15)/4$ has a prime factor $q$ with $\left(\frac q{15}\right)=-1$, that is, $q\equiv7,11,13,14\pmod{15}$. In particular, shift $3$ succeeds whenever $p\equiv2,3\pmod5$.
+
+*Proof.* Here $m=15$ and $x=(p+15)/4$. The Jacobi symbol modulo $15$ is $+1$ on $K=\{1,2,4,8\}$ and $-1$ on $N=\{7,11,13,14\}$. Since $p\equiv1\pmod3$, we have $\left(\frac p{15}\right)=\left(\frac p5\right)$ and $p\equiv1,4,7,13\pmod{15}$. As before, $x=a+3$ is even, so $1$, $2$, and $4$ divide $x^2$. Since $\tfrac14\equiv4\pmod{15}$, we have $x\equiv4p$, and the targets of Lemma 1 are:
+
+| $p\bmod15$ | $\left(\frac p{15}\right)$ | Type II target $-x$ | Type I target $-\tfrac14$ |
+|---:|---:|---:|---:|
+| 7 | $-1$ | 2 | 11 |
+| 13 | $-1$ | 8 | 11 |
+| 1 | $+1$ | 11 | 11 |
+| 4 | $+1$ | 14 | 11 |
+
+If $x$ has no prime factor in $N$, shift $3$ fails by Lemma 2. Otherwise, let $q\mid x$ be a prime in $N$. The divisors $q$, $2q$, and $4q$ of $x^2$ have residues
 
 $$
-\left(\frac{-x}m\right)=-1,\qquad\left(\frac{-1/4}m\right)=-1.
+q\equiv7:\ \{7,14,13\},\qquad q\equiv11:\ \{11,7,14\},\qquad q\equiv13:\ \{13,11,7\},\qquad q\equiv14:\ \{14,13,11\}.
 $$
 
-But every divisor $t$ of $x^2$ is a product of primes $q$ with $\left(\frac qm\right)=1$, so $\left(\frac tm\right)=1$. No divisor hits a target. $\square$
+So if some such $q$ is congruent to $11$, $13$, or $14$, the Type I target $11$ is hit. It remains to treat the case where every prime factor of $x$ in $N$ is congruent to $7$.
 
-Lemma 2 gives only a sufficient condition for failure. For larger $m$, the divisors of $x^2$ need not cover every residue class with the right Jacobi symbol, and other failures occur.
+- If $p\equiv7$, then $t=2$ hits the Type II target.
+- If $p\equiv13$, then $t=2q^2\equiv2\cdot49\equiv8$ hits the Type II target.
+- If $p\equiv1$ or $4$, then $\left(\frac x{15}\right)=\left(\frac p{15}\right)=1$. By Lemma 0, no prime factor of $x$ is $3$ or $5$, so by multiplicativity $\left(\frac x{15}\right)=\prod_q\left(\frac q{15}\right)^{v_q(x)}=(-1)^{\sum_{q\in N}v_q(x)}$. Primes in $K$ contribute $+1$; this includes $2$, since $2\in K$. So the prime factors of $x$ in $N$ have even total multiplicity, hence at least $2$. There are therefore primes $q_1,q_2\equiv7\pmod{15}$, not necessarily distinct, with $q_1q_2\mid x$. Put $u=q_1^2q_2$. Then $u\mid x^2$, $u$ is odd, and $4\mid x^2$, so $t=2u$ divides $x^2$, and $t\equiv2\cdot7^3\equiv2\cdot13\equiv11$ hits the Type I target.
 
-## Theorem: shift 1
+Finally, if $p\equiv2,3\pmod5$, then $\left(\frac x{15}\right)=\left(\frac p{15}\right)=-1$, so $x$ has a prime factor in $N$. $\square$
 
-**Theorem.** Let $p$ be a residual prime and $x=(p+7)/4$. The shift $s=1$ succeeds if and only if
+A residual prime is never $\equiv2\pmod5$, since then $5\mid(p+3)/4$ and $5\equiv2\pmod3$. So the row $p\equiv7\pmod{15}$ never occurs, and the last claim of Theorem 2 effectively reads $p\equiv3\pmod5$. The proofs of Theorems 1 and 2 use only $p\equiv1\pmod8$ with $p>7$, and $p\equiv1\pmod{24}$ with $p>15$, respectively. The condition $p\equiv1\pmod8$ is needed: at $p=29$, $x=9$ has the nonresidue factor $3$, yet shift 1 fails.
+
+**Corollary (Mordell's classes).** Every residual prime outside the six classes $1$, $121$, $169$, $289$, $361$, $529$ modulo $840$ has minimal shift at most $3$.
+
+*Proof.* Since $840=24\cdot35$ and every residual prime is $1$ modulo $24$, the class of $p$ modulo $840$ is determined by $p$ modulo $5$ and $7$. The six listed classes reduce to $(1,1)$, $(1,2)$, $(4,1)$, $(4,2)$, $(1,4)$, and $(4,4)$ modulo $(5,7)$: exactly the six pairs of quadratic residues. So a residual prime outside them is a nonresidue modulo $7$, and shift $1$ succeeds by Theorem 1, or a nonresidue modulo $5$, and shift $3$ succeeds by Theorem 2. $\square$
+
+This recovers, for residual primes, only the congruence half of Mordell's result: classical polynomial identities already handle every class modulo $840$ except these six. What the theorems add is an exact description, inside the six classes, of when shifts $1$ and $3$ work, in terms of the factorizations of $(p+7)/4$ and $(p+15)/4$. That the answer depends on factorizations, not on congruences, fits Schinzel's theorem.
+
+**Computational check.** [`erdos_shift_theorems_check.py`](erdos_shift_theorems_check.py) compares both theorems and the corollary with the direct criterion for all 289372 residual primes below $10^8$. There are no mismatches; shift $1$ fails for 54226 of these primes, and shift $3$ for 87425.
+
+The proportion of residual primes for which shift $1$ fails falls slowly: $21.6\%$ below $10^5$, $20.0\%$ below $10^7$, and $18.7\%$ below $10^8$. Theorem 1 suggests why. Failure requires every prime factor of $(p+7)/4$ to lie in three of the six residue classes modulo $7$, and integers of that kind have density roughly $C/\sqrt{\log X}$. We expect the proportion to tend to $0$, but we have not proved it.
+
+## Theorem for shift 2
+
+For shift $2$ the divisors $1,2,4$ used in Theorems 1 and 2 are unavailable, because $x$ is odd. The prime $3$ takes their place: it always divides $x$, and it generates the quadratic residues modulo $11$. Lemma 2 is then sufficient except when $x$ has very few prime factors.
+
+**Theorem 3 (shift 2).** Let $p$ be a residual prime and $x=(p+11)/4$. Then $x$ is odd and divisible by $3$. Shift $2$ fails if and only if one of the following holds:
+
+- **(a)** every prime factor of $x$ is a quadratic residue modulo $11$, that is, $\equiv1,3,4,5,9\pmod{11}$; or
+- **(b)** $x=3uw$, where every prime factor of $w$ is $\equiv1\pmod{11}$, and $u$ is $q$, $q'$, or $qq'$ for primes $q\equiv2$ and $q'\equiv6\pmod{11}$.
+
+In words, (b) says: $3$ divides $x$ exactly once, every other prime factor of $x$ is $\equiv1$, $2$, or $6\pmod{11}$, and, counted with multiplicity, at most one is $\equiv2$ and at most one is $\equiv6$, with at least one of the two present. In particular, shift $2$ succeeds whenever $p\equiv7$ or $10\pmod{11}$.
+
+*Proof.* Since $p\equiv1\pmod8$, $a=(p+3)/4$ is odd, so $x=a+2$ is odd. Since $p\equiv1\pmod3$ and $4\equiv1\pmod3$, $a\equiv p\equiv1\pmod3$, so $3\mid x$. Here $m=11$ and $\tfrac14\equiv3\pmod{11}$, so the Type I target of Lemma 1 is $-3\equiv8$, and $x\equiv3p$.
+
+We use indices to the primitive root $2$ modulo $11$, and identify $\mathbb Z/10$ with $\mathbb Z/2\times\mathbb Z/5$ by $k\mapsto(k\bmod2,\,k\bmod5)$. Write $\iota(r)$ for the image of the index of $r$:
+
+| $r\bmod11$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| index | 0 | 1 | 8 | 2 | 4 | 9 | 7 | 3 | 6 | 5 |
+| $\iota(r)$ | (0,0) | (1,1) | (0,3) | (0,2) | (0,4) | (1,4) | (1,2) | (1,3) | (0,1) | (1,0) |
+
+The first coordinate is $0$ exactly for the quadratic residues $H=\{1,3,4,5,9\}$. A divisor $t=\prod q^{e_q}$ of $x^2$, with $0\le e_q\le2v_q$ and $v_q=v_q(x)$, has $\iota(t)=\sum e_q\,\iota(q)$. The Type I target is $\iota(8)=(1,3)$.
+
+If (a) holds, shift $2$ fails by Lemma 2. From now on, let $q_0$ be a prime factor of $x$ that is a nonresidue modulo $11$. We prove that shift $2$ succeeds in each of three easy cases, then settle the rest.
+
+1. *$9\mid x$.* Then $1,3,9,27,81$ divide $x^2$, and their residues $1,3,9,5,4$ are all of $H$. Multiplying by $q_0$ gives the coset $q_0H$, which is the set of all nonresidues and contains $8$.
+2. *$x$ has a prime factor $r\ne3$ with $r\equiv3,4,5,9\pmod{11}$.* The second coordinates of $\iota(3^j)$, $j=0,1,2$, are $\{0,3,1\}$, and those of $\iota(r^k)$, $k=0,1,2$, are $\{0,c,2c\}$ with $c\ne0$. By the Cauchy–Davenport theorem in $\mathbb Z/5$, their sumset has at least $\min(5,3+3-1)=5$ elements. So the divisors $3^jr^k$ again give all of $H$, and $q_0\cdot3^jr^k$ hits $8$.
+3. *$x$ has a prime factor $q\equiv7,8,10\pmod{11}$.* Then $9q$, $q$, or $3q$, respectively, is $\equiv8$: indeed $9\cdot7=63\equiv8$ and $3\cdot10=30\equiv8$.
+
+Suppose none of these holds. Then $3\,\|\,x$, every other prime factor of $x$ is $\equiv1$, $2$, or $6\pmod{11}$, and $\iota$ takes the values $(0,0)$, $(1,1)$, and $(1,-1)$ on these. Let $P$ and $M$ be the numbers of prime factors $\equiv2$ and $\equiv6$, counted with multiplicity. Then $P+M\ge1$, because $q_0$ exists. A divisor of $x^2$ is described modulo $11$ by $j=e_3\in\{0,1,2\}$, by the total exponent $E_P\in[0,2P]$ of the primes $\equiv2$, and by the total exponent $E_M\in[0,2M]$ of the primes $\equiv6$. Every triple of integers in these ranges occurs, and
 
 $$
-p\equiv3,5,6\pmod7\qquad\text{or}\qquad x\text{ has a prime factor }q\equiv3,5,6\pmod7.
+\iota(t)=\bigl(E_P+E_M,\;3j+E_P-E_M\bigr).
 $$
 
-Equivalently, shift $1$ fails exactly when $p\equiv1,2,4\pmod7$ and every prime factor of $(p+7)/4$ is congruent to $1$, $2$, or $4$ modulo $7$.
+*Type I.* We need $E_P+E_M$ odd and $3j+E_P-E_M\equiv3\pmod5$. Put $S=E_P-E_M$. Then $S$ has the parity of $E_P+E_M$, and it takes every integer value in $[-2M,2P]$. Since $3-3j\in\{3,0,2\}\pmod5$ for $j=0,1,2$, we need an odd $S\equiv0,2,3\pmod5$. The odd integers of smallest absolute value with this property are $\pm3$, and $\pm1$ do not have it. So Type I succeeds if and only if $2P\ge3$ or $2M\ge3$, that is, $P\ge2$ or $M\ge2$.
 
-*Proof.* Here $m=7$, whose quadratic residues are $H=\{1,2,4\}$ and whose nonresidues are $\{3,5,6\}$. Because $p\equiv1\pmod8$, we have $p+3\equiv4\pmod8$, so $a$ is odd and $x=a+1$ is even. Hence $1$, $2$, and $4$ all divide $x^2$, and their residues are exactly $H$.
+*Type II.* Here $\iota(x)=(P+M,\,3+P-M)$, and the target $-x$ has $\iota(-x)=\iota(x)+(1,0)$. Put $F_P=E_P-P\in[-P,P]$ and $F_M=E_M-M\in[-M,M]$. We need $F_P+F_M$ odd and $3j+F_P-F_M\equiv3\pmod5$. As before, $T=F_P-F_M$ takes every integer value in $[-(P+M),P+M]$, and we need an odd $T\equiv0,2,3\pmod5$. So Type II succeeds if and only if $P+M\ge3$, which already implies $P\ge2$ or $M\ge2$.
 
-- If $p\equiv3,5,6\pmod7$, then $\left(\frac{-x}7\right)=-\left(\frac p7\right)=1$, so the target $-x$ lies in $H$ and one of $t=1,2,4$ hits it. (Concretely: $t=1$ when $p\equiv3$, $t=4$ when $p\equiv5$, and $t=2$ when $p\equiv6\pmod7$.)
-- If $p\equiv1,2,4\pmod7$ and some prime $q\mid x$ has $q\equiv3,5,6\pmod7$, then $q$, $2q$, and $4q$ all divide $x^2$, because $4\mid x^2$ and $\gcd(q,2)=1$. Their residues form the coset $qH=\{3,5,6\}$, which contains the target $-\tfrac14\equiv5$.
-- Otherwise Lemma 2 applies, and shift $1$ fails.
+So in this last case shift $2$ fails exactly when $P\le1$ and $M\le1$, which is (b). Conversely, if (b) holds, then $q_0$ exists, cases 1–3 do not apply, and $P,M\le1$. So shift $2$ fails.
 
-No prime factor of $x$ is $7$, by Lemma 0. $\square$
+For the final claim, residual primes are never $\equiv8\pmod{11}$: that would put $11\mid a$, and $11\equiv2\pmod3$. If $p\equiv7$ or $10$, then $p$ is a nonresidue, so $\left(\frac x{11}\right)=\left(\frac p{11}\right)=-1$ and (a) fails. In case (b), $x\equiv3u$ with $u\equiv2$, $6$, or $12\equiv1$, so $p\equiv x/3\equiv2$, $6$, or $1\pmod{11}$. Hence (b) fails too. $\square$
 
-For example, $p=73\equiv3\pmod7$, so shift $1$ succeeds. For $p=1129\equiv2\pmod7$ we have $x=284=2^2\cdot71$ and $71\equiv1\pmod7$, so shift $1$ fails, as the direct search found.
+The exception (b) explains every failure of shift 2 that Lemma 2 does not force. The smallest examples are $p=193$, with $x=3\cdot17$ and $17\equiv6$; $p=1201$, with $x=3\cdot101$ and $101\equiv2$; and $p=19801$, with $x=3\cdot13\cdot127$, $13\equiv2$, and $127\equiv6\pmod{11}$.
 
-The proof uses $s=1$ in two places: $x$ is even, and the powers of $2$ already cover every quadratic residue modulo $7$. Neither holds for general $s$. For even $s$, $x$ is odd. For other odd $s$, the multiplicative order of $2$ modulo $m$ is usually too large for $1,2,4$ to cover the residues.
+**Computational check.** [`erdos_shift2_check.py`](erdos_shift2_check.py) compares Theorem 3 with the criterion of Lemma 1 for all 289372 residual primes below $10^8$. There are no mismatches. Below $10^6$ it also compares with a search over every divisor of $D^2$ that does not use Lemma 1, again with no mismatches. Shift 2 fails for 88571 of these primes: 76220 by (a) and 12351 by (b). The output is in [`data/erdos_shift2_check_1e8.json`](data/erdos_shift2_check_1e8.json).
 
-The search data agree with the theorem: below $10^8$, all 54226 residual primes that fail shift $1$ are of the kind Lemma 2 predicts. Below $10^8$ the same holds for every failure at $s=3$ (11250 primes), but this is not proved.
+**Corollary 2.** A residual prime whose minimal shift exceeds $3$ lies in one of Mordell's six classes modulo $840$ and satisfies $p\equiv1,2,3,4,5,6,9\pmod{11}$.
+
+*Proof.* By the first corollary, $p$ lies in one of Mordell's six classes. By the final claim of Theorem 3, $p\not\equiv7,10\pmod{11}$. As shown in the proof of Theorem 3, residual primes are never $\equiv8\pmod{11}$. Finally, $p\ne11$, since $11\not\equiv1\pmod{24}$, so $p\not\equiv0$. $\square$
+
+**Prior work.** Corollary 2 is known as a congruence statement: Ionascu and Wilson's exceptional residues modulo $1320$ reduce to exactly $\{1,2,3,4,5,6,9\}$ modulo $11$ [Ionascu–Wilson 2011, Thm 2.1]. For shift 2, Dahan gives sufficient conditions: $\Omega(x)\ge3$ counted over nonresidue primes, or at least one such prime when $9\mid x$ [Dahan 2026b, Thm 9.9]. These overlap case 1 and the Type II count $P+M\ge3$ in our proof. We did not find the exact condition of Theorem 3, with its exceptional case (b), in any source we read (see [literature_connections.md](literature_connections.md)).
+
+## The subgroup obstruction, and what fails at other shifts
+
+**Lemma 3 (subgroup obstruction).** Let $G_x$ be the subgroup of $(\mathbb Z/m)^*$ generated by the residues of the prime factors of $x$. If shift $s$ succeeds, then $-x\in G_x$ or $-\tfrac14\in G_x$. If $m$ is a prime power and $x$ has a prime factor $q$ with $\left(\frac qm\right)=-1$, then $-x\in G_x$. So for such $m$, Lemma 3 gives nothing beyond Lemma 2.
+
+**Prior work (found 2026-12-13).** Lemma 3 is not new. The subgroup obstruction is Dahan 2026a, Prop 4.9 (v2), and Jiang 2026 v1 (withdrawn), Prop 7.3. The statement for prime $m$ is Dahan 2026b, Thm 2.9(a).
+
+*Proof.* Every divisor of $x^2$ has its residue in $G_x$, which proves the first claim by Lemma 1. Now let $m=\ell^k$. Since $m\equiv3\pmod4$, $k$ is odd, so $\left(\frac\cdot m\right)=\left(\frac\cdot\ell\right)^k=\left(\frac\cdot\ell\right)$. Its kernel is the unique subgroup of index $2$ in the cyclic group $(\mathbb Z/m)^*$, which has even order $N$. Since $q\in G_x$ has symbol $-1$, $G_x$ is not contained in that kernel. In a cyclic group, a subgroup of order $d$ lies in the index-$2$ subgroup exactly when $d\mid N/2$, so $|G_x|$ is even. Then $G_x$ contains the unique element of order $2$, namely $-1$. It also contains $x$, so $-x\in G_x$. $\square$
+
+So when $m$ is a prime power, every failure not forced by Lemma 2 is an *exponent failure*. The target lies in $G_x$, but $x$ has too few prime factors, counted with multiplicity, for a divisor of $x^2$ to reach it. Case (b) of Theorem 3 is an exponent failure. Shifts $1$ and $3$ have none, because $1,2,4$ already supply enough. For composite $m$ that is not a prime power, the group is not cyclic, and Lemma 3 can in principle be stronger than Lemma 2. For residual primes this happens at $m=51$ but not at $m=15$, $35$, or $39$. There $x$ is always divisible by $2$, $3$, or $2$ respectively, and that prime generates the whole kernel of the Jacobi symbol, so any nonresidue factor makes $G_x$ the full group. (Pointed out by the referee, 2026-12-13.)
+
+For Type II there is a classical reformulation (Elsholtz and Tao, §2). A divisor $t\mid x^2$ with $t\equiv-x\pmod m$ exists if and only if $x$ has coprime divisors $u,w$ with $m\mid u+w$. Indeed, given $t$, put $g=\gcd(t,x)$, $u=t/g$, and $w=x/g$. Then $u\mid xw$ and $\gcd(u,w)=1$, so $u\mid x$, and $u/w=t/x\equiv-1$. Conversely, $t=u\cdot(x/w)$ divides $x^2$.
+
+[`erdos_density_counts.py`](erdos_density_counts.py) sorts the failures of shifts $1$–$12$ for the 12105 residual primes below $3\cdot10^6$ into these three kinds. For each prime, every shift is tested, not only those up to its minimal shift.
+
+| $s$ | $m$ | succeeds | fails by Lemma 2 | by Lemma 3 only | exponent failure |
+|---:|---:|---:|---:|---:|---:|
+| 1 | 7 | 9594 | 2511 | 0 | 0 |
+| 2 | 11 | 7876 | 3612 | 0 | 617 |
+| 3 | 15 | 8084 | 4021 | 0 | 0 |
+| 4 | 19 | 5176 | 3955 | 0 | 2974 |
+| 5 | 23 | 8537 | 3404 | 0 | 164 |
+| 6 | 27 | 5151 | 4636 | 0 | 2318 |
+| 7 | 31 | 6979 | 3469 | 0 | 1657 |
+| 8 | 35 | 5808 | 4139 | 0 | 2158 |
+| 9 | 39 | 7809 | 3305 | 0 | 991 |
+| 10 | 43 | 2687 | 3710 | 0 | 5708 |
+| 11 | 47 | 8652 | 2695 | 0 | 758 |
+| 12 | 51 | 2950 | 3888 | 3450 | 1817 |
+
+Exponent failures are common for shifts where no small prime is forced to divide $x$ (for example $s=4$ and $s=10$). They come from $x$ with few prime factors, and we expect their share to fall slowly as $p$ grows. The column for Lemma 3 is zero except at $m=51=3\cdot17$. There $(\mathbb Z/51)^*\cong\mathbb Z/2\times\mathbb Z/16$, and $-1$ need not lie in $G_x$.
+
+### Safe-prime shifts: many prime factors suffice
+
+When $m$ is a *safe prime*, meaning $m=2r+1$ with $r$ also prime, the argument of Theorem 3 extends to every shift. The shifts in question are $s=1,2,5,11,14,20,26,\dots$, that is, $m=7,11,23,47,59,83,107,\dots$. Write $\Omega_m(x)=\sum v_q(x)$, summed over the primes $q\mid x$ with $q\not\equiv\pm1\pmod m$.
+
+**Theorem 5.** Let $p$ be a residual prime and $s\ge1$, and suppose $m=4s+3<p$ is a safe prime, $m=2r+1$. If $x=a+s$ has a prime factor that is a quadratic nonresidue modulo $m$, and $\Omega_m(x)\ge r$, then shift $s$ succeeds.
+
+*Proof.* The group $(\mathbb Z/m)^*$ is cyclic of order $2r$, so it is isomorphic to $\mathbb Z/2\times\mathbb Z/r$. Write $\iota(q)=(\varepsilon_q,c_q)$. Then $\varepsilon_q=1$ exactly for nonresidues, and $c_q=0$ exactly when $q^2\equiv1$, that is, $q\equiv\pm1$. Since $m\equiv3\pmod4$, $-1$ is a nonresidue, and $4$ is a square. So the Type I target $-\tfrac14$ has $\iota=(1,c^*)$ for some $c^*$.
+
+Fix a nonresidue prime $q_0\mid x$. Consider the divisors $t=\prod q^{e_q}$ of $x^2$ with:
+
+- $e_{q_0}$ odd in $[1,2v_{q_0}-1]$;
+- $e_q$ even in $[0,2v_q]$ for every other nonresidue $q$;
+- $e_q$ arbitrary in $[0,2v_q]$ for every residue $q$.
+
+Each such $t$ has first coordinate $1$. For each $q$ with $c_q\ne0$, the second coordinates $e_qc_q$ form an arithmetic progression with nonzero difference in $\mathbb Z/r$. Its length is $v_{q_0}$ for $q_0$, $v_q+1$ for the other nonresidues, and $2v_q+1$ for the residues. By the Cauchy–Davenport theorem in $\mathbb Z/r$, the second coordinates of these $t$ form a set of size at least $\min\bigl(r,\,1+\sum_q(\text{length}_q-1)\bigr)$. The sum is at least $\Omega_m(x)-1$, and at least $\Omega_m(x)$ when $c_{q_0}=0$. So when $\Omega_m(x)\ge r$, every second coordinate is reached, including $c^*$. Thus some $t$ hits the Type I target. $\square$
+
+Theorem 5 confines the exponent failures of a safe-prime shift to $x$ with fewer than $r=2s+1$ prime factors outside $\pm1\pmod m$, counted with multiplicity. Integers with so few such factors are much rarer than those caught by Lemma 2: by the standard Selberg–Delange estimates, their count up to $X$ is $\ll X(\log\log X)^{r-1}(\log X)^{-1+2/(m-1)}$, against roughly $X(\log X)^{-1/2}$. We have not written this estimate out for our setting, so take it as a heuristic. Its meaning is that, for safe-prime shifts, Lemma 2 is asymptotically the whole story. The bound is far from sharp. Below $3\cdot10^7$ the largest $\Omega_m(x)$ of any failing $x$ with a nonresidue factor is $3$ for $m=11$ ($r=5$), $4$ for $m=23$ ($r=11$), and $11$ for $m=107$ ($r=53$).
+
+**The safe-prime hypothesis is needed.** For $m=31$, where $r=15$ is not prime, the same statement fails. At $p=11730913$, $x=2^{14}\cdot179$, where $179\equiv24$ is a nonresidue and $\Omega_{31}(x)=15$. At $p=22740961$, $x=2^{14}\cdot347$, with $347\equiv6$. In both cases shift $7$ fails. The reason is that $2$ has order $5$ modulo $31$, so even a large power of $2$ supplies only $5$ residues. For general prime $m$, the right count must weigh each prime by the subgroup it generates, as in Kneser's theorem. We have not worked this out.
+
+**Computational check.** [`erdos_safe_prime_check.py`](erdos_safe_prime_check.py) `--limit 30000000 --smax 30` tests every residual prime in $[124,3\cdot10^7)$ (96724 primes) at every shift $s\le30$ with $m$ prime. It finds no counterexample to Theorem 5 for the safe primes $m=7,11,23,47,59,83,107$. It also finds the two failures above for $m=31$. The test has content only for $m=7$, $11$, and $23$. In this range, no $x$ with a nonresidue factor has $\Omega_m(x)\ge r$ for $m\ge47$, so the hypothesis of Theorem 5 is never met there. The referee's independent program found the same to $10^8$, with 11 failures of the $m=31$ kind. Output: [`data/erdos_safe_prime_check_3e7.json`](data/erdos_safe_prime_check_3e7.json).
+
+## Density: upper bounds from the sieve
+
+**Prior work.** Item 1 is Dahan 2026a, Prop 4.14 (v2). His counts of residual primes below $10^4,\dots,10^7$ (84, 606, 4540, 35750) agree with ours. Dahan 2026a, Thm 4.15, also shows that about $N(\log N)^{-3/2}$ primes $p\equiv1\pmod{24}$ fail shift 1 by Lemma 2. That set is not intersected with the residual primes. We did not find items 2 and 3 stated. They follow from the same standard sieve.
+
+**Theorem 4.** For $X\ge3$, with absolute implied constants:
+
+1. the number of residual primes $p\le X$ is $\ll X/(\log X)^{3/2}$;
+2. the number of residual primes $p\le X$ for which shift $1$ fails is $\ll X/(\log X)^{2}$;
+3. the number of residual primes $p\le X$ for which shifts $1$ and $3$ both fail is $\ll X/(\log X)^{5/2}$.
+
+*Proof.* We prove item 3; items 1 and 2 drop conditions. Let $z=X^{1/10}$. For each prime $7<\ell\le z$, let $\Omega(\ell)$ be the set of residues modulo $\ell$ consisting of:
+
+- $0$;
+- $-3$, if $\ell\equiv2\pmod3$;
+- $-7$, if $\left(\frac\ell7\right)=-1$;
+- $-15$, if $\left(\frac\ell{15}\right)=-1$.
+
+These residues are distinct, because $\ell\nmid3,7,15,4,8,12$. Let $p>z$ be a residual prime for which shifts 1 and 3 fail. Then $p\not\equiv0$. A prime $\ell\equiv2\pmod3$ does not divide $(p+3)/4$, and since $\ell$ is odd, it does not divide $p+3$. By Theorem 1, a nonresidue $\ell$ modulo $7$ does not divide $(p+7)/4$, and since $\ell$ is odd, it does not divide $p+7$. By Theorem 2, an $\ell$ with $\left(\frac\ell{15}\right)=-1$ does not divide $(p+15)/4$, nor, being odd, $p+15$. So $p$ avoids $\Omega(\ell)$ for every $7<\ell\le z$.
+
+In sieve form, take $\mathcal A=\{n\le X\}$ and the primes $7<\ell\le z$. For squarefree $d$ composed of such primes, let $\omega(d)=\prod_{\ell\mid d}|\Omega(\ell)|$. By the Chinese remainder theorem, the number of $n\le X$ lying in $\Omega(\ell)$ modulo every $\ell\mid d$ is $X\omega(d)/d+R_d$ with $|R_d|\le\omega(d)$. The upper-bound sieve needs three hypotheses, in the notation of Halberstam and Richert, Ch. 2:
+
+- $(\Omega_1)$: $|\Omega(\ell)|/\ell\le1-1/A$ for some constant $A$. This holds because $|\Omega(\ell)|\le4<\ell$.
+- $(\Omega_2(\kappa))$ with $\kappa=5/2$: $\sum_{w\le\ell<z}|\Omega(\ell)|\log\ell/\ell\le\kappa\log(z/w)+O(1)$. This follows from the prime number theorem in progressions modulo $105$.
+- $(R)$: $|R_d|\le\omega(d)$, which holds as computed above.
+
+With these, Brun's or Selberg's upper-bound sieve shows that the number of $n\le X$ avoiding $\Omega(\ell)$ for all $7<\ell\le z$ is $\ll X\prod_{7<\ell\le z}\bigl(1-|\Omega(\ell)|/\ell\bigr)$, provided $z=X^{c}$ with $c$ small. Here $c=1/10$ suffices, since $\sum_{d\le z^2}3^{\nu(d)}\omega(d)\ll z^2(\log z)^{O(1)}$. See Halberstam and Richert, Ch. 2, or Friedlander and Iwaniec; we have not matched this to a specific theorem number. Each of the three extra conditions holds for exactly half of the reduced residue classes modulo $3$, $7$, or $15$. Mertens' theorem for arithmetic progressions therefore gives $\sum_{\ell\le z}|\Omega(\ell)|/\ell=\tfrac52\log\log z+O(1)$. So the product is $\asymp(\log z)^{-5/2}\asymp(\log X)^{-5/2}$. The at most $z$ primes $p\le z$ do not affect the bound. $\square$
+
+The orders match the data closely. [`erdos_density_counts.py`](erdos_density_counts.py) gives:
+
+| $X$ | residual primes | ratio to $X/(\log X)^{3/2}$ | shift 1 fails | ratio to $X/(\log X)^2$ | shifts 1 and 3 fail | ratio to $X/(\log X)^{5/2}$ |
+|---:|---:|---:|---:|---:|---:|---:|
+| $10^5$ | 606 | 0.237 | 131 | 0.174 | 90 | 0.405 |
+| $10^6$ | 4540 | 0.233 | 989 | 0.189 | 605 | 0.429 |
+| $10^7$ | 35750 | 0.231 | 7144 | 0.186 | 4122 | 0.430 |
+| $10^8$ | 289372 | 0.229 | 54226 | 0.184 | 29171 | 0.425 |
+
+**A matching lower bound, and what it would give.** Theorem 4 alone does not show that almost all residual primes succeed at shift $1$. That also needs the number of residual primes to be *at least* a constant times $X/(\log X)^{3/2}$. The data support this, with a ratio near $0.23$.
+
+A route was found on 2026-12-13 (see [literature_connections.md](literature_connections.md)). For a prime $p>3$, $p$ is residual if and only if $p=4(U^2+UV+V^2)-3$ for some coprime integers $U,V$.
+
+*Proof of the equivalence.* An integer $a$ prime to $3$ is primitively represented by $U^2+UV+V^2$ exactly when every prime factor of $a$ is $\equiv1\pmod3$. Such a value with $\gcd(U,V)=1$ is always odd, since at least one of $U,V$ is odd. If $p=4a-3$ is a prime $>3$, then $a\equiv p\pmod3$, so $3\nmid a$. And $a$ odd with $a\equiv1\pmod3$ means $p\equiv1\pmod{24}$. $\square$
+
+[`erdos_residual_form_check.py`](erdos_residual_form_check.py) confirms the equivalence below $10^7$. Both descriptions give the same 35750 primes; the output is in [`data/erdos_residual_form_check_1e7.json`](data/erdos_residual_form_check_1e7.json).
+
+Fuchs, Hsu, Rickards, Schindler and Stange prove the lower bound $\gg N/(\log N)^{3/2}$ for primes primitively represented by $Bf(x,y)+A$ [FHRSS 2025, Thm 1.1]. Their hypotheses: $f$ primitive positive definite with leading coefficient prime to $2D$, $\gcd(A,B)=1$, and $2\mid AB$ or $D\not\equiv5\pmod8$. With $f=x^2+xy+y^2$, $D=-3$, $B=4$, $A=-3$, these all hold; they were checked against the theorem's statement (see **Status** below). Dahan uses the same theorem, for discriminant $-7$, in his Thm 4.15.
+
+**Corollary 3.** Assume [FHRSS 2025, Thm 1.1], which is a preprint. Then the number of residual primes up to $X$ is $\asymp X/(\log X)^{3/2}$. Among them, the share for which shift $1$ fails is $O((\log X)^{-1/2})$, and the share for which shifts $1$ and $3$ both fail is $O((\log X)^{-1})$. In particular, almost all residual primes succeed at shift $1$.
+
+*Proof.* Divide items 2 and 3 of Theorem 4 by the lower bound. $\square$
+
+**Status.** Corollary 3 relies on the FHRSS theorem. A separate reading of its statement (arXiv:2504.20289 v1, 2026-12-13) confirmed several points. In part (1), $A$ is any nonzero integer and $B\in\mathbb N$ with $\gcd(A,B)=1$; the count is over primes, each once, and is $\asymp N/(\log N)^{3/2}$. The hypothesis $2\mid AB$ holds, since $AB=-12$, so $D=-3\equiv5\pmod8$ is allowed. No exclusion of $D=-3$ is stated. The paper's local-admissibility section could not be read, and we have not read its proof. So Corollary 3 is proved here **modulo the FHRSS theorem, an unrefereed preprint**, and Corollary 3 itself is unreviewed. The predicted decay $(\log X)^{-1/2}$ fits the slow fall in the shift-1 failure share, from $21.6\%$ to $18.7\%$.
 
 ## Counterexample: shifts 1 to 7 do not always suffice
 
@@ -184,7 +381,7 @@ $$
 \frac4{118801}=\frac1{29715}+\frac1{59875704}+\frac1{84724121160}.
 $$
 
-Nine of the thirteen failures are forced by Lemma 2:
+Nine of the thirteen failures are forced by Lemma 2, because every prime factor of $x$ has symbol $+1$:
 
 | $s$ | $m$ | $\left(\frac pm\right)$ | $x=a+s$ | Forced by Lemma 2 |
 |---:|---:|---:|---|:---:|
@@ -213,6 +410,8 @@ $$
 
 The original divisor search in [`erdos_shift_search.py`](erdos_shift_search.py) confirms both minimal shifts independently.
 
+**These large shifts are already known.** Write $x(p)$ for the least first denominator in any representation of $4/p$ ([OEIS A257839](https://oeis.org/A257839)). For $p\equiv1\pmod4$, our minimal shift is $s=x(p)-(p+3)/4$, and $m=4x(p)-p$. [OEIS A400619](https://oeis.org/A400619) lists the primes at which $4x(p)-p$ sets a record, and [A400620](https://oeis.org/A400620) lists the record values, from a search of all primes below $4\cdot10^{11}$ (M. Witteveen, October 2026). Their records $73$, $1129$, $1201$, $21169$, $118801$, $8803369$, with values $7$, $11$, $23$, $31$, $59$, $107$, are exactly ours. The next record is $p=119945383009$, with value $111$, that is, $s=27$. We confirmed that this prime is residual and that its minimal shift is $27$; we did not check that it is a record. Bello-Hernández, Benito, and Fernández [2026] also note that $8803369$ needs $k=107$, where their $k$ is our $m$. Our search is therefore an independent check of known data, not a new discovery.
+
 ### Search below $10^8$
 
 [`erdos_shift_criterion.py`](erdos_shift_criterion.py) applies Lemma 1, factoring only $x$. It finds 289372 residual primes below $10^8$. All of them have a solution with $s\le26$. Record minimal shifts occur at
@@ -220,31 +419,61 @@ The original divisor search in [`erdos_shift_search.py`](erdos_shift_search.py) 
 | $p$ | 73 | 1129 | 1201 | 21169 | 118801 | 8803369 |
 |---|---:|---:|---:|---:|---:|---:|
 | minimal $s$ | 1 | 2 | 5 | 7 | 14 | 26 |
+| $m=4s+3$ | 7 | 11 | 23 | 31 | 59 | 107 |
 
-The full distribution is in [`data/erdos_shift_criterion_1e8.json`](data/erdos_shift_criterion_1e8.json). Lemma 2 suggests why the records keep growing. A prime fails shifts $1,\dots,S$ whenever $p$ is a quadratic residue modulo each $m$ involved and each of $a+1,\dots,a+S$ has only prime factors with Jacobi symbol $+1$. These are conditions on the factorizations of $S$ different integers, not on $p$ modulo a fixed number, so we do not expect a congruence argument to exclude them. We expect the minimal shift to be unbounded, but this is a heuristic, not a theorem.
+The full distribution is in [`data/erdos_shift_criterion_1e8.json`](data/erdos_shift_criterion_1e8.json). Lemma 2 suggests why records keep appearing. A prime fails shifts $1,\dots,S$ whenever each of $a+1,\dots,a+S$ has only prime factors with symbol $+1$ modulo the corresponding $m$. These are conditions on the factorizations of $S$ different integers, not on $p$ modulo a fixed number, so we do not expect a congruence argument to exclude them. We expect the minimal shift to be unbounded, but this is a heuristic, not a theorem. The records grow slowly: after $s=26$ at $p\approx8.8\cdot10^6$, the next record, $s=27$, appears only at $p\approx1.2\cdot10^{11}$.
 
-### Reproducing the searches
+### Reproducing the computations
 
 The scripts need Python 3.10 or later and [SymPy](https://www.sympy.org/):
 
 ```sh
 pip install -r requirements.txt
-python3 research/erdos_shift_search.py                           # divisor search, p < 100000
+python3 research/erdos_shift_search.py                                 # divisor search, p < 100000
 python3 research/erdos_shift_criterion.py --limit 100000000 --smax 60  # criterion search, about 1 minute
+python3 research/erdos_shift_theorems_check.py --limit 100000000       # Theorems 1 and 2, about 1 minute
 ```
 
-Both scripts verify every representation they report with exact rational arithmetic. The criterion script also checks Lemma 2 on every case and confirms that the counts sum correctly. Below $100000$, the two scripts agree exactly.
+All scripts verify every representation they report with exact rational arithmetic. The criterion script also checks Lemma 2 on every shift it tries and confirms that the counts sum correctly. It tries shifts in order and stops at each prime's first success, so its per-shift failure counts cover only the shifts tried before that point. Below $100000$, the two search scripts agree exactly.
 
-**Review status:** Lemmas 0–2 and the shift-1 theorem were derived on 2026-12-12 and are consistent with every case below $10^8$. An independent proof audit is in progress, and we have not yet checked whether they appear in the literature.
+**Review status and credit (2026-12-13).**
+
+- **Known before us.** Lemma 1 is Bradford's criterion (also Dahan 2026a, Thm 2.6). Lemma 2, Lemma 3, Theorem 1 and Theorem 4 item 1 are in Dahan's 2026 preprints. Lemma 2 and Lemma 3 also appear in Jiang's withdrawn v1. Corollary 2 is Ionascu–Wilson in congruence form. Credit lines are given at each result. Two separate readings of Dahan's papers, by our forum agent and our literature agent, agree on the theorem numbers. A third reading confirmed the statements of Thm 2.9 and Thm 4.7 from partial text.
+- **Not found elsewhere** in the sources listed in [literature_connections.md](literature_connections.md): Theorem 2 (shift 3), the exact form of Theorem 3 (shift 2), Theorem 4 items 2–3, Theorem 5 and Corollary 3. Not finding them is not proof that they are new.
+- **Reviews.** An independent audit (2026-12-12) found Lemmas 0–2 correct. A second review (2026-12-13, [review/review_theorems_1_2.md](review/review_theorems_1_2.md)) checked Theorem 1, Theorem 2 and the first corollary line by line, and with its own program through $5\cdot10^8$. That program shares no code with ours. It found Theorem 1 and the corollary correct, and Theorem 2 correct with one compressed step, now written out.
+- **Second referee report (2026-12-13, [review/review_theorem3_lemma3_theorem4.md](review/review_theorem3_lemma3_theorem4.md)).** Two new standalone programs, sharing no code with ours, reproduce every count to $10^8$. They also check Theorem 5 to $10^8$.
+  - Correct: Theorem 3, Lemma 3, the Type II reformulation, Theorem 5.
+  - Correct with fixes: Corollary 2 and Theorem 4. The fixes are now made: the full proof of Corollary 2, the sieve hypotheses written out, the remark after Lemma 3, and the scope of the Theorem 5 computation.
+- **Still unreviewed.** Corollary 3 (relies on the FHRSS preprint) and the residual-prime / quadratic-form equivalence (elementary; checked to $10^7$).
 
 ## Next questions
 
-- **Shift 2.** For $m=11$, $x$ is odd, so the powers of $2$ are unavailable. Find the exact failure condition, and explain the 2055 failures below $10^8$ that Lemma 2 does not force.
-- **Prove or refute the $s=3$ pattern.** Below $10^8$, every failure at $s=3$ is forced by Lemma 2.
-- **Literature.** Lemma 1 looks like the classical divisor reformulation of $m/D=1/y+1/z$, and Lemma 2 like the quadratic-residue obstruction behind Mordell's six classes modulo $840$. Pin down both connections.
+- **Shift 2.** Settled by Theorem 3 (2026-12-13); reviewed.
+- **Other shifts.** By Lemma 3, for prime-power $m$ the only failures beyond Lemma 2 are exponent failures. Find, for $s=4,5,6,7$, the exact list of exceptional factorization shapes, as case (b) does for $s=2$. For $s=5$, $6\mid x$, and both $2$ and $3$ have order $11$ modulo $23$. For $s=4$ and $s=10$ no small prime is forced to divide $x$, and exponent failures are common.
+- **Density.** Corollary 3 settles this, modulo the FHRSS preprint. Next step: read its local-admissibility section and proof.
+- **Inside Mordell's classes.** Corollary 2 confines minimal shift $>3$ to explicit classes modulo $9240$. Extend Theorem 4 to shifts $1$, $2$ and $3$ failing together, which needs a sieve bound for case (b) of Theorem 3.
 
 ## References
 
+- M. Bello-Hernández, M. Benito, and E. Fernández, [“A divisor parametrization for the Erdős–Straus conjecture”](https://arxiv.org/abs/2606.10922), arXiv:2606.10922 (2026).
 - T. F. Bloom, [Erdős Problem #242](https://www.erdosproblems.com/forum/thread/242), accessed 2026-12-12.
-- C. Elsholtz and T. Tao, [“Counting the number of solutions to the Erdős–Straus equation on unit fractions”](https://arxiv.org/abs/1107.1010), *Journal of the Australian Mathematical Society* 94 (2013), 50–105.
+- K. Bradford, [“Elemental patterns from the Erdős Straus conjecture”](https://arxiv.org/abs/2403.16047), arXiv:2403.16047 (2024).
+- K. Bradford, [“A solution to the Straus–Erdős conjecture”](https://arxiv.org/abs/2602.11774), arXiv:2602.11774 (2026). A claimed proof; not verified.
+- C. Elsholtz and T. Tao, [“Counting the number of solutions to the Erdős–Straus equation on unit fractions”](https://arxiv.org/abs/1107.1010), *Journal of the Australian Mathematical Society* 94 (2013), 50–105. Section and proposition numbers above follow the arXiv version.
+- Spiridon Mihnea and Dumitru C. Bogdan (names as listed on arXiv), [“Further verification and empirical evidence for the Erdős–Straus conjecture”](https://arxiv.org/abs/2509.00128), arXiv:2509.00128 (2025). Not peer reviewed.
+- B. Dahan, [“Sieve dimension and search depth for the Erdős–Straus conjecture, $n\equiv1\pmod{24}$”](https://arxiv.org/abs/2608.24035), arXiv:2608.24035, v1 25 Aug 2026, v2 5 Nov 2026 (cited as Dahan 2026a; v2 numbering). Not peer reviewed.
+- B. Dahan, [“Composite witness sieves, Kneser–Plancherel containers, and the exponent 5/7 for the Erdős–Straus conjecture”](https://arxiv.org/abs/2611.08717), arXiv:2611.08717 (5 Nov 2026; cited as Dahan 2026b). Not peer reviewed.
+- E. Fuchs, C. Hsu, J. Rickards, D. Schindler, and K. E. Stange, [“Primes represented by shifted quadratic forms: on primitivity and congruence classes”](https://arxiv.org/abs/2504.20289), arXiv:2504.20289 (2025) (cited as FHRSS 2025).
+- E. J. Ionascu and A. Wilson, [“On the Erdős–Straus conjecture”](https://arxiv.org/abs/1001.1100), *Rev. Roumaine Math. Pures Appl.* 56 (2011), 21–30.
+- X. Jiang, [“Counting Type I and Type II solutions of the Erdős–Straus equation”](https://arxiv.org/abs/2609.09204v1), arXiv:2609.09204, v1 (5 Sep 2026); withdrawn in v2 (13 Sep 2026).
+- L. J. Mordell, *Diophantine Equations*, Academic Press, 1969.
+- OEIS Foundation, [A257839](https://oeis.org/A257839), [A400619](https://oeis.org/A400619), and [A400620](https://oeis.org/A400620), accessed 2026-12-12.
+- S. E. Salez, [“The Erdős–Straus conjecture: new modular equations and checking up to $N=10^{17}$”](https://arxiv.org/abs/1406.6307), arXiv:1406.6307 (2014).
+- H. Halberstam and H.-E. Richert, *Sieve Methods*, Academic Press, 1974.
+- C. Pomerance and A. Weingartner, [“Exceptions to the Erdős–Straus–Schinzel conjecture”](https://arxiv.org/abs/2511.16817), arXiv:2511.16817 (2025).
+- D. Trybushnyi, [“The exponent 3/4 for the exceptional sets of the equations $K/n=1/x+1/y+1/z$”](https://arxiv.org/abs/2611.14167), arXiv:2611.14167 (2026). Not peer reviewed.
+- K. Yamamoto, “On the Diophantine equation $4/n=1/x+1/y+1/z$”, *Mem. Fac. Sci. Kyushu Univ. Ser. A* 19 (1965), 37–47.
+- J. Friedlander and H. Iwaniec, *Opera de Cribro*, AMS Colloquium Publications 57, 2010.
+- H. Iwaniec, “Primes of the type $\varphi(x,y)+A$ where $\varphi$ is a quadratic form”, *Acta Arithmetica* 21 (1972), 203–234.
+- A. Schinzel, on polynomial solutions of $4/n=1/x+1/y+1/z$, *Functiones et Approximatio Commentarii Mathematici* 28 (2000), 187–194, as cited by Elsholtz and Tao and by Salez.
 - E. W. Weisstein, [“Erdős–Straus Conjecture”](https://mathworld.wolfram.com/Erdos-StrausConjecture.html), *MathWorld*, for a status summary and further references.

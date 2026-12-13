@@ -1,0 +1,125 @@
+{
+  "range": [
+    124,
+    30000000
+  ],
+  "residual_primes": 96724,
+  "theorem5_counterexamples_found": false,
+  "by_shift": {
+    "1": {
+      "m": 7,
+      "r": 3,
+      "safe_prime": true,
+      "failures_not_forced_by_lemma2": 0,
+      "max_Omega_m_among_them": 0,
+      "failures_with_Omega_m_at_least_r": []
+    },
+    "2": {
+      "m": 11,
+      "r": 5,
+      "safe_prime": true,
+      "failures_not_forced_by_lemma2": 4423,
+      "max_Omega_m_among_them": 3,
+      "failures_with_Omega_m_at_least_r": []
+    },
+    "4": {
+      "m": 19,
+      "r": 9,
+      "safe_prime": false,
+      "failures_not_forced_by_lemma2": 21698,
+      "max_Omega_m_among_them": 6,
+      "failures_with_Omega_m_at_least_r": []
+    },
+    "5": {
+      "m": 23,
+      "r": 11,
+      "safe_prime": true,
+      "failures_not_forced_by_lemma2": 1062,
+      "max_Omega_m_among_them": 4,
+      "failures_with_Omega_m_at_least_r": []
+    },
+    "7": {
+      "m": 31,
+      "r": 15,
+      "safe_prime": false,
+      "failures_not_forced_by_lemma2": 11504,
+      "max_Omega_m_among_them": 15,
+      "failures_with_Omega_m_at_least_r": [
+        11730913,
+        22740961
+      ]
+    },
+    "10": {
+      "m": 43,
+      "r": 21,
+      "safe_prime": false,
+      "failures_not_forced_by_lemma2": 44465,
+      "max_Omega_m_among_them": 5,
+      "failures_with_Omega_m_at_least_r": []
+    },
+    "11": {
+      "m": 47,
+      "r": 23,
+      "safe_prime": true,
+      "failures_not_forced_by_lemma2": 5128,
+      "max_Omega_m_among_them": 7,
+      "failures_with_Omega_m_at_least_r": []
+    },
+    "14": {
+      "m": 59,
+      "r": 29,
+      "safe_prime": true,
+      "failures_not_forced_by_lemma2": 22146,
+      "max_Omega_m_among_them": 8,
+      "failures_with_Omega_m_at_least_r": []
+    },
+    "16": {
+      "m": 67,
+      "r": 33,
+      "safe_prime": false,
+      "failures_not_forced_by_lemma2": 53733,
+      "max_Omega_m_among_them": 9,
+      "failures_with_Omega_m_at_least_r": []
+    },
+    "17": {
+      "m": 71,
+      "r": 35,
+      "safe_prime": false,
+      "failures_not_forced_by_lemma2": 8548,
+      "max_Omega_m_among_them": 8,
+      "failures_with_Omega_m_at_least_r": []
+    },
+    "19": {
+      "m": 79,
+      "r": 39,
+      "safe_prime": false,
+      "failures_not_forced_by_lemma2": 24575,
+      "max_Omega_m_among_them": 12,
+      "failures_with_Omega_m_at_least_r": []
+    },
+    "20": {
+      "m": 83,
+      "r": 41,
+      "safe_prime": true,
+      "failures_not_forced_by_lemma2": 33381,
+      "max_Omega_m_among_them": 9,
+      "failures_with_Omega_m_at_least_r": []
+    },
+    "25": {
+      "m": 103,
+      "r": 51,
+      "safe_prime": false,
+      "failures_not_forced_by_lemma2": 33116,
+      "max_Omega_m_among_them": 15,
+      "failures_with_Omega_m_at_least_r": []
+    },
+    "26": {
+      "m": 107,
+      "r": 53,
+      "safe_prime": true,
+      "failures_not_forced_by_lemma2": 39101,
+      "max_Omega_m_among_them": 11,
+      "failures_with_Omega_m_at_least_r": []
+    }
+  }
+}

@@ -1,0 +1,242 @@
+{
+ "limit": 30000000,
+ "smax": 30,
+ "seconds": 32.0,
+ "residual": 96725,
+ "residual_ge_124": 96724,
+ "safe_m": [
+  7,
+  11,
+  23,
+  47,
+  59,
+  83,
+  107
+ ],
+ "nonsafe_m": [
+  19,
+  31,
+  43,
+  67,
+  71,
+  79,
+  103
+ ],
+ "m31_examples": [
+  {
+   "p": 11730913,
+   "prime": true,
+   "p_mod_24": 1,
+   "a_factors": {
+    "43": 1,
+    "241": 1,
+    "283": 1
+   },
+   "residual": true,
+   "x": 2932736,
+   "x_factors": {
+    "2": 14,
+    "179": 1
+   },
+   "nonres_factors": {
+    "179": 24
+   },
+   "Omega31": 15,
+   "order_of_2_mod_31": 5,
+   "shift7_direct": null
+  },
+  {
+   "p": 22740961,
+   "prime": true,
+   "p_mod_24": 1,
+   "a_factors": {
+    "5685241": 1
+   },
+   "residual": true,
+   "x": 5685248,
+   "x_factors": {
+    "2": 14,
+    "347": 1
+   },
+   "nonres_factors": {
+    "347": 6
+   },
+   "Omega31": 15,
+   "order_of_2_mod_31": 5,
+   "shift7_direct": null
+  }
+ ],
+ "per_m": {
+  "7": {
+   "safe": true,
+   "tested": 96725,
+   "hyp": 61728,
+   "hyp_fail": [],
+   "nonres_fail": 0,
+   "max_omega_fail_with_nonres": 0,
+   "cd_violations": 0,
+   "R_coset_violations": 0,
+   "target_not_in_R": 0
+  },
+  "11": {
+   "safe": true,
+   "tested": 96725,
+   "hyp": 17002,
+   "hyp_fail": [],
+   "nonres_fail": 4423,
+   "max_omega_fail_with_nonres": 3,
+   "cd_violations": 0,
+   "R_coset_violations": 0,
+   "target_not_in_R": 0
+  },
+  "19": {
+   "safe": false,
+   "tested": 96725,
+   "hyp": 0,
+   "hyp_fail": [],
+   "nonres_fail": 21698,
+   "max_omega_fail_with_nonres": 6,
+   "cd_violations": 0,
+   "R_coset_violations": 0,
+   "target_not_in_R": 0
+  },
+  "23": {
+   "safe": true,
+   "tested": 96725,
+   "hyp": 921,
+   "hyp_fail": [],
+   "nonres_fail": 1062,
+   "max_omega_fail_with_nonres": 4,
+   "cd_violations": 0,
+   "R_coset_violations": 0,
+   "target_not_in_R": 0
+  },
+  "31": {
+   "safe": false,
+   "tested": 96725,
+   "hyp": 17,
+   "hyp_fail": [
+    {
+     "p": 11730913,
+     "x_factors": {
+      "2": 14,
+      "179": 1
+     },
+     "Omega": 15
+    },
+    {
+     "p": 22740961,
+     "x_factors": {
+      "2": 14,
+      "347": 1
+     },
+     "Omega": 15
+    }
+   ],
+   "nonres_fail": 11505,
+   "max_omega_fail_with_nonres": 15,
+   "cd_violations": 0,
+   "R_coset_violations": 0,
+   "target_not_in_R": 0
+  },
+  "43": {
+   "safe": false,
+   "tested": 96725,
+   "hyp": 0,
+   "hyp_fail": [],
+   "nonres_fail": 44466,
+   "max_omega_fail_with_nonres": 5,
+   "cd_violations": 0,
+   "R_coset_violations": 0,
+   "target_not_in_R": 0
+  },
+  "47": {
+   "safe": true,
+   "tested": 96725,
+   "hyp": 0,
+   "hyp_fail": [],
+   "nonres_fail": 5129,
+   "max_omega_fail_with_nonres": 7,
+   "cd_violations": 0,
+   "R_coset_violations": 0,
+   "target_not_in_R": 0
+  },
+  "59": {
+   "safe": true,
+   "tested": 96725,
+   "hyp": 0,
+   "hyp_fail": [],
+   "nonres_fail": 22147,
+   "max_omega_fail_with_nonres": 8,
+   "cd_violations": 0,
+   "R_coset_violations": 0,
+   "target_not_in_R": 0
+  },
+  "67": {
+   "safe": false,
+   "tested": 96725,
+   "hyp": 0,
+   "hyp_fail": [],
+   "nonres_fail": 53734,
+   "max_omega_fail_with_nonres": 9,
+   "cd_violations": 0,
+   "R_coset_violations": 0,
+   "target_not_in_R": 0
+  },
+  "71": {
+   "safe": false,
+   "tested": 96725,
+   "hyp": 0,
+   "hyp_fail": [],
+   "nonres_fail": 8548,
+   "max_omega_fail_with_nonres": 8,
+   "cd_violations": 0,
+   "R_coset_violations": 0,
+   "target_not_in_R": 0
+  },
+  "79": {
+   "safe": false,
+   "tested": 96724,
+   "hyp": 0,
+   "hyp_fail": [],
+   "nonres_fail": 24575,
+   "max_omega_fail_with_nonres": 12,
+   "cd_violations": 0,
+   "R_coset_violations": 0,
+   "target_not_in_R": 0
+  },
+  "83": {
+   "safe": true,
+   "tested": 96724,
+   "hyp": 0,
+   "hyp_fail": [],
+   "nonres_fail": 33381,
+   "max_omega_fail_with_nonres": 9,
+   "cd_violations": 0,
+   "R_coset_violations": 0,
+   "target_not_in_R": 0
+  },
+  "103": {
+   "safe": false,
+   "tested": 96724,
+   "hyp": 0,
+   "hyp_fail": [],
+   "nonres_fail": 33116,
+   "max_omega_fail_with_nonres": 15,
+   "cd_violations": 0,
+   "R_coset_violations": 0,
+   "target_not_in_R": 0
+  },
+  "107": {
+   "safe": true,
+   "tested": 96724,
+   "hyp": 0,
+   "hyp_fail": [],
+   "nonres_fail": 39101,
+   "max_omega_fail_with_nonres": 11,
+   "cd_violations": 0,
+   "R_coset_violations": 0,
+   "target_not_in_R": 0
+  }
+ }
+}

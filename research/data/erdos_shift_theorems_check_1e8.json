@@ -1,0 +1,11 @@
+{
+  "limit": 100000000,
+  "residual_primes": 289372,
+  "shift_1_failures": 54226,
+  "shift_3_failures": 87425,
+  "mismatches": {
+    "theorem_1": [],
+    "theorem_2": [],
+    "corollary": []
+  }
+}

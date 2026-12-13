@@ -1,0 +1,118 @@
+{
+  "density": [
+    {
+      "X": 100000,
+      "residual": 606,
+      "shift1_fails": 131,
+      "shifts1and3_fail": 90,
+      "residual / (X/L^1.5)": 0.2367,
+      "shift1_fails / (X/L^2)": 0.1736,
+      "shifts1and3_fail / (X/L^2.5)": 0.4048,
+      "shift1_fail_share": 0.2162
+    },
+    {
+      "X": 1000000,
+      "residual": 4540,
+      "shift1_fails": 989,
+      "shifts1and3_fail": 605,
+      "residual / (X/L^1.5)": 0.2331,
+      "shift1_fails / (X/L^2)": 0.1888,
+      "shifts1and3_fail / (X/L^2.5)": 0.4292,
+      "shift1_fail_share": 0.2178
+    },
+    {
+      "X": 10000000,
+      "residual": 35750,
+      "shift1_fails": 7144,
+      "shifts1and3_fail": 4122,
+      "residual / (X/L^1.5)": 0.2313,
+      "shift1_fails / (X/L^2)": 0.1856,
+      "shifts1and3_fail / (X/L^2.5)": 0.4299,
+      "shift1_fail_share": 0.1998
+    },
+    {
+      "X": 100000000,
+      "residual": 289372,
+      "shift1_fails": 54226,
+      "shifts1and3_fail": 29171,
+      "residual / (X/L^1.5)": 0.2288,
+      "shift1_fails / (X/L^2)": 0.184,
+      "shifts1and3_fail / (X/L^2.5)": 0.4248,
+      "shift1_fail_share": 0.1874
+    }
+  ],
+  "failure_kinds_below": 3000000,
+  "failure_kinds": {
+    "1": {
+      "m": 7,
+      "succeeds": 9594,
+      "lemma2": 2511
+    },
+    "2": {
+      "m": 11,
+      "succeeds": 7876,
+      "exponent": 617,
+      "lemma2": 3612
+    },
+    "3": {
+      "m": 15,
+      "succeeds": 8084,
+      "lemma2": 4021
+    },
+    "4": {
+      "m": 19,
+      "lemma2": 3955,
+      "exponent": 2974,
+      "succeeds": 5176
+    },
+    "5": {
+      "m": 23,
+      "lemma2": 3404,
+      "succeeds": 8537,
+      "exponent": 164
+    },
+    "6": {
+      "m": 27,
+      "exponent": 2318,
+      "lemma2": 4636,
+      "succeeds": 5151
+    },
+    "7": {
+      "m": 31,
+      "exponent": 1657,
+      "lemma2": 3469,
+      "succeeds": 6979
+    },
+    "8": {
+      "m": 35,
+      "lemma2": 4139,
+      "exponent": 2158,
+      "succeeds": 5808
+    },
+    "9": {
+      "m": 39,
+      "exponent": 991,
+      "succeeds": 7809,
+      "lemma2": 3305
+    },
+    "10": {
+      "m": 43,
+      "exponent": 5708,
+      "lemma2": 3710,
+      "succeeds": 2687
+    },
+    "11": {
+      "m": 47,
+      "exponent": 758,
+      "lemma2": 2695,
+      "succeeds": 8652
+    },
+    "12": {
+      "m": 51,
+      "subgroup": 3450,
+      "lemma2": 3888,
+      "exponent": 1817,
+      "succeeds": 2950
+    }
+  }
+}
