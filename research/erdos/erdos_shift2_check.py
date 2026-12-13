@@ -32,7 +32,7 @@ from fractions import Fraction
 
 from sympy import divisors, factorint, primerange
 
-from erdos_shift_criterion import is_residual_prime, shift_solution
+from research.erdos.erdos_shift_criterion import is_residual_prime, shift_solution
 
 QR11 = {1, 3, 4, 5, 9}
 

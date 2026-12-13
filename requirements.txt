@@ -1,1 +1,2 @@
 sympy==1.14.0
+numpy==2.5.5  # used only by the independent review scripts in research/review/

@@ -1,6 +1,6 @@
 # Status: what is done, what is not
 
-**Updated:** 2026-12-13. The step-by-step record is in [worklog.md](worklog.md). The proofs are in [erdos_straus.md](erdos_straus.md). The sources behind each credit line are in [forum_review.md](forum_review.md) and [literature_connections.md](literature_connections.md).
+**Updated:** 2026-12-13. The step-by-step record is in [worklog.md](worklog.md). The proofs are in [erdos_straus.md](../erdos_straus.md). The sources behind each credit line are in [forum_review.md](../extra_info/forum_review.md) and [literature_connections.md](../extra_info/literature_connections.md).
 
 ## The overarching problem
 
@@ -16,19 +16,11 @@ It suffices to prove it for primes $n=p$:
 - Most primes $p\equiv1\pmod4$ are settled by an explicit construction with $x=(p+3)/4$.
 - What remains are the **residual primes**: $p\equiv1\pmod{24}$ with every prime factor of $(p+3)/4$ congruent to $1\bmod3$. Equivalently, the primes $4(U^2+UV+V^2)-3$ with $\gcd(U,V)=1$.
 
-For a residual prime we try $x=(p+3)/4+s$, the **shift** $s$. A proof that some shift always works would prove the conjecture. Our results say exactly when each of the shifts $1,2,3$ works, when the safe-prime shifts work, and how rarely the small shifts all fail.
+For a residual prime we try $x=(p+3)/4+s$, the **shift** $s$. A proof that some shift always works would prove the conjecture. The results below say exactly when each of the shifts $1,2,3$ works, when the safe-prime shifts work, and how fast the set of residual primes defeating a given set of shifts shrinks.
 
-**Legend**
+**Domain.** Every result below is about residual primes only, unless it says otherwise. Read outside that domain, a statement can be false. For example, "$(p+11)/4$ is divisible by $3$" fails for $p=29$, which is not residual.
 
-| Label | Meaning |
-| --- | --- |
-| **Known** | someone else's published or posted result |
-| **Known, re-derived** | we proved it independently, but someone else stated it first |
-| **Ours ✔** | proved here and independently reviewed; not found elsewhere |
-| **Ours ◻** | proved here, not yet reviewed; not found elsewhere |
-| **Modulo a preprint** | proved here, assuming a cited theorem from a preprint that is not yet refereed |
-| **Computed** | finite computation only |
-| **Open** | not done by anyone, as far as we know |
+**How to read the status.** [claims_ledger.md](claims_ledger.md) is the authority. It gives each result four *separate* statuses: priority (Known / Rediscovered / Apparently original / Undetermined), proof (Proved here / Conditional / Provisional), review (Reviewed / Unreviewed), and computation range. A result can be reviewed without being original, or apparently original without being reviewed. The tables here summarize the ledger and must agree with it.
 
 ## A. What others have done (from the website, forum and literature)
 
@@ -51,7 +43,7 @@ For a residual prime we try $x=(p+3)/4+s$, the **shift** $s$. A proof that some 
 | Exceptional set: Vaughan bound, explicit forms, exponents $3/4$ and $5/7$ | Vaughan 1970; Pomerance–Weingartner 2025; Trybushnyi 2026; Dahan 2026b | Known (the 2026 papers are preprints) |
 | Claimed full proofs | Bradford 2026 (covering step asserted, not proved); Dyachenko 2025 (conditional by its own text) | **Unverified** |
 
-**What the forum thread for #242 contains** (18 comments; details in [forum_review.md](forum_review.md)):
+**What the forum thread for #242 contains** (18 comments; details in [forum_review.md](../extra_info/forum_review.md)):
 
 - Claimed proofs were dismissed or doubted.
 - A Lean repository was judged "not actually a proof" and is now gone.
@@ -62,52 +54,62 @@ For a residual prime we try $x=(p+3)/4+s$, the **shift** $s$. A proof that some 
 
 ## B. What we have done
 
-| # | Statement | Status | Evidence |
+Notation: $R(X)$ counts residual primes $p\le X$, and $N_S(X)$ counts those for which every shift in the set $S$ fails. All implied constants are effective; those of Theorem 6 depend on $S$.
+
+| # | Statement | Priority | Proof · review | Computation |
+| --- | --- | --- | --- | --- |
+| 1 | Construction with $x=(p+3)/4$; reduction to residual primes | Undetermined / Rediscovered | Proved · Reviewed | — |
+| 2 | Lemma 2: Jacobi obstruction | Rediscovered (Dahan) | Proved · Reviewed | asserted at every shift tried, $p<10^8$ |
+| 3 | Lemma 3: subgroup obstruction | Rediscovered (Dahan) | Proved · Reviewed | $p<3\cdot10^6$, shifts 1–12 |
+| 4 | Theorem 1: shift 1 works $\iff(p+7)/4$ has a prime factor $\equiv3,5,6\pmod7$ | Rediscovered (Dahan, 5 weeks earlier) | Proved · Reviewed | $p<10^8$ (ours), $p<5\cdot10^8$ (referee) |
+| 5 | **Theorem 2**: shift 3 works $\iff(p+15)/4$ has a prime factor $q$ with $(q/15)=-1$ | **Apparently original** | Proved · Reviewed | same |
+| 6 | Corollary 1: outside Mordell's six classes, some shift $\le3$ works | Rediscovered in part | Proved · Reviewed | $p<10^8$ |
+| 7 | **Theorem 3** (residual $p$): $3\mid(p+11)/4$, and shift 2 fails $\iff$ (a) or the explicit exceptional shape (b) | **Apparently original** (Dahan has only sufficient conditions) | Proved · Reviewed | $p<10^8$, two independent programs |
+| 8 | Corollary 2: min shift $>3$ ⇒ $p\equiv1,2,3,4,5,6,9\pmod{11}$ | Rediscovered (Ionascu–Wilson) | Proved · Reviewed | $p<10^8$ |
+| 9 | **Theorem 5**: safe prime $m=2r+1$, a nonresidue factor, and $\Omega_m(x)\ge r$ ⇒ success | **Apparently original** | Proved · Reviewed | hypothesis met only for $m=7,11,23$; $p<10^8$ |
+| 10 | Theorem 4.1: $R(X)=O(X/(\log X)^{3/2})$ | Rediscovered (Dahan) | Proved · Reviewed | ratio 0.237→0.229 |
+| 11 | **Theorem 4.2–4.3**: $N_{\{1\}}(X)=O(X/(\log X)^2)$, $N_{\{1,3\}}(X)=O(X/(\log X)^{5/2})$ | **Apparently original** (a direct application of a standard sieve) | Proved · Reviewed | ratios stable, $10^5$–$10^8$ |
+| 12 | **Theorem 6(b)**: $N_S(X)=O_S(X/(\log X)^{3/2+\lvert S\rvert/2})$ for every finite set $S$ of tame shifts (e.g. $N_{\{1,2,3\}}=O(X/(\log X)^3)$) | **Apparently original**; part (a) Rediscovered in substance (Dahan Thm 4.3) | Proved · **Unreviewed** | fitted exponents within ±0.3, 10 sets, $p<10^8$ |
+| 13 | Residual $\iff p=4(U^2+UV+V^2)-3$, $\gcd(U,V)=1$ | Undetermined | Proved · **Unreviewed** | $p<10^7$ |
+| 14 | Corollary 3: $R(X)\asymp X/(\log X)^{3/2}$; $N_{\{1\}}/R=O((\log X)^{-1/2})$ and $N_{\{1,3\}}/R=O((\log X)^{-1})$ | Undetermined | **Conditional** on FHRSS 2025 Prop. 3.8 (parameters and local condition checked) · **Provisional** (external proof not independently audited) · **Unreviewed** here | consistent (21.6% → 18.7%) |
+| 15 | Conjecture A: $N_S(X)\asymp_SX/(\log X)^{3/2+\lvert S\rvert/2}$ | — | Heuristic | consistent with the data, $p<10^8$ |
+| 16 | Records 73, 1129, 1201, 21169, 118801, 8803369 (min shifts 1, 2, 5, 7, 14, 26) | Known (OEIS) | — | two independent searches |
+
+**Results not found in our literature search** (the search is documented in the ledger; not finding a source does not prove novelty):
+
+- Theorem 2 (shift 3): reviewed.
+- Theorem 3 (shift 2), in its exact form: reviewed.
+- Theorem 5 (safe-prime shifts): reviewed.
+- Theorem 4.2–4.3: reviewed. These are a routine use of a standard sieve.
+- Theorem 6(b) (several tame shifts at once): **unreviewed**.
+- Corollary 3: **provisional**.
+
+None of these proves the conjecture. Together they say that each tame shift added to the list shrinks the set of residual primes defeating all of them by a factor of about $(\log X)^{1/2}$. They do not say that the set ever becomes empty.
+
+**What the computations add.** Every theorem above matches direct computation over its tested range. This guards against algebra and coding mistakes, but it is not part of any proof: no theorem here reduces to a finite check. See "What the computations do and do not show" in [erdos_straus.md](../erdos_straus.md).
+
+## C. Not done (open), in priority order
+
+| # | Item | What is missing | Difficulty |
 | --- | --- | --- | --- |
-| 1 | Construction for $p\equiv1\pmod4$ with $x=(p+3)/4$; reduction to residual primes | Ours ✔ (the classical ingredients are known) | audit 2026-12-12 |
-| 2 | Lemma 2: Jacobi obstruction | Known, re-derived | audit 2026-12-12; Dahan 2026a |
-| 3 | Theorem 1: shift 1 works iff $(p+7)/4$ has a prime factor $\equiv3,5,6\pmod7$ | Known, re-derived (Dahan, 5 weeks earlier) | [review](review/review_theorems_1_2.md); computed to $5\cdot10^8$ by two independent programs |
-| 4 | **Theorem 2: shift 3 works iff $(p+15)/4$ has a prime factor $q$ with $(q/15)=-1$** | **Ours ✔** | same review and computation |
-| 5 | Corollary: outside Mordell's six classes, some shift $\le3$ works | Ours ✔; the mod-7 half is Dahan's | same |
-| 6 | **Theorem 3: exact condition for shift 2**, including the exceptional factorizations (b) | **Ours ✔** (Dahan has only sufficient conditions) | [second review](review/review_theorem3_lemma3_theorem4.md); computed to $10^8$ by two independent programs |
-| 7 | Corollary 2: minimal shift $>3$ forces $p\equiv1,2,3,4,5,6,9\pmod{11}$ | Known (Ionascu–Wilson) | computed to $10^8$ |
-| 8 | Lemma 3: subgroup obstruction; equal to Lemma 2 for prime-power $m$ | Known, re-derived (reviewed) | failure types of shifts 1–12 computed to $3\cdot10^6$ |
-| 9 | **Theorem 5: safe-prime shifts** succeed when $x$ has a nonresidue factor and at least $(m-1)/2$ prime factors $\not\equiv\pm1$ | **Ours ✔** | second review; the computation has content for $m=7,11,23$ (to $10^8$); the $m=31$ counterexamples show the hypothesis is needed |
-| 10 | Theorem 4.1: residual primes $\ll X/(\log X)^{3/2}$ | Known (Dahan) | ratio about 0.23, stable |
-| 11 | **Theorem 4.2–4.3: shift 1 fails $\ll X/(\log X)^2$; shifts 1 and 3 fail $\ll X/(\log X)^{5/2}$** (among residual primes) | **Ours ✔** (proof completed after review) | second review; ratios stable from $10^5$ to $10^8$ |
-| 12 | Residual $\iff p=4(U^2+UV+V^2)-3$ with $\gcd(U,V)=1$ | elementary; found by our literature agent | computed to $10^7$ (35750 = 35750) |
-| 13 | **Corollary 3: almost all residual primes succeed at shift 1**; the failing share is $O((\log X)^{-1/2})$ | **Modulo a preprint** (FHRSS 2025, Thm 1.1, hypotheses checked against its statement); unreviewed | consistent with the share falling from 21.6% to 18.7% |
-| 14 | Records 73, 1129, 1201, 21169, 118801, 8803369 (shifts 1, 2, 5, 7, 14, 26) | Computed; known (OEIS) | two independent searches |
-
-**In short.** What is ours and not found elsewhere:
-
-- Theorem 2 (shift 3), reviewed;
-- the exact Theorem 3 (shift 2), reviewed;
-- Theorem 5 (safe primes), reviewed;
-- Theorem 4.2–4.3, reviewed;
-- Corollary 3, proved modulo the FHRSS preprint.
-
-None of these proves the conjecture. They describe a structured part of what is left.
-
-## C. Not done (open)
-
-| Item | What is missing | Difficulty |
-| --- | --- | --- |
-| Corollary 3 fully checked | read FHRSS §4 (local admissibility) and the proof; wait for refereeing | reading |
-| Review of Corollary 3 | an independent check of the deduction and the FHRSS hypotheses | short |
-| Shifts 4, 6, 7, 10, … | exact lists of exceptional shapes; Theorem 5 covers the safe-prime shifts asymptotically | case analysis |
-| General prime $m$ | a Kneser-type version of Theorem 5 | moderate |
-| Shifts 1, 2, 3 failing together | a sieve bound $\ll X/(\log X)^3$, which needs case (b) of Theorem 3 | moderate |
-| Bounded minimal shift? | heuristics and records say unbounded; no proof either way | hard |
-| Formalisation | Lean proofs of Theorems 2 and 3; the site now asks for Lean | moderate; tooling |
-| **The conjecture itself** | a shift that provably always works, or another route | open since 1948 |
+| 1 | Corollary 3 | independently audit FHRSS Proposition 3.8 and review the deduction | moderate |
+| 2 | Review of Theorem 6 | referee check of the proof of the general law | short |
+| 3 | Theorem 6 for every shift | a Kneser-type replacement for Theorem 5, so that non-tame shifts such as 4, 7, 10 are covered | moderate |
+| 4 | Singular series $C_S$ | explain the measured correlations between shifts (e.g. $\{1,3\}$: 1.78) from small-prime local densities | moderate |
+| 5 | Lower bound in Conjecture A | a lower-bound sieve for primes with several half-dimensional conditions; would prove the minimal shift unbounded | hard |
+| 6 | One theorem behind Theorems 1–3 | a statement for general $s$ in terms of the forced small factors of $x$ and the group they generate mod $m_s$ | moderate |
+| 7 | Exceptional shapes for shifts 4, 6, 7, 10 | worth doing only where they feed item 3 | case analysis |
+| 8 | Lean formalisation | the chain definitions → divisibility lemmas → Lemma 1 → Lemma 2 → Theorems 2 and 3 | moderate; tooling |
+| 9 | **The conjecture itself** | a shift that provably always works, or another route | open since 1948 |
 
 ## D. Where to look
 
-- Proofs and statements: [erdos_straus.md](erdos_straus.md)
+- Proofs and statements: [erdos_straus.md](../erdos_straus.md)
+- Status of every claim: [claims_ledger.md](claims_ledger.md)
 - Log of every step: [worklog.md](worklog.md)
-- The website and forum: [forum_review.md](forum_review.md)
-- Papers, priority check, and the claimed proofs: [literature_connections.md](literature_connections.md)
-- Researchers by institution: [researchers.md](researchers.md)
-- Independent reviews: [review/](review/)
-- 3D picture: [visualization/index.html](visualization/index.html)
+- Provenance of every computation: [MANIFEST.json](../data/MANIFEST.json)
+- The website and forum: [forum_review.md](../extra_info/forum_review.md)
+- Papers, priority check, and the claimed proofs: [literature_connections.md](../extra_info/literature_connections.md)
+- Researchers by institution: [researchers.md](../extra_info/researchers.md)
+- Independent reviews: [review/](../review/)
+- 3D picture: [visualization/index.html](../visualization/index.html)

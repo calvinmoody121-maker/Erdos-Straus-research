@@ -43,7 +43,7 @@ sys.path.insert(0, str(HERE.parent))
 
 from sympy import factorint, jacobi_symbol, primerange  # noqa: E402
 
-from erdos_shift_criterion import is_residual_prime, shift_solution  # noqa: E402
+from research.erdos.erdos_shift_criterion import is_residual_prime, shift_solution  # noqa: E402
 
 MORDELL = {1, 121, 169, 289, 361, 529}
 RECORDS = [73, 1129, 1201, 21169, 118801, 8803369]

@@ -22,7 +22,7 @@ import sys
 
 from sympy import factorint, primerange
 
-from erdos_shift_criterion import is_residual_prime, shift_solution
+from research.erdos.erdos_shift_criterion import is_residual_prime, shift_solution
 
 MORDELL_CLASSES = {1, 121, 169, 289, 361, 529}
 

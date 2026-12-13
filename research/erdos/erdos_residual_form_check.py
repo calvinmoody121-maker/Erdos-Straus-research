@@ -7,7 +7,7 @@ primes produced, and compares with the residual primes below LIMIT
 """
 import argparse, json, math
 from sympy import isprime, primerange
-from erdos_shift_criterion import is_residual_prime
+from research.erdos.erdos_shift_criterion import is_residual_prime
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--limit", type=int, default=10**7)

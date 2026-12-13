@@ -92,7 +92,7 @@ then put $y=(D+d)/m$ and $z=(D+e)/m$, keeping only solutions with $x<y<z$.
 
 ### Search below $100000$
 
-[`erdos_shift_search.py`](erdos_shift_search.py) runs this exact search for every residual prime $p<100000$. It finds 606 residual primes, and every one has a solution with $1\le s\le7$. The first successful shift is distributed as follows:
+[`erdos_shift_search.py`](erdos/erdos_shift_search.py) runs this exact search for every residual prime $p<100000$. It finds 606 residual primes, and every one has a solution with $1\le s\le7$. The first successful shift is distributed as follows:
 
 | First successful $s$ | Number of primes |
 |---:|---:|
@@ -212,7 +212,7 @@ A residual prime is never $\equiv2\pmod5$, since then $5\mid(p+3)/4$ and $5\equi
 
 This recovers, for residual primes, only the congruence half of Mordell's result: classical polynomial identities already handle every class modulo $840$ except these six. What the theorems add is an exact description, inside the six classes, of when shifts $1$ and $3$ work, in terms of the factorizations of $(p+7)/4$ and $(p+15)/4$. That the answer depends on factorizations, not on congruences, fits Schinzel's theorem.
 
-**Computational check.** [`erdos_shift_theorems_check.py`](erdos_shift_theorems_check.py) compares both theorems and the corollary with the direct criterion for all 289372 residual primes below $10^8$. There are no mismatches; shift $1$ fails for 54226 of these primes, and shift $3$ for 87425.
+**Computational check.** [`erdos_shift_theorems_check.py`](erdos/erdos_shift_theorems_check.py) compares both theorems and the corollary with the direct criterion for all 289372 residual primes below $10^8$. There are no mismatches; shift $1$ fails for 54226 of these primes, and shift $3$ for 87425.
 
 The proportion of residual primes for which shift $1$ fails falls slowly: $21.6\%$ below $10^5$, $20.0\%$ below $10^7$, and $18.7\%$ below $10^8$. Theorem 1 suggests why. Failure requires every prime factor of $(p+7)/4$ to lie in three of the six residue classes modulo $7$, and integers of that kind have density roughly $C/\sqrt{\log X}$. We expect the proportion to tend to $0$, but we have not proved it.
 
@@ -220,7 +220,7 @@ The proportion of residual primes for which shift $1$ fails falls slowly: $21.6\
 
 For shift $2$ the divisors $1,2,4$ used in Theorems 1 and 2 are unavailable, because $x$ is odd. The prime $3$ takes their place: it always divides $x$, and it generates the quadratic residues modulo $11$. Lemma 2 is then sufficient except when $x$ has very few prime factors.
 
-**Theorem 3 (shift 2).** Let $p$ be a residual prime and $x=(p+11)/4$. Then $x$ is odd and divisible by $3$. Shift $2$ fails if and only if one of the following holds:
+**Theorem 3 (shift 2).** *Domain: residual primes only, that is, primes $p\equiv1\pmod{24}$ such that every prime factor of $(p+3)/4$ is $\equiv1\pmod3$.* Let $p$ be a residual prime and $x=(p+11)/4$. Then $x$ is odd and divisible by $3$. (Both facts use $p\equiv1\pmod{24}$; for example, $p=13$ gives $x=6$, and $p=29$ gives $x=10$.) Shift $2$ fails if and only if one of the following holds:
 
 - **(a)** every prime factor of $x$ is a quadratic residue modulo $11$, that is, $\equiv1,3,4,5,9\pmod{11}$; or
 - **(b)** $x=3uw$, where every prime factor of $w$ is $\equiv1\pmod{11}$, and $u$ is $q$, $q'$, or $qq'$ for primes $q\equiv2$ and $q'\equiv6\pmod{11}$.
@@ -260,13 +260,13 @@ For the final claim, residual primes are never $\equiv8\pmod{11}$: that would pu
 
 The exception (b) explains every failure of shift 2 that Lemma 2 does not force. The smallest examples are $p=193$, with $x=3\cdot17$ and $17\equiv6$; $p=1201$, with $x=3\cdot101$ and $101\equiv2$; and $p=19801$, with $x=3\cdot13\cdot127$, $13\equiv2$, and $127\equiv6\pmod{11}$.
 
-**Computational check.** [`erdos_shift2_check.py`](erdos_shift2_check.py) compares Theorem 3 with the criterion of Lemma 1 for all 289372 residual primes below $10^8$. There are no mismatches. Below $10^6$ it also compares with a search over every divisor of $D^2$ that does not use Lemma 1, again with no mismatches. Shift 2 fails for 88571 of these primes: 76220 by (a) and 12351 by (b). The output is in [`data/erdos_shift2_check_1e8.json`](data/erdos_shift2_check_1e8.json).
+**Computational check.** [`erdos_shift2_check.py`](erdos/erdos_shift2_check.py) compares Theorem 3 with the criterion of Lemma 1 for all 289372 residual primes below $10^8$. There are no mismatches. Below $10^6$ it also compares with a search over every divisor of $D^2$ that does not use Lemma 1, again with no mismatches. Shift 2 fails for 88571 of these primes: 76220 by (a) and 12351 by (b). The output is in [`data/erdos_shift2_check_1e8.json`](data/erdos_shift2_check_1e8.json).
 
 **Corollary 2.** A residual prime whose minimal shift exceeds $3$ lies in one of Mordell's six classes modulo $840$ and satisfies $p\equiv1,2,3,4,5,6,9\pmod{11}$.
 
 *Proof.* By the first corollary, $p$ lies in one of Mordell's six classes. By the final claim of Theorem 3, $p\not\equiv7,10\pmod{11}$. As shown in the proof of Theorem 3, residual primes are never $\equiv8\pmod{11}$. Finally, $p\ne11$, since $11\not\equiv1\pmod{24}$, so $p\not\equiv0$. $\square$
 
-**Prior work.** Corollary 2 is known as a congruence statement: Ionascu and Wilson's exceptional residues modulo $1320$ reduce to exactly $\{1,2,3,4,5,6,9\}$ modulo $11$ [Ionascu–Wilson 2011, Thm 2.1]. For shift 2, Dahan gives sufficient conditions: $\Omega(x)\ge3$ counted over nonresidue primes, or at least one such prime when $9\mid x$ [Dahan 2026b, Thm 9.9]. These overlap case 1 and the Type II count $P+M\ge3$ in our proof. We did not find the exact condition of Theorem 3, with its exceptional case (b), in any source we read (see [literature_connections.md](literature_connections.md)).
+**Prior work.** Corollary 2 is known as a congruence statement: Ionascu and Wilson's exceptional residues modulo $1320$ reduce to exactly $\{1,2,3,4,5,6,9\}$ modulo $11$ [Ionascu–Wilson 2011, Thm 2.1]. For shift 2, Dahan gives sufficient conditions: $\Omega(x)\ge3$ counted over nonresidue primes, or at least one such prime when $9\mid x$ [Dahan 2026b, Thm 9.9]. These overlap case 1 and the Type II count $P+M\ge3$ in our proof. We did not find the exact condition of Theorem 3, with its exceptional case (b), in any source we read (see [literature_connections.md](extra_info/literature_connections.md)).
 
 ## The subgroup obstruction, and what fails at other shifts
 
@@ -280,7 +280,7 @@ So when $m$ is a prime power, every failure not forced by Lemma 2 is an *exponen
 
 For Type II there is a classical reformulation (Elsholtz and Tao, §2). A divisor $t\mid x^2$ with $t\equiv-x\pmod m$ exists if and only if $x$ has coprime divisors $u,w$ with $m\mid u+w$. Indeed, given $t$, put $g=\gcd(t,x)$, $u=t/g$, and $w=x/g$. Then $u\mid xw$ and $\gcd(u,w)=1$, so $u\mid x$, and $u/w=t/x\equiv-1$. Conversely, $t=u\cdot(x/w)$ divides $x^2$.
 
-[`erdos_density_counts.py`](erdos_density_counts.py) sorts the failures of shifts $1$–$12$ for the 12105 residual primes below $3\cdot10^6$ into these three kinds. For each prime, every shift is tested, not only those up to its minimal shift.
+[`erdos_density_counts.py`](erdos/erdos_density_counts.py) sorts the failures of shifts $1$–$12$ for the 12105 residual primes below $3\cdot10^6$ into these three kinds. For each prime, every shift is tested, not only those up to its minimal shift.
 
 | $s$ | $m$ | succeeds | fails by Lemma 2 | by Lemma 3 only | exponent failure |
 |---:|---:|---:|---:|---:|---:|
@@ -319,17 +319,32 @@ Theorem 5 confines the exponent failures of a safe-prime shift to $x$ with fewer
 
 **The safe-prime hypothesis is needed.** For $m=31$, where $r=15$ is not prime, the same statement fails. At $p=11730913$, $x=2^{14}\cdot179$, where $179\equiv24$ is a nonresidue and $\Omega_{31}(x)=15$. At $p=22740961$, $x=2^{14}\cdot347$, with $347\equiv6$. In both cases shift $7$ fails. The reason is that $2$ has order $5$ modulo $31$, so even a large power of $2$ supplies only $5$ residues. For general prime $m$, the right count must weigh each prime by the subgroup it generates, as in Kneser's theorem. We have not worked this out.
 
-**Computational check.** [`erdos_safe_prime_check.py`](erdos_safe_prime_check.py) `--limit 30000000 --smax 30` tests every residual prime in $[124,3\cdot10^7)$ (96724 primes) at every shift $s\le30$ with $m$ prime. It finds no counterexample to Theorem 5 for the safe primes $m=7,11,23,47,59,83,107$. It also finds the two failures above for $m=31$. The test has content only for $m=7$, $11$, and $23$. In this range, no $x$ with a nonresidue factor has $\Omega_m(x)\ge r$ for $m\ge47$, so the hypothesis of Theorem 5 is never met there. The referee's independent program found the same to $10^8$, with 11 failures of the $m=31$ kind. Output: [`data/erdos_safe_prime_check_3e7.json`](data/erdos_safe_prime_check_3e7.json).
+**Computational check.** [`erdos_safe_prime_check.py`](erdos/erdos_safe_prime_check.py) `--limit 30000000 --smax 30` tests every residual prime in $[124,3\cdot10^7)$ (96724 primes) at every shift $s\le30$ with $m$ prime. It finds no counterexample to Theorem 5 for the safe primes $m=7,11,23,47,59,83,107$. It also finds the two failures above for $m=31$. The test has content only for $m=7$, $11$, and $23$. In this range, no $x$ with a nonresidue factor has $\Omega_m(x)\ge r$ for $m\ge47$, so the hypothesis of Theorem 5 is never met there. The referee's independent program found the same to $10^8$, with 11 failures of the $m=31$ kind. Output: [`data/erdos_safe_prime_check_3e7.json`](data/erdos_safe_prime_check_3e7.json).
 
 ## Density: upper bounds from the sieve
 
 **Prior work.** Item 1 is Dahan 2026a, Prop 4.14 (v2). His counts of residual primes below $10^4,\dots,10^7$ (84, 606, 4540, 35750) agree with ours. Dahan 2026a, Thm 4.15, also shows that about $N(\log N)^{-3/2}$ primes $p\equiv1\pmod{24}$ fail shift 1 by Lemma 2. That set is not intersected with the residual primes. We did not find items 2 and 3 stated. They follow from the same standard sieve.
 
-**Theorem 4.** For $X\ge3$, with absolute implied constants:
+**Notation.** For $X\ge3$ let
 
-1. the number of residual primes $p\le X$ is $\ll X/(\log X)^{3/2}$;
-2. the number of residual primes $p\le X$ for which shift $1$ fails is $\ll X/(\log X)^{2}$;
-3. the number of residual primes $p\le X$ for which shifts $1$ and $3$ both fail is $\ll X/(\log X)^{5/2}$.
+$$
+R(X)=\#\{p\le X:\ p\text{ residual}\},\qquad
+N_{\{1\}}(X)=\#\{p\le X:\ p\text{ residual and shift }1\text{ fails}\},
+$$
+
+$$
+N_{\{1,3\}}(X)=\#\{p\le X:\ p\text{ residual, and shifts }1\text{ and }3\text{ both fail}\}.
+$$
+
+Here "shift $s$ fails" means that $4/p=1/x+1/y+1/z$ has no solution in integers $y<z$ with $x=(p+3)/4+s$.
+
+**Theorem 4.** There is an absolute constant $C$ such that, for all $X\ge3$,
+
+1. $R(X)\le C\,X/(\log X)^{3/2}$;
+2. $N_{\{1\}}(X)\le C\,X/(\log X)^{2}$;
+3. $N_{\{1,3\}}(X)\le C\,X/(\log X)^{5/2}$.
+
+The constant is effective: the proof uses the upper-bound sieve and the prime number theorem in progressions to the fixed moduli $3$, $7$ and $15$, all with effective constants. We have not computed $C$.
 
 *Proof.* We prove item 3; items 1 and 2 drop conditions. Let $z=X^{1/10}$. For each prime $7<\ell\le z$, let $\Omega(\ell)$ be the set of residues modulo $\ell$ consisting of:
 
@@ -348,7 +363,7 @@ In sieve form, take $\mathcal A=\{n\le X\}$ and the primes $7<\ell\le z$. For sq
 
 With these, Brun's or Selberg's upper-bound sieve shows that the number of $n\le X$ avoiding $\Omega(\ell)$ for all $7<\ell\le z$ is $\ll X\prod_{7<\ell\le z}\bigl(1-|\Omega(\ell)|/\ell\bigr)$, provided $z=X^{c}$ with $c$ small. Here $c=1/10$ suffices, since $\sum_{d\le z^2}3^{\nu(d)}\omega(d)\ll z^2(\log z)^{O(1)}$. See Halberstam and Richert, Ch. 2, or Friedlander and Iwaniec; we have not matched this to a specific theorem number. Each of the three extra conditions holds for exactly half of the reduced residue classes modulo $3$, $7$, or $15$. Mertens' theorem for arithmetic progressions therefore gives $\sum_{\ell\le z}|\Omega(\ell)|/\ell=\tfrac52\log\log z+O(1)$. So the product is $\asymp(\log z)^{-5/2}\asymp(\log X)^{-5/2}$. The at most $z$ primes $p\le z$ do not affect the bound. $\square$
 
-The orders match the data closely. [`erdos_density_counts.py`](erdos_density_counts.py) gives:
+The orders match the data closely. [`erdos_density_counts.py`](erdos/erdos_density_counts.py) gives:
 
 | $X$ | residual primes | ratio to $X/(\log X)^{3/2}$ | shift 1 fails | ratio to $X/(\log X)^2$ | shifts 1 and 3 fail | ratio to $X/(\log X)^{5/2}$ |
 |---:|---:|---:|---:|---:|---:|---:|
@@ -359,19 +374,114 @@ The orders match the data closely. [`erdos_density_counts.py`](erdos_density_cou
 
 **A matching lower bound, and what it would give.** Theorem 4 alone does not show that almost all residual primes succeed at shift $1$. That also needs the number of residual primes to be *at least* a constant times $X/(\log X)^{3/2}$. The data support this, with a ratio near $0.23$.
 
-A route was found on 2026-12-13 (see [literature_connections.md](literature_connections.md)). For a prime $p>3$, $p$ is residual if and only if $p=4(U^2+UV+V^2)-3$ for some coprime integers $U,V$.
+A route was found on 2026-12-13 (see [literature_connections.md](extra_info/literature_connections.md)). For a prime $p>3$, $p$ is residual if and only if $p=4(U^2+UV+V^2)-3$ for some coprime integers $U,V$.
 
 *Proof of the equivalence.* An integer $a$ prime to $3$ is primitively represented by $U^2+UV+V^2$ exactly when every prime factor of $a$ is $\equiv1\pmod3$. Such a value with $\gcd(U,V)=1$ is always odd, since at least one of $U,V$ is odd. If $p=4a-3$ is a prime $>3$, then $a\equiv p\pmod3$, so $3\nmid a$. And $a$ odd with $a\equiv1\pmod3$ means $p\equiv1\pmod{24}$. $\square$
 
-[`erdos_residual_form_check.py`](erdos_residual_form_check.py) confirms the equivalence below $10^7$. Both descriptions give the same 35750 primes; the output is in [`data/erdos_residual_form_check_1e7.json`](data/erdos_residual_form_check_1e7.json).
+[`erdos_residual_form_check.py`](erdos/erdos_residual_form_check.py) confirms the equivalence below $10^7$. Both descriptions give the same 35750 primes; the output is in [`data/erdos_residual_form_check_1e7.json`](data/erdos_residual_form_check_1e7.json).
 
-Fuchs, Hsu, Rickards, Schindler and Stange prove the lower bound $\gg N/(\log N)^{3/2}$ for primes primitively represented by $Bf(x,y)+A$ [FHRSS 2025, Thm 1.1]. Their hypotheses: $f$ primitive positive definite with leading coefficient prime to $2D$, $\gcd(A,B)=1$, and $2\mid AB$ or $D\not\equiv5\pmod8$. With $f=x^2+xy+y^2$, $D=-3$, $B=4$, $A=-3$, these all hold; they were checked against the theorem's statement (see **Status** below). Dahan uses the same theorem, for discriminant $-7$, in his Thm 4.15.
+The lower bound needed here follows already from Proposition 3.8 of Fuchs, Hsu, Rickards, Schindler and Stange (FHRSS 2025), in the proof of their Theorem 1.1. Proposition 3.8 counts primes for which $(p-A)/B$ is squarefree outside $\{2,3\}$ and primitively represented by a form in the genus of $f$. Use $f=u^2+uv+v^2$, $D=-3$, $A=-3$, $B=4$, and no progression restriction ($\bar m=1$). The hypotheses $\gcd(A,B)=1$, $\gcd(a,2D)=1$, and $2\mid AB$ hold. The local-admissibility condition is also met: their Lemma 4.1 has no exceptional case when $2\mid AB$. The form of discriminant $-3$ has class number one, so its genus consists only of $f$. The residual-prime/form equivalence above therefore shows that every prime counted by Proposition 3.8, apart from at most finitely many small primes, is residual. In particular, $R(X)\gg X/(\log X)^{3/2}$. This route does not use FHRSS Theorem 3.9, whose discussion says the bounded-exponent extension is not proved there. Dahan uses FHRSS Theorem 1.1 for discriminant $-7$ in his Theorem 4.15.
 
-**Corollary 3.** Assume [FHRSS 2025, Thm 1.1], which is a preprint. Then the number of residual primes up to $X$ is $\asymp X/(\log X)^{3/2}$. Among them, the share for which shift $1$ fails is $O((\log X)^{-1/2})$, and the share for which shifts $1$ and $3$ both fail is $O((\log X)^{-1})$. In particular, almost all residual primes succeed at shift $1$.
+> **Provisional — external proof check and independent review pending.** The application of FHRSS Proposition 3.8, including its local condition, has been checked. The preprint's proof of that proposition has not been independently audited, and Corollary 3 itself has not been independently reviewed.
 
-*Proof.* Divide items 2 and 3 of Theorem 4 by the lower bound. $\square$
+**Corollary 3.** Assume [FHRSS 2025, Proposition 3.8], which appears in an unrefereed preprint. Then $R(X)\asymp X/(\log X)^{3/2}$, and
 
-**Status.** Corollary 3 relies on the FHRSS theorem. A separate reading of its statement (arXiv:2504.20289 v1, 2026-12-13) confirmed several points. In part (1), $A$ is any nonzero integer and $B\in\mathbb N$ with $\gcd(A,B)=1$; the count is over primes, each once, and is $\asymp N/(\log N)^{3/2}$. The hypothesis $2\mid AB$ holds, since $AB=-12$, so $D=-3\equiv5\pmod8$ is allowed. No exclusion of $D=-3$ is stated. The paper's local-admissibility section could not be read, and we have not read its proof. So Corollary 3 is proved here **modulo the FHRSS theorem, an unrefereed preprint**, and Corollary 3 itself is unreviewed. The predicted decay $(\log X)^{-1/2}$ fits the slow fall in the shift-1 failure share, from $21.6\%$ to $18.7\%$.
+$$
+\frac{N_{\{1\}}(X)}{R(X)}=O\!\left((\log X)^{-1/2}\right),\qquad
+\frac{N_{\{1,3\}}(X)}{R(X)}=O\!\left((\log X)^{-1}\right).
+$$
+
+In particular, almost all residual primes succeed at shift $1$.
+
+*Proof.* The lower bound above and Theorem 4.1 give $R(X)\asymp X/(\log X)^{3/2}$. Divide Theorem 4.2 and Theorem 4.3 by this lower bound. $\square$
+
+**Status.** The substitution into Proposition 3.8 is $f=u^2+uv+v^2$, $D=-3$, $a=1$, $A=-3$, $B=4$, $\bar m=1$, and $\ell=0$. Thus $\gcd(a,2D)=1$, $\gcd(A,B)=1$, and $2\mid AB$; the congruence hypotheses for $\bar m$ are automatic. FHRSS Lemma 4.1 supplies the required local admissible pair in this case. The paper's proof of Proposition 3.8 has not been independently audited; the proof of Corollary 3 here is also unreviewed. So the corollary remains **provisional, conditional on the FHRSS preprint**. The predicted decay $(\log X)^{-1/2}$ fits the slow fall in the shift-1 failure share, from $21.6\%$ to $18.7\%$.
+
+## A general law for several shifts
+
+Theorems 1–5 treat one shift at a time. This section asks how the set of residual primes that defeat *several* shifts shrinks, as each shift is added.
+
+**Notation.** Write $m_s=4s+3$. For a finite set $S$ of shifts, let
+
+$$
+N_S(X)=\#\{p\le X:\ p\text{ residual},\ m_s<p\text{ and shift }s\text{ fails, for every }s\in S\},
+$$
+
+and let $L_S(X)$ count those residual $p\le X$ for which, for every $s\in S$, the failure is forced by Lemma 2. That is, every prime factor $q$ of $(p+m_s)/4$ has $\left(\frac q{m_s}\right)=1$. So $L_S(X)\le N_S(X)$. Call a shift $s$ **tame** if $s=3$ or $m_s$ is a safe prime. The tame shifts begin $s=1,2,3,5,11,14,20,26,41,44$.
+
+**Theorem 6.**
+
+- **(a)** For every finite set $S$ of shifts, $L_S(X)\ll_S X/(\log X)^{3/2+|S|/2}$.
+- **(b)** If every shift in $S$ is tame, then $N_S(X)\ll_S X/(\log X)^{3/2+|S|/2}$.
+
+The implied constants depend only on $S$ and are effective.
+
+*Proof.* Let $L=4\max_{s\in S}m_s$, and let $z=X^{\delta}$ with $\delta=\delta(S)>0$ small, fixed below. We sieve by the primes $L<\ell\le z$. For such $\ell$, the residues $0$, $-3$, and $-m_s$ for $s\in S$ are pairwise distinct modulo $\ell$, since their differences $3$, $m_s$, $4s$, and $4(s-t)$ are nonzero and smaller than $\ell$. Write $\chi_s$ for the Jacobi symbol modulo $m_s$. It is a real nonprincipal character, because $m_s\equiv3\pmod4$ is not a square, so $\chi_s(\ell)=-1$ for exactly half of the reduced classes modulo $m_s$.
+
+Fix a residual prime $p>z$, and suppose every shift in $S$ fails. By Lemma 2 and Theorem 2, and for safe primes by Theorem 5, each $s\in S$ satisfies at least one of the following, with $x_s=(p+m_s)/4$:
+
+- **(A)** every prime factor $q$ of $x_s$ has $\chi_s(q)=1$. This is always the case for $s=3$, by Theorem 2, and is the definition of the set counted by $L_S$.
+- **(B)** $m_s$ is a safe prime, $m_s=2r_s+1$, and $\Omega_{m_s}(x_s)<r_s$. That is, $x_s$ has fewer than $r_s$ prime factors $\not\equiv\pm1\pmod{m_s}$, counted with multiplicity.
+
+So $N_S(X)\le z+\sum_\tau N_\tau(X)$, where $\tau$ runs over the choices of (A) or (B) for each $s$, with (A) forced for $s=3$. For (a), take only the all-(A) choice.
+
+Fix $\tau$, and let $B_\tau$ be the set of shifts assigned (B). For a prime $\ell$, define $\Omega_\tau(\ell)$ to contain:
+
+- $0$;
+- $-3$ if $\ell\equiv2\pmod3$;
+- $-m_s$ if $s\notin B_\tau$ and $\chi_s(\ell)=-1$;
+- $-m_s$ if $s\in B_\tau$ and $\ell\not\equiv\pm1\pmod{m_s}$.
+
+Exactly as in Theorem 4, $p$ avoids $\Omega_\tau(\ell)$ modulo every $\ell\in(L,z]$, with one exception. For $s\in B_\tau$, the set $E_s$ of primes $\ell\in(L,z]$ with $\ell\not\equiv\pm1\pmod{m_s}$ and $\ell\mid x_s$ may be nonempty, but has fewer than $r_s$ elements. Since $\ell$ is odd and greater than $L$, a prime cannot divide two different $p+m_s$, so the sets $E_s$ are disjoint.
+
+Fix such sets $E=(E_s)$ and put $d_E=\prod_s\prod_{\ell\in E_s}\ell\le z^{K}$, where $K=\sum_s r_s$. Then $p\equiv-m_s\pmod\ell$ for $\ell\in E_s$, so $p$ lies in one class $c_E$ modulo $d_E$, and $p$ avoids $\Omega_\tau(\ell)$ for every $\ell\in(L,z]$ not dividing $d_E$.
+
+Apply the upper-bound sieve (Theorem 4) to $\mathcal A_E=\{n\le X:\ n\equiv c_E\pmod{d_E}\}$, with the primes $L<\ell\le z$ that do not divide $d_E$. For squarefree $e$ made of such primes, the count in the relevant classes is $X\omega(e)/(d_Ee)+O(\omega(e))$. The remainder terms total $\ll z^2(\log z)^{O(1)}$, and the main term is at least $X/z^{K}$. So with $\delta(K+3)\le1/2$, the remainders are negligible, and the sieve gives
+
+$$
+\#\{p\in\mathcal A_E\text{ surviving}\}\ll_S\frac X{d_E}\prod_{L<\ell\le z}\Bigl(1-\frac{|\Omega_\tau(\ell)|}{\ell}\Bigr)\prod_{\ell\mid d_E}\Bigl(1-\frac{|\Omega_\tau(\ell)|}{\ell}\Bigr)^{-1}.
+$$
+
+The last product is at most $2^{K}$, because $|\Omega_\tau(\ell)|\le2+|S|<\ell/2$. By the prime number theorem in progressions modulo $3\prod_sm_s$, the average of $|\Omega_\tau(\ell)|$ over primes is
+
+$$
+\kappa_\tau=1+\tfrac12+\sum_{s\notin B_\tau}\tfrac12+\sum_{s\in B_\tau}\Bigl(1-\tfrac2{m_s-1}\Bigr).
+$$
+
+So the first product is $\asymp_S(\log X)^{-\kappa_\tau}$. Summing over $E$ gives a factor $\sum_E1/d_E\le\prod_{s\in B_\tau}\bigl(\sum_{k<r_s}(\sum_{\ell\le z}1/\ell)^k\bigr)\ll_S(\log\log X)^{K}$. Hence $N_\tau(X)\ll_SX(\log\log X)^{K}(\log X)^{-\kappa_\tau}$.
+
+If $B_\tau$ is empty, then $K$ can be taken to be $0$ and $\kappa_\tau=\tfrac32+\tfrac{|S|}2$. Otherwise each $s\in B_\tau$ has $m_s\ge7$, so it contributes $1-\tfrac2{m_s-1}\ge\tfrac23=\tfrac12+\tfrac16$. Then $\kappa_\tau\ge\tfrac32+\tfrac{|S|}2+\tfrac16$, and the factor $(\log\log X)^{K}$ is absorbed. $\square$
+
+**Prior work.** Part (a) uses the same mechanism as Dahan 2026a, Thm 4.3: each independent quadratic-character condition adds $\tfrac12$ to the sieve dimension. His Thm 4.3 bounds primes $p\equiv1\pmod{24}$ without our residual condition, which is why his exponent is $1+|P|/2$ and ours is $\tfrac32+|S|/2$. We count (a) as **rediscovered in substance**. Part (b) counts *actual* failures, including exponent failures, for tame shifts, using Theorems 2 and 5. We did not find it stated; it is **apparently original** and **not yet reviewed**.
+
+**Answer to "what does one more shift buy?"** Each tame shift added to $S$ lowers the upper bound by a factor $(\log X)^{-1/2}$. Theorem 4 is the case $S=\{1\}$ or $\{1,3\}$. Shift 2 now fits too: $N_{\{1,2,3\}}(X)\ll X/(\log X)^3$, a bound Theorem 4 could not give because of case (b) of Theorem 3. Theorem 5 is what removes that obstacle.
+
+**Computation.** [`erdos_joint_failures.py`](erdos/erdos_joint_failures.py) tests every shift in $\{1,2,3,5,11\}$ for every residual prime $p<10^8$. Lemma 1 needs $m_s<p$, and the largest modulus here is $m_{11}=47$, which is below the smallest residual prime, $73$. Output: [`data/erdos_joint_failures_1e8.json`](data/erdos_joint_failures_1e8.json).
+
+| $S$ | $N_S(10^8)$ | $L_S(10^8)$ | $\tfrac32+\tfrac{\lvert S\rvert}2$ | $N_S/(X/(\log X)^{\alpha})$ at $10^6,10^7,10^8$ | fitted exponent, $10^6\to10^8$ |
+|---|---:|---:|---:|---|---:|
+| $\{1\}$ | 54226 | 54226 | 2 | 0.189, 0.186, 0.184 | 2.09 |
+| $\{2\}$ | 88571 | 76220 | 2 | 0.318, 0.311, 0.301 | 2.19 |
+| $\{3\}$ | 87425 | 87425 | 2 | 0.301, 0.301, 0.297 | 2.05 |
+| $\{5\}$ | 75443 | 72557 | 2 | 0.267, 0.262, 0.256 | 2.14 |
+| $\{1,2\}$ | 18868 | 16813 | 2.5 | 0.280, 0.280, 0.275 | 2.57 |
+| $\{1,3\}$ | 29171 | 29171 | 2.5 | 0.429, 0.430, 0.425 | 2.54 |
+| $\{2,3\}$ | 27841 | 24778 | 2.5 | 0.416, 0.420, 0.406 | 2.59 |
+| $\{1,2,3\}$ | 11250 | 10005 | 3 | 0.701, 0.725, 0.703 | 2.99 |
+| $\{1,2,3,5\}$ | 3709 | 3131 | 3.5 | 0.961, 1.017, 0.995 | 3.38 |
+| $\{1,2,3,5,11\}$ | 1247 | 896 | 4 | 1.567, 1.370, 1.436 | 4.30 |
+
+The fitted exponents follow $\tfrac32+\tfrac{|S|}2$ to within about $0.3$. Three decades of $X$ cannot separate exponents more finely than that, because lower-order factors such as powers of $\log\log X$ move them by similar amounts. So the data are *consistent* with Theorem 6 being sharp; they do not prove it.
+
+**The shifts are correlated, but only by a constant.** The share of residual primes failing all of $S$, divided by the product of the single-shift shares, is close to $1$ for $\{2,3\}$ ($1.04$ at $10^8$). It is $1.78$ for $\{1,3\}$, and $2.24$ for $\{1,2,3\}$. These ratios hardly move between $10^7$ and $10^8$, so the dependence sits in the constant, not in the exponent.
+
+It comes from small primes, which the sieve dimension ignores. For example, if $7\mid x_3$, then $a\equiv4\pmod7$, so $x_1=a+1\equiv5$, a nonresidue modulo $7$, and shift 1 succeeds by Theorem 1. Also $\left(\frac7{15}\right)=-1$, so shift 3 succeeds by Theorem 2. One small-prime event makes both shifts succeed together, so their failures are positively correlated. The prediction is a singular-series constant $C_S$ that is not multiplicative over shifts. We have not computed it.
+
+**Conjecture A (heuristic).** For every finite set $S$ of shifts, $N_S(X)\asymp_SX/(\log X)^{3/2+|S|/2}$.
+
+Conjecture A would imply that no finite set of shifts covers every residual prime, so the minimal shift is unbounded, as the records suggest. It would also imply that the share of residual primes failing all of $S$ tends to $0$, like $(\log X)^{-|S|/2}$. A proof of the lower bound would need a lower-bound sieve for primes with several half-dimensional conditions at once. FHRSS Proposition 3.8 supplies the case $S=\varnothing$, conditional on its proof (Corollary 3). We do not know a method for $|S|\ge1$.
+
+**Not covered by Theorem 6(b).** Shifts that are not tame, such as $s=4$ ($m=19$), $s=7$ ($m=31$), and $s=10$ ($m=43$), still lack an exponent-failure bound. The $m=31$ counterexamples show that the count $\Omega_m$ alone is not enough there. A Kneser-type replacement for Theorem 5 would extend (b) to every shift.
 
 ## Counterexample: shifts 1 to 7 do not always suffice
 
@@ -408,13 +518,13 @@ $$
 \frac4{8803369}=\frac1{2200869}+\frac1{181085300330}+\frac1{3293760527702370}.
 $$
 
-The original divisor search in [`erdos_shift_search.py`](erdos_shift_search.py) confirms both minimal shifts independently.
+The original divisor search in [`erdos_shift_search.py`](erdos/erdos_shift_search.py) confirms both minimal shifts independently.
 
 **These large shifts are already known.** Write $x(p)$ for the least first denominator in any representation of $4/p$ ([OEIS A257839](https://oeis.org/A257839)). For $p\equiv1\pmod4$, our minimal shift is $s=x(p)-(p+3)/4$, and $m=4x(p)-p$. [OEIS A400619](https://oeis.org/A400619) lists the primes at which $4x(p)-p$ sets a record, and [A400620](https://oeis.org/A400620) lists the record values, from a search of all primes below $4\cdot10^{11}$ (M. Witteveen, October 2026). Their records $73$, $1129$, $1201$, $21169$, $118801$, $8803369$, with values $7$, $11$, $23$, $31$, $59$, $107$, are exactly ours. The next record is $p=119945383009$, with value $111$, that is, $s=27$. We confirmed that this prime is residual and that its minimal shift is $27$; we did not check that it is a record. Bello-Hernández, Benito, and Fernández [2026] also note that $8803369$ needs $k=107$, where their $k$ is our $m$. Our search is therefore an independent check of known data, not a new discovery.
 
 ### Search below $10^8$
 
-[`erdos_shift_criterion.py`](erdos_shift_criterion.py) applies Lemma 1, factoring only $x$. It finds 289372 residual primes below $10^8$. All of them have a solution with $s\le26$. Record minimal shifts occur at
+[`erdos_shift_criterion.py`](erdos/erdos_shift_criterion.py) applies Lemma 1, factoring only $x$. It finds 289372 residual primes below $10^8$. All of them have a solution with $s\le26$. Record minimal shifts occur at
 
 | $p$ | 73 | 1129 | 1201 | 21169 | 118801 | 8803369 |
 |---|---:|---:|---:|---:|---:|---:|
@@ -429,29 +539,62 @@ The scripts need Python 3.10 or later and [SymPy](https://www.sympy.org/):
 
 ```sh
 pip install -r requirements.txt
-python3 research/erdos_shift_search.py                                 # divisor search, p < 100000
-python3 research/erdos_shift_criterion.py --limit 100000000 --smax 60  # criterion search, about 1 minute
-python3 research/erdos_shift_theorems_check.py --limit 100000000       # Theorems 1 and 2, about 1 minute
+python3 research/erdos/erdos_shift_search.py                                 # divisor search, p < 100000
+python3 research/erdos/erdos_shift_criterion.py --limit 100000000 --smax 60  # criterion search, about 1 minute
+python3 research/erdos/erdos_shift_theorems_check.py --limit 100000000       # Theorems 1 and 2, about 1 minute
 ```
 
 All scripts verify every representation they report with exact rational arithmetic. The criterion script also checks Lemma 2 on every shift it tries and confirms that the counts sum correctly. It tries shifts in order and stops at each prime's first success, so its per-shift failure counts cover only the shifts tried before that point. Below $100000$, the two search scripts agree exactly.
 
+**What the computations do and do not show.**
+
+- **They do show** that the statements are not contradicted for any residual prime in the tested ranges, and that the implementations do not contain an algebra or coding mistake that shows up there.
+- **They are not proofs.** Every theorem here is about all residual primes, so no finite check reduces it to a computation. Only the written proofs establish the theorems.
+- **They cover a weaker range than the counts suggest.** The checks were written after the theorems, to match them. An error that only appears for large $x$, or for factorizations with many repeated primes, could be missed. Theorem 5, for example, is actually exercised only for $m=7,11,23$.
+
+**How independent the second-opinion programs are.**
+
+- **Not shared.** The referee programs in [review/](review/) import no repository code and do not use SymPy; they factor with their own NumPy sieves. They decide each shift by enumerating every divisor of $D^2$ with $D=px$, without using Lemma 0 or Lemma 1, and verify every solution with exact fractions. They also rebuild the witness divisor named in each case of each proof and check that it gives a solution.
+- **Shared:**
+  - the definition of residual primes, and the theorem statements being tested;
+  - the classical reduction $(my-D)(mz-D)=D^2$, which is elementary but common to both programs;
+  - the referee read our proofs before writing its code, so the check was not blind;
+  - both programs were written by AI agents of the same model family, so a shared misconception is possible.
+- **No divisor theory at all.** The checks that loop directly over $y$ cover only $p<10^4$.
+- **No generated data or intermediate tables** were passed between the two sets of programs.
+
+**Reproducibility.** [`erdos/make_manifest.py`](erdos/make_manifest.py) writes [`data/MANIFEST.json`](data/MANIFEST.json). For every saved output it records:
+
+- the SHA-256 and size;
+- the exact command, the generating script, and that script's SHA-256;
+- the runtime and versions the output reports;
+- the git commit and whether the working tree was dirty;
+- the Python, SymPy and NumPy versions, and the machine.
+
+Refresh the manifest from the pinned project environment with `.venv/bin/python research/erdos/make_manifest.py` from the repository root. No computation uses random numbers.
+
 **Review status and credit (2026-12-13).**
 
 - **Known before us.** Lemma 1 is Bradford's criterion (also Dahan 2026a, Thm 2.6). Lemma 2, Lemma 3, Theorem 1 and Theorem 4 item 1 are in Dahan's 2026 preprints. Lemma 2 and Lemma 3 also appear in Jiang's withdrawn v1. Corollary 2 is Ionascu–Wilson in congruence form. Credit lines are given at each result. Two separate readings of Dahan's papers, by our forum agent and our literature agent, agree on the theorem numbers. A third reading confirmed the statements of Thm 2.9 and Thm 4.7 from partial text.
-- **Not found elsewhere** in the sources listed in [literature_connections.md](literature_connections.md): Theorem 2 (shift 3), the exact form of Theorem 3 (shift 2), Theorem 4 items 2–3, Theorem 5 and Corollary 3. Not finding them is not proof that they are new.
+- **Not found elsewhere** in the sources listed in [literature_connections.md](extra_info/literature_connections.md): Theorem 2 (shift 3), the exact form of Theorem 3 (shift 2), Theorem 4 items 2–3, Theorem 5 and Corollary 3. Not finding them is not proof that they are new.
 - **Reviews.** An independent audit (2026-12-12) found Lemmas 0–2 correct. A second review (2026-12-13, [review/review_theorems_1_2.md](review/review_theorems_1_2.md)) checked Theorem 1, Theorem 2 and the first corollary line by line, and with its own program through $5\cdot10^8$. That program shares no code with ours. It found Theorem 1 and the corollary correct, and Theorem 2 correct with one compressed step, now written out.
 - **Second referee report (2026-12-13, [review/review_theorem3_lemma3_theorem4.md](review/review_theorem3_lemma3_theorem4.md)).** Two new standalone programs, sharing no code with ours, reproduce every count to $10^8$. They also check Theorem 5 to $10^8$.
   - Correct: Theorem 3, Lemma 3, the Type II reformulation, Theorem 5.
   - Correct with fixes: Corollary 2 and Theorem 4. The fixes are now made: the full proof of Corollary 2, the sieve hypotheses written out, the remark after Lemma 3, and the scope of the Theorem 5 computation.
-- **Still unreviewed.** Corollary 3 (relies on the FHRSS preprint) and the residual-prime / quadratic-form equivalence (elementary; checked to $10^7$).
+- **Still unreviewed.** Theorem 6 (sent to the referee 2026-12-13), Corollary 3 (provisional: relies on the FHRSS preprint), and the residual-prime / quadratic-form equivalence (elementary; checked to $10^7$).
+- **The ledger.** [worklog/claims_ledger.md](worklog/claims_ledger.md) gives every result separate priority, proof, review and computation statuses, and is authoritative where this prose is ambiguous.
 
 ## Next questions
 
-- **Shift 2.** Settled by Theorem 3 (2026-12-13); reviewed.
-- **Other shifts.** By Lemma 3, for prime-power $m$ the only failures beyond Lemma 2 are exponent failures. Find, for $s=4,5,6,7$, the exact list of exceptional factorization shapes, as case (b) does for $s=2$. For $s=5$, $6\mid x$, and both $2$ and $3$ have order $11$ modulo $23$. For $s=4$ and $s=10$ no small prime is forced to divide $x$, and exponent failures are common.
-- **Density.** Corollary 3 settles this, modulo the FHRSS preprint. Next step: read its local-admissibility section and proof.
-- **Inside Mordell's classes.** Corollary 2 confines minimal shift $>3$ to explicit classes modulo $9240$. Extend Theorem 4 to shifts $1$, $2$ and $3$ failing together, which needs a sieve bound for case (b) of Theorem 3.
+In priority order:
+
+1. **Corollary 3.** Independently audit the proof of FHRSS Proposition 3.8 and review the deduction.
+2. **Review Theorem 6.**
+3. **Extend Theorem 6(b) to every shift.** This needs a Kneser-type bound on exponent failures for prime $m$ that are not safe primes. The $m=31$ examples show that $\Omega_m$ alone is not enough; the right count must weigh each prime by the subgroup it generates.
+4. **Explain the correlations.** Compute the singular-series constants $C_S$ from local densities at small primes. The ratios to compare against are $1.78$ for $\{1,3\}$, $1.04$ for $\{2,3\}$, and $2.24$ for $\{1,2,3\}$.
+5. **One theorem for every shift.** Theorems 1–3 share a pattern: a small prime $\pi_s$ is forced to divide $x$ (2 for $s=1,3$; 3 for $s=2$), and its powers generate part of $(\mathbb Z/m_s)^*$. Is there a statement for general $s$ in terms of the subgroup that the forced small factors generate and the exponents available to them, with Theorems 1–3 as instances?
+6. **Lower bounds** in Conjecture A. These would prove that the minimal shift is unbounded.
+7. **Lean formalisation** of the chain definitions → Lemma 0 → Lemma 1 → Lemma 2 → Theorems 2 and 3, as verification rather than presentation.
 
 ## References
 

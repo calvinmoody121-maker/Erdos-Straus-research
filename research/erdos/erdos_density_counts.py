@@ -25,7 +25,7 @@ from collections import Counter
 
 from sympy import factorint, jacobi_symbol, primerange
 
-from erdos_shift_criterion import is_residual_prime, shift_solution
+from research.erdos.erdos_shift_criterion import is_residual_prime, shift_solution
 
 
 def generated_subgroup(gens: list[int], m: int) -> set[int]:

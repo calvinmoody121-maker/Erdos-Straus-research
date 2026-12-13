@@ -1,0 +1,156 @@
+{
+ "note": "Hashes identify the exact files. 'reported_by_output' is what the output itself recorded when it was produced; the environment block below is the machine that wrote this manifest. Outputs written before 2026-12-13 do not all record their environment; rerun the command to regenerate them.",
+ "git_commit": "a96feff49d0f1137024d74d51d84e0b43870fd2f",
+ "git_working_tree_dirty": true,
+ "environment": {
+  "python": "3.14.0",
+  "sympy": "1.14.0",
+  "numpy": "2.5.5",
+  "machine": "arm64",
+  "platform": "macOS-26.2-arm64-arm-64bit-Mach-O",
+  "requirements_txt": [
+   "sympy==1.14.0",
+   "numpy==2.5.5"
+  ]
+ },
+ "randomness": "none; no computation uses random numbers",
+ "outputs": [
+  {
+   "output": "research/data/erdos_density_counts_1e8.json",
+   "sha256": "abf9d74c5aef7c679ae10b8cd99f2740c0cdbe958a249e76904c9d44c230ebcc",
+   "bytes": 2379,
+   "command": "python3 research/erdos/erdos_density_counts.py --limit 100000000",
+   "script": "research/erdos/erdos_density_counts.py",
+   "script_sha256": "f94594f21db7cb4a50a0fd304f0e20299dde695bb122262a12d8af4ee0f0dcd2",
+   "reported_by_output": {}
+  },
+  {
+   "output": "research/data/erdos_joint_failures_1e8.json",
+   "sha256": "bafb35c36fef2e5de4edc7effe8868bb5223489151a4e558d229f327c73676bc",
+   "bytes": 10251,
+   "command": "python3 research/erdos/erdos_joint_failures.py --limit 100000000",
+   "script": "research/erdos/erdos_joint_failures.py",
+   "script_sha256": "3af271e4c1e34b7a9199f6ef81371b2fd98ad8dcdcf6aab8066fa1b995f9006f",
+   "reported_by_output": {
+    "runtime_seconds": 67.8,
+    "python": "3.14.0",
+    "sympy": "1.14.0",
+    "platform": "macOS-26.2-arm64-arm-64bit-Mach-O",
+    "command": "python3 research/erdos/erdos_joint_failures.py --limit 100000000"
+   }
+  },
+  {
+   "output": "research/data/erdos_residual_form_check_1e7.json",
+   "sha256": "7d4562a98cb0126df7e6ba10befad1606da75d69367e671eae905d570be75383",
+   "bytes": 147,
+   "command": "python3 research/erdos/erdos_residual_form_check.py --limit 10000000",
+   "script": "research/erdos/erdos_residual_form_check.py",
+   "script_sha256": "9482cbe2232621952c63cc8dda258a914ea549b98882ea1c65c9c72feb5caec5",
+   "reported_by_output": {
+    "limit": 10000000
+   }
+  },
+  {
+   "output": "research/data/erdos_safe_prime_check_3e7.json",
+   "sha256": "f9f844500ae5c086cfa1ef2a06184d58e6e9f96b0097485f48202ed73b73da95",
+   "bytes": 2986,
+   "command": "python3 research/erdos/erdos_safe_prime_check.py --limit 30000000 --smax 30",
+   "script": "research/erdos/erdos_safe_prime_check.py",
+   "script_sha256": "a9b2e4df3c472e07f79b33b13fff2cdbd689cdb3110ff1760424e732f27cd91d",
+   "reported_by_output": {}
+  },
+  {
+   "output": "research/data/erdos_shift2_check_1e8.json",
+   "sha256": "2e5a68816e5291647577f6cf77f61da9ab0c1e286c0b13b7af32595f2ba0efd2",
+   "bytes": 1125,
+   "command": "python3 research/erdos/erdos_shift2_check.py --limit 100000000 --brute 1000000",
+   "script": "research/erdos/erdos_shift2_check.py",
+   "script_sha256": "4bc2cc09a3ed3c365e822fcbc94e67aa9ca8ddfbbced3518e5edaa09780b05de",
+   "reported_by_output": {
+    "runtime_seconds": 47.8,
+    "limit": 100000000
+   }
+  },
+  {
+   "output": "research/data/erdos_shift_criterion_1e8.json",
+   "sha256": "d96254edcbff34eff65d9073dca84b1dd26238f2d761f85fa4c1df16e970dd36",
+   "bytes": 3098,
+   "command": "python3 research/erdos/erdos_shift_criterion.py --limit 100000000 --smax 60",
+   "script": "research/erdos/erdos_shift_criterion.py",
+   "script_sha256": "fc329dca21a99afb3ac0f5758b1f27883dfacf6bd1257d12e18e74969d1c91ad",
+   "reported_by_output": {
+    "runtime_seconds": 49.39,
+    "python": "3.14.0",
+    "sympy": "1.14.0",
+    "platform": "macOS-26.2-arm64-arm-64bit-Mach-O",
+    "limit": 100000000
+   }
+  },
+  {
+   "output": "research/data/erdos_shift_theorems_check_1e8.json",
+   "sha256": "6fac4f92ed2e85f6b7c17a311882c51efe1e33e9dd12f229d72f1612d7967a3e",
+   "bytes": 197,
+   "command": "python3 research/erdos/erdos_shift_theorems_check.py --limit 100000000",
+   "script": "research/erdos/erdos_shift_theorems_check.py",
+   "script_sha256": "d091363ab03c732c15ad97b1895b32daa431c4cfc19f7f513ac8f7ff321c466d",
+   "reported_by_output": {
+    "limit": 100000000
+   }
+  },
+  {
+   "output": "research/review/data/check_shift2_density_independent_1e8.json",
+   "sha256": "1fdf89ef7be6aa1c178f55c10dfb0d85ff99719c7d4bbd91eb724c909c6dd315",
+   "bytes": 3561,
+   "command": "see research/review/review_theorem3_lemma3_theorem4.md",
+   "script": "research/review/check_shift2_density_independent.py",
+   "script_sha256": "931fcf8d65156e984d0beec3be84f322026d6ec483d5bf4af14178c4123cd347",
+   "reported_by_output": {
+    "limit": 100000000
+   }
+  },
+  {
+   "output": "research/review/data/check_theorem5_independent_1e8.json",
+   "sha256": "56c7f0042ad4ad1b1d364c5083b519412f70800280e20052df144954e846418c",
+   "bytes": 5277,
+   "command": "see research/review/review_theorem3_lemma3_theorem4.md",
+   "script": "research/review/check_theorem5_independent.py",
+   "script_sha256": "82e95350905a072b11046e519cda50eeefc57121d1d92b622c8a680df1fd4b8c",
+   "reported_by_output": {
+    "limit": 100000000
+   }
+  },
+  {
+   "output": "research/review/data/check_theorem5_independent_3e7.json",
+   "sha256": "a28a361cb32ff37d21d4f230eaad72d0bafba6941baf33aafb10d6c517073d7e",
+   "bytes": 4204,
+   "command": "see research/review/review_theorem3_lemma3_theorem4.md",
+   "script": "research/review/check_theorem5_independent.py",
+   "script_sha256": "82e95350905a072b11046e519cda50eeefc57121d1d92b622c8a680df1fd4b8c",
+   "reported_by_output": {
+    "limit": 30000000
+   }
+  },
+  {
+   "output": "research/review/data/check_theorems_independent_1e8.json",
+   "sha256": "809bd8e35b8eda85dfbb6c5f6e9d5349de73657ef735b73f5a7655d93afd8353",
+   "bytes": 2653,
+   "command": "see research/review/review_theorems_1_2.md",
+   "script": "research/review/check_theorems_independent.py",
+   "script_sha256": "4dd66ac2b6a27c579f88cc410ec9d7aebc8eb81828702049ea806600a2ab4a1f",
+   "reported_by_output": {
+    "limit": 100000000
+   }
+  },
+  {
+   "output": "research/review/data/check_theorems_independent_5e8.json",
+   "sha256": "5db7315029643c42c688dec2c3055868af55c8e27db2c4f755cfaf37c903fd5d",
+   "bytes": 1324,
+   "command": "see research/review/review_theorems_1_2.md",
+   "script": "research/review/check_theorems_independent.py",
+   "script_sha256": "4dd66ac2b6a27c579f88cc410ec9d7aebc8eb81828702049ea806600a2ab4a1f",
+   "reported_by_output": {
+    "limit": 500000000
+   }
+  }
+ ]
+}

@@ -30,7 +30,7 @@ All proof-map content is in the clearly marked block at the top of the module sc
 
 - The current statuses reflect both referee reports: `review/review_theorems_1_2.md` and `review/review_theorem3_lemma3_theorem4.md`. Theorems 2–5 and the first corollary are "Proved here – reviewed". Theorem 4's item 1 is credited to Dahan. Lemmas 2–3, Theorem 1 and Corollary 2 are "Known – also re-derived here".
 - `resform` (residual primes as a quadratic form) is the only "Proved here – unreviewed" node. Change it to `'reviewed'` once it is reviewed.
-- `cor3` is "Conditional". It is proved modulo the FHRSS preprint and unreviewed. Keep that status until FHRSS §4 and its proof have been read, and the preprint itself is refereed or checked.
+- `cor3` is "Conditional". Its lower bound uses FHRSS 2025 Proposition 3.8; the parameter and local-condition checks are recorded in `erdos_straus.md`. The proof of that proposition has not been independently audited, and the corollary is unreviewed.
 - To add a status, add an entry to `STATUS`, then add its shape to `shapeGeometry()` and `statusIcon()`.
 
 ## Regenerating the data
