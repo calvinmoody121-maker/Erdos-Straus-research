@@ -1,0 +1,78 @@
+{
+  "limit_exclusive": 100000000,
+  "shifts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "max_set_size": 4,
+  "residual_primes_tested": 289372,
+  "domain": "For each S, count residual p < limit with 4*max(S)+3 < p.",
+  "method": "Exact fixed-shift criterion via shift_solution; superset zeta transform.",
+  "best_by_cardinality": {
+    "1": {
+      "minimum_N_S": 54226,
+      "best_sets": [
+        [
+          1
+        ]
+      ]
+    },
+    "2": {
+      "minimum_N_S": 16558,
+      "best_sets": [
+        [
+          1,
+          5
+        ]
+      ]
+    },
+    "3": {
+      "minimum_N_S": 5483,
+      "best_sets": [
+        [
+          1,
+          5,
+          7
+        ]
+      ]
+    },
+    "4": {
+      "minimum_N_S": 1751,
+      "best_sets": [
+        [
+          5,
+          9,
+          11,
+          17
+        ]
+      ]
+    }
+  },
+  "smallest_zero_failure_size": null,
+  "zero_failure_sets_at_smallest_size": [],
+  "command": "python3 research/erdos/erdos_shift_cover_search.py --limit 100000000 --max-shift 20 --max-set-size 4",
+  "runtime_seconds": 168.7,
+  "python": "3.14.0",
+  "sympy": "1.14.0",
+  "numpy": "2.5.5",
+  "platform": "macOS-26.2-arm64-arm-64bit-Mach-O",
+  "randomness": "none"
+}

@@ -69,12 +69,26 @@ Notation: $R(X)$ counts residual primes $p\le X$, and $N_S(X)$ counts those for 
 | 9 | **Theorem 5**: safe prime $m=2r+1$, a nonresidue factor, and $\Omega_m(x)\ge r$ ⇒ success | **Apparently original** | Proved · Reviewed | hypothesis met only for $m=7,11,23$; $p<10^8$ |
 | 10 | Theorem 4.1: $R(X)=O(X/(\log X)^{3/2})$ | Rediscovered (Dahan) | Proved · Reviewed | ratio 0.237→0.229 |
 | 11 | **Theorem 4.2–4.3**: $N_{\{1\}}(X)=O(X/(\log X)^2)$, $N_{\{1,3\}}(X)=O(X/(\log X)^{5/2})$ | **Apparently original** (a direct application of a standard sieve) | Proved · Reviewed | ratios stable, $10^5$–$10^8$ |
-| 12 | **Theorem 6(b)**: $N_S(X)=O_S(X/(\log X)^{3/2+\lvert S\rvert/2})$ for every finite set $S$ of tame shifts (e.g. $N_{\{1,2,3\}}=O(X/(\log X)^3)$) | **Apparently original**; part (a) Rediscovered in substance (Dahan Thm 4.3) | Proved · **Unreviewed** | fitted exponents within ±0.3, 10 sets, $p<10^8$ |
-| 13 | Residual $\iff p=4(U^2+UV+V^2)-3$, $\gcd(U,V)=1$ | Undetermined | Proved · **Unreviewed** | $p<10^7$ |
-| 14 | Corollary 3: $R(X)\asymp X/(\log X)^{3/2}$; $N_{\{1\}}/R=O((\log X)^{-1/2})$ and $N_{\{1,3\}}/R=O((\log X)^{-1})$ | Undetermined | **Conditional** on FHRSS 2025 Prop. 3.8 (parameters and local condition checked) · **Provisional** (external proof not independently audited) · **Unreviewed** here | consistent (21.6% → 18.7%) |
+| 12 | **Theorem 6(b)**: $N_S(X)=O_S(X/(\log X)^{3/2+\lvert S\rvert/2})$ for every finite set $S$ of tame shifts (e.g. $N_{\{1,2,3\}}=O(X/(\log X)^3)$) | **Apparently original**; part (a) Rediscovered in substance (Dahan Thm 4.3) | Proved · **Reviewed** ([review_theorem6.md](../review/review_theorem6.md); part (a) restricted to shifts $s\ge1$, expository fixes applied) | referee reproduced all 84 counts; fitted exponents within ±0.3, 10 sets, $p<10^8$ (not evidence of sharpness) |
+| 13 | Residual $\iff p=4(U^2+UV+V^2)-3$, $\gcd(U,V)=1$ for prime $p>3$ | Undetermined | Proved · **Reviewed** ([review_residual_form.md](../review/review_residual_form.md)) | $p<10^7$; computation supplementary |
+| 14 | Corollary 3: $R(X)\asymp X/(\log X)^{3/2}$; $N_{\{1\}}/R=O((\log X)^{-1/2})$ and $N_{\{1,3\}}/R=O((\log X)^{-1})$ | Undetermined | **Conditional** on unrefereed FHRSS 2025 Prop. 3.8 | **Reviewed application and deduction**; external analytic proof not independently reconstructed | consistent (21.6% → 18.7%) |
 | 15 | Conjecture A: $N_S(X)\asymp_SX/(\log X)^{3/2+\lvert S\rvert/2}$ | — | Heuristic | consistent with the data, $p<10^8$ |
 | 16 | Records 73, 1129, 1201, 21169, 118801, 8803369 (min shifts 1, 2, 5, 7, 14, 26) | Known (OEIS) | — | two independent searches |
-| 17 | **Subgroup-sensitive Kneser criterion**: subgroup inequalities for the Jacobi-kernel factorization set ⇒ shift success for any $m=4s+3<p$ | **Undetermined** (related Dahan 2026b Thm 2.10; exact relation unestablished) | Proved · Reviewed | independent checker: $p<10^6$, $s\le20$ |
+| 17 | **Subgroup-sensitive Kneser criterion**: subgroup inequalities for the Jacobi-kernel factorization set ⇒ shift success for any $m=4s+3<p$ | Dahan 2026b Thm 2.10(c) gives the exact ratio-set criterion on its prime-shift domain; (K) implies success but the converse fails at $(409,59)$. Priority of (K) remains undetermined. | Proved · Reviewed; comparison independently reviewed | independent checker: $p<10^6$, $s\le20$ |
+| 18 | **Exact quotient obstruction (QK)**: actual ratio-set stabilizer quotient characterizes failure and forces a Kneser deficit for any $m=4s+3<p$ | Exact ratio criterion known (Bradford 2024; Dahan 2026a); general-modulus quotient formulation and two-prime corollary have no priority claim | Proved · **Reviewed** | $p<10^6$, $s\le20$: 4,540 residual primes; 49,048 failures |
+| 19 | **Infinite 2-generated obstruction moduli**: infinitely many prime $m\equiv7\pmod{24}$ support factorization-level traps | Chebotarev/Dirichlet application; does not produce residual-prime examples | Proved · **Reviewed** for the factorization-level statement | no genuine-prime infinitude |
+| 20 | **Pair obstruction for $E_{\{1,5\}}$**: shift 1 forces $\mathcal Q_1=K_7$; shift 5 failure forces the safe-prime alternative | Direct corollary of reviewed single-shift results; no novelty claim | Proved · **Reviewed** ([review_pair_obstructions_15.md](../review/review_pair_obstructions_15.md)) | $p<10^6$: 350 survivors; $p<10^7$: 2,353; $p<10^8$: 16,558 |
+| 21 | **Exact $E_{\{1,5,7\}}$ quotient criterion**: shift 1's QR condition and target avoidance for $\mathcal Q_{23}(x_5)$ and $\mathcal Q_{31}(x_7)$ | Direct conjunction of reviewed criteria; no novelty claim | Proved · **Reviewed** ([review_triple_157.md](../review/review_triple_157.md)); exact test, not compressed families | Pair-to-triple classification through $10^8$ |
+| 22 | **Shift-7 local-family elimination**: $p\equiv1\pmod{16}$ and $p\bmod31\in-\langle2\rangle$ imply shift 7 succeeds | Direct consequence of QK; no novelty claim | Proved · **Reviewed** ([review_shift7_local_family.md](../review/review_shift7_local_family.md)) | 1,413 pair survivors below $10^8$ satisfy the condition |
+| 23 | **$E_{\{1,5,7\}}$ profiles**: exact quotient transitions from pair failures to triple failures | Computation only | Computed only | 2,353 to 807 below $10^7$; 16,558 to 5,483 below $10^8$ |
+| 24 | **Prime-weighted reduction (PW)**: a $C(T)\ll T/(\log T)^{3/2+\delta}$ estimate yields a pair exponent $5/2+\eta$ for $0<\eta<\min(\delta,9/22)$ | Undetermined | Proved here (conditional implication) · **Reviewed** ([review_prime_weighted_reduction.md](../review/review_prime_weighted_reduction.md)) | No new computation required |
+| 25 | **Prime-weighted triple-support correlation** $C(T)$: strict improvement beyond the baseline $T/(\log T)^{3/2}$ | Undetermined | **Open**; local sieve gives only baseline | No scan rerun |
+| 26 | **Theorem 7**: no congruence obstruction to simultaneous Jacobi failure, for any finite set of shifts (with Lemma 4, reciprocity bookkeeping) | Undetermined (shift-by-shift form of the Mordell/Yamamoto/Schinzel obstruction) | Proved · **Unreviewed** (review requested) | 2324 sets, 6801 branch choices: no Jacobi-branch zero |
+| 27 | **Singular series** $\mathfrak S^\psi_S$: convergent, positive on the Jacobi branch, local dimension $\tfrac32+\tfrac{\lvert S\rvert}2$ whatever the character rank | Undetermined | Proved · **Unreviewed** | $\mathfrak S_{1,5}=5.96413$ (two independent codes) |
+| 28 | **Conjecture B** (refines A): $N_S(X)\sim C_SX/(\log X)^{3/2+\lvert S\rvert/2}$, $C_S=\sum_\psi C^\psi_S>0$; $C_{1,5}=0.17412$ | — | **Heuristic** (constants derived before comparison) | obs./SD2 $1.00$–$1.09$ at $10^8$ for 14 sets, including the 10 Theorem 6 sets as an out-of-sample test; predicted correlation $1.785$ against observed $1.781$ for $\{1,3\}$ |
+| 29 | Pair sharpness ⇔ Hypothesis FHL$_\Lambda$ (three-shift prime-weighted Frobenian correlation; Hughes Remark 43 obstruction) | Undetermined | **Conditional** · Unreviewed | — |
+| 30 | $R(X)\sim c_RX/(\log X)^{3/2}$, $c_R\approx0.20749$ | via Hughes 2026 Thm 7 (unrefereed) | **Conditional** | obs./SD2 $0.98$–$1.00$ |
+| 31 | Any lower bound $N_{\{1,5\}}(X)\gg X/(\log X)^A$ | — | **Open** (no result in a bounded literature search) | — |
 
 **Results not found in our literature search** (the search is documented in the ledger; not finding a source does not prove novelty):
 
@@ -82,9 +96,10 @@ Notation: $R(X)$ counts residual primes $p\le X$, and $N_S(X)$ counts those for 
 - Theorem 3 (shift 2), in its exact form: reviewed.
 - Theorem 5 (safe-prime shifts): reviewed.
 - Theorem 4.2–4.3: reviewed. These are a routine use of a standard sieve.
-- Theorem 6(b) (several tame shifts at once): **unreviewed**.
-- Corollary 3: **provisional**.
-- The subgroup-sensitive Kneser criterion: proof reviewed; **priority undetermined**. Its inequalities are sufficient, not necessary, and do not yet bound failures for non-tame shifts.
+- Theorem 6(b) (several tame shifts at once): **reviewed**; the exponent remains an upper bound, not a sharp asymptotic.
+- Theorem 7 (no congruence obstruction for any finite shift set) and the singular-series statements: proved, **unreviewed**. Conjecture B and the constants $C_S$ are heuristic. Under them, no finite shift set covers every residual prime, and Theorem 7 already rules out every covering argument built from congruences alone.
+- Corollary 3: **conditional on FHRSS Proposition 3.8**; application and deduction reviewed, external analytic proof not independently reconstructed.
+- The subgroup-sensitive Kneser criterion and its Dahan comparison are independently reviewed; **priority remains undetermined**. The exact quotient obstruction and two-prime corollary are reviewed, with no novelty claim.
 
 The expanded finite scan of all 45 pairs among shifts 1–10 gives pairwise joint-failure ratios between 0.893 and 1.781 at $X=10^8$; the ratio for shifts $\{1,2,3\}$ is 2.244. These are computations, not evidence for asymptotic independence or a proof of the sieve exponent.
 
@@ -96,15 +111,16 @@ None of these proves the conjecture. Together they say that each tame shift adde
 
 | # | Item | What is missing | Difficulty |
 | --- | --- | --- | --- |
-| 1 | Corollary 3 | independently audit FHRSS Proposition 3.8's sieve proof and review the deduction (parameter application and residual-prime inclusion checked in Entry 19) | moderate |
-| 2 | Review of Theorem 6 | referee check of the proof of the general law | short |
-| 3 | Theorem 6 for every shift | apply or strengthen the subgroup-sensitive Kneser criterion to get the required density bound for non-tame shifts such as 4, 7, 10 | moderate |
-| 4 | Singular series $C_S$ | explain the measured correlations between shifts (e.g. $\{1,3\}$: 1.78) from small-prime local densities | moderate |
-| 5 | Lower bound in Conjecture A | a lower-bound sieve for primes with several half-dimensional conditions; would prove the minimal shift unbounded | hard |
-| 6 | One theorem behind Theorems 1–3 | a statement for general $s$ in terms of the forced small factors of $x$ and the group they generate mod $m_s$ | moderate |
-| 7 | Exceptional shapes for shifts 4, 6, 7, 10 | worth doing only where they feed item 3 | case analysis |
-| 8 | Lean formalisation | the chain definitions → divisibility lemmas → Lemma 1 → Lemma 2 → Theorems 2 and 3 | moderate; tooling |
-| 9 | **The conjecture itself** | a shift that provably always works, or another route | open since 1948 |
+| 1 | Prime-weighted pair correlation | Prove a strict saving for $C(T)$ beyond $T/(\log T)^{3/2}$, or obtain another reviewed correlation estimate that improves Theorem 6 for $E_{\{1,5\}}$ | very hard |
+| 2 | Strengthen the $E_{\{1,5\}}$ structure | classify or count the shift-5 nonresidue branch $\Omega_{23}(x_5)\le10$ under the shift-1 factor restriction; data through $10^8$ shows $\Omega=3,4$, not a proved sharpening | hard |
+| 3 | Structural classification of $E_{\{1,5,7\}}$ | compress the exact quotient test into arithmetic families and explain the 5,483 finite survivors | hard |
+| 4 | General pair-obstruction theorem | use $x_b-x_a=b-a$ and simultaneous quotient traps to derive structural compatibility conditions | hard |
+| 5 | Theorem 6 for every shift | apply or strengthen the subgroup-sensitive Kneser criterion to bound failures for non-tame shifts such as 4, 7, 10 | moderate |
+| 6 | FHRSS source proof | independently reconstruct Proposition 3.8's half-dimensional sieve proof; Corollary 3's application and conditional deduction are already reviewed | hard |
+| 7 | Singular series $C_S$ | computed (heuristic) for 14 sets; it predicts the measured correlations, e.g. $\{1,3\}$: $1.785$ against $1.781$. Remaining: an independent review of the derivation, the upward drift of obs./SD2, and $\{1,2,3,5\}$, $\{1,5,7\}$, whose correlation ratios are still rising towards the model | moderate |
+| 8 | Lower bound in Conjecture A | a lower-bound sieve for primes with several half-dimensional conditions; would prove the minimal shift unbounded | hard |
+| 9 | Lean formalisation | the chain definitions → divisibility lemmas → Lemma 1 → Lemma 2 → Theorems 2 and 3 | moderate; tooling |
+| 10 | **The conjecture itself** | a shift that provably always works, or another route | open since 1948 |
 
 ## D. Where to look
 

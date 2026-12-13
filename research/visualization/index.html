@@ -5,19 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Erdős–Straus: proof map and residual primes (3D)</title>
 <meta name="claude:search" content="An interactive 3D map of a number theory research project on the Erdős–Straus conjecture, 4/n = 1/x + 1/y + 1/z. One view is a rotatable graph of statements coloured by status (known, proved, open, conditional) with clickable details and citations; the other is a 3D scatter plot of about 36,000 residual primes by size and minimal shift. Similar to a proof dependency graph or knowledge map.">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<!-- Libraries are vendored in vendor/ (see vendor/README.md) so the page works offline and from file://. -->
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<script defer src="vendor/katex/katex.min.js"></script>
+<script defer src="vendor/katex/contrib/auto-render.min.js"></script>
+<!-- three.js 0.170.0 + OrbitControls + CSS2DRenderer as one classic script; sets window.THREE and window.THREE_ADDONS. -->
+<script src="vendor/three-bundle.min.js"></script>
 <!-- Residual-prime data, written by make_data.py. A classic local script works from file://. -->
 <script src="data.js"></script>
-<script type="importmap">
-{
-  "imports": {
-    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-  }
-}
-</script>
 <style>
   :root {
     color-scheme: light;
@@ -65,6 +60,9 @@
   .btn { font: inherit; padding: 5px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-2); cursor: pointer; color: var(--text); }
   .btn.primary { background: var(--link); color: #fff; border-color: var(--link); }
   .statusline { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+  .glabel { font-size: 10px; color: #8a8a86; pointer-events: none; }
+  .glossary dt { font-weight: 600; margin-top: 6px; display: flex; align-items: center; gap: 6px; }
+  .glossary dd { margin: 2px 0 0 20px; font-size: 12.5px; }
   .legend { position: absolute; left: 8px; bottom: 8px; max-width: min(620px, calc(100% - 16px)); max-height: 45%;
     background: rgba(255,255,255,.97); border: 1px solid var(--border); border-radius: 8px;
     font-size: 11px; pointer-events: auto; overflow: auto; }
@@ -151,16 +149,16 @@
     <div class="toolbar"><button class="btn" id="reset">Reset view</button><button class="btn" id="toggle-labels">Show labels</button></div>
     <div id="tooltip"></div>
     <div id="fail"><b>The 3D view could not start.</b> <span id="fail-msg"></span><br>
-      This page loads three.js and KaTeX from cdn.jsdelivr.net, so it needs an internet connection and a browser with WebGL.
+      three.js and KaTeX are bundled in the <code>vendor/</code> folder, which must stay next to <code>index.html</code>. The 3D view also needs a browser with WebGL enabled.
       The statement list in the side panel still works without 3D.</div>
   </div>
   <aside id="panel" aria-live="polite"></aside>
 </main>
 
 <script type="module">
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+const THREE = window.THREE;
+const { OrbitControls, CSS2DRenderer, CSS2DObject } = window.THREE_ADDONS || {};
+if (!THREE || !OrbitControls) throw new Error('vendor/three-bundle.min.js did not load; keep the vendor/ folder next to index.html');
 
 /* =====================================================================================
    PROOF-MAP DATA — edit here to update the map. Source of truth: ../erdos_straus.md.
@@ -172,20 +170,36 @@ import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer
              `scatter` (optional) is a filter key for view 2 (see FILTERS below).
    - EDGES:  [from, to, type, label]. Read "from → to". Types are in EDGE_TYPES.
    Typical updates: when a statement is reviewed, change its status 'unreviewed' → 'reviewed'
-   (still unreviewed: 'resform' and 'thm6'; 'cor3' stays 'conditional' while it rests on the FHRSS preprint).
-   Status as of erdos_straus.md "Review status and credit (2026-12-13)", including the second referee report
-   (review/review_theorem3_lemma3_theorem4.md).
+   ('cor3' stays 'conditional' while it rests on the FHRSS preprint).
+   Review status and priority follow worklog/claims_ledger.md, with detail in worklog/status.md
+   and the linked referee reports.
    ===================================================================================== */
 const STATUS = {
-  known:       { label: 'Known (published)',               color: '#257de0', shape: 'sphere' },
-  rederived:   { label: 'Known – also re-derived here',    color: '#257de0', shape: 'belted' },
-  reviewed:    { label: 'Proved here – reviewed',          color: '#008a17', shape: 'cube' },
-  unreviewed:  { label: 'Proved here – unreviewed',        color: '#f2a600', shape: 'octahedron' },
-  conditional: { label: 'Conditional (on a cited result)', color: '#17becf', shape: 'capsule' },
-  computed:    { label: 'Computed (finite)',               color: '#b8338a', shape: 'drum' },
-  open:        { label: 'Open',                            color: '#ec4647', shape: 'ring' },
-  unverified:  { label: 'Unverified claim',                color: '#8a8a8a', shape: 'cone' },
+  known:       { label: 'Known (published)',               color: '#257de0', shape: 'sphere',
+                 desc: 'Already proved in the literature. We cite it and use it; we claim no credit for it.' },
+  rederived:   { label: 'Known – also re-derived here',    color: '#257de0', shape: 'belted',
+                 desc: 'Published by others, and we also worked out our own proof (often before finding the source). Priority belongs to the published source; our proof is a check.' },
+  reviewed:    { label: 'Proved here – reviewed',          color: '#008a17', shape: 'cube',
+                 desc: 'We wrote a full proof, and an independent referee pass rechecked every step. Not found in our literature search, which does not mean it is new.' },
+  unreviewed:  { label: 'Proved here – unreviewed',        color: '#f2a600', shape: 'octahedron',
+                 desc: 'We wrote a proof, but nobody independent has checked it yet. Treat it as a draft.' },
+  conditional: { label: 'Conditional (on a cited result)', color: '#17becf', shape: 'capsule',
+                 desc: 'Proved correctly, but only assuming another result (here an unrefereed preprint). It is only as sure as that source.' },
+  heuristic:   { label: 'Heuristic (predicted, not proved)', color: '#7b4fc9', shape: 'icosa',
+                 desc: 'A prediction from a probabilistic model (for example a singular series). The model is explained and its constant is derived before looking at the data, but nothing is proved: a positive prediction does not prove that infinitely many examples exist.' },
+  computed:    { label: 'Computed (finite)',               color: '#b8338a', shape: 'drum',
+                 desc: 'Checked by computer up to a stated limit (for example p < 10⁸). True in that range only; it proves nothing beyond it.' },
+  open:        { label: 'Open',                            color: '#ec4647', shape: 'ring',
+                 desc: 'Not known to be true or false, by us or (as far as we found) anyone.' },
+  unverified:  { label: 'Unverified claim',                color: '#8a8a8a', shape: 'cone',
+                 desc: 'Someone has claimed this, but the claim has not been accepted or checked.' },
 };
+function glossaryHtml() {
+  return `<details class="glossary" open><summary><b>What the labels mean</b></summary><dl>` +
+    Object.keys(STATUS).map((k) => `<dt>${statusIcon(k)} ${esc(STATUS[k].label)}</dt><dd>${esc(STATUS[k].desc)}</dd>`).join('') +
+    `<dt>Arrows</dt><dd>${Object.keys(EDGE_TYPES).map((k) => `${edgeIcon(k)} <b>${esc(EDGE_TYPES[k].label)}</b>`).join('<br>')}</dd>` +
+    `<dt>Generations</dt><dd>The map is a family tree. A statement sits one row below everything it comes from: the case it reduces from, the result that implies it, and the lemmas it uses. Row 0 is the problem itself.</dd></dl></details>`;
+}
 
 const MD = '../erdos_straus.md';
 const LIT = '../literature_connections.md';
@@ -253,10 +267,10 @@ const NODES = [
     stmt: String.raw`For a residual prime, try $x=a+s$; then $\frac4p-\frac1x=\frac mD$ with $m=4s+3$, $D=px$, and $\frac mD=\frac1y+\frac1z \iff (my-D)(mz-D)=D^2$. At $s=0$: $m=3$, $D=A\equiv1\pmod3$, and every divisor of $D^2$ is $\equiv1\pmod3$, so no divisor $d\equiv-D\equiv2\pmod3$ exists. Hence a shift $s\ge1$ is necessary.`,
     notes: String.raw`Proved in erdos_straus.md; covered by the 2026-12-12 audit. literature_connections.md also finds the failure direction in Dahan 2608.24035 Cor 4.12 (v2) and Jiang v1 (withdrawn).`,
     source: [THIS], section: 'shifting-the-first-denominator' },
-  { id: 'resform', label: 'Residual ⇔ p = 4(U²+UV+V²) − 3', status: 'unreviewed', pos: [29, 2, -1],
+  { id: 'resform', label: 'Residual ⇔ p = 4(U²+UV+V²) − 3', status: 'reviewed', pos: [29, 2, -1],
     stmt: String.raw`For a prime $p>3$: $p$ is residual if and only if $p=4(U^2+UV+V^2)-3$ for some coprime integers $U,V$.`,
-    notes: String.raw`Proof (in erdos_straus.md): an integer $a$ prime to $3$ is primitively represented by $U^2+UV+V^2$ exactly when every prime factor of $a$ is $\equiv1\pmod3$; such a value is odd; and $a$ odd with $a\equiv1\pmod3$ means $p\equiv1\pmod{24}$. Not listed as independently reviewed. <b>Computed:</b> erdos_residual_form_check.py confirms the equivalence below $10^7$ (both descriptions give the same 35&thinsp;750 primes). This is the route to the lower bound used in Corollary 3.`,
-    source: [THIS, ['erdos_residual_form_check.py', '../erdos_residual_form_check.py']],
+    notes: String.raw`An independent referee checked the Eisenstein norm equivalence, the coprimality condition, the parity and mod-3 consequences, and the restriction $p>3$; see review_residual_form.md. The finite check through $10^7$ agrees (35&thinsp;750 primes) but is supplementary. This supplies the algebraic reduction used in Corollary 3; it does not review FHRSS's analytic input.`,
+    source: [THIS, ['review_residual_form.md', '../review/review_residual_form.md'], ['erdos_residual_form_check.py', '../erdos_residual_form_check.py']],
     section: 'density-upper-bounds-from-the-sieve' },
   // ---------------- the shifts ----------------
   { id: 's1', label: 'Theorem 1 · s = 1', status: 'rederived', pos: [-4, -5, 2], scatter: 's1',
@@ -289,9 +303,39 @@ const NODES = [
     section: 'safe-prime-shifts-many-prime-factors-suffice' },
   { id: 'kneser', label: 'Kneser criterion · arbitrary shifts', status: 'reviewed', pos: [35, -8, 3],
     stmt: String.raw`For residual $p$, $s\ge1$, $m=4s+3\lt p$, and $x=(p+m)/4$, let $K$ be the Jacobi kernel modulo $m$, choose a prime $q_0\mid x$ with $\left(\frac{q_0}{m}\right)=-1$, and form the product set $B$ of the factorization progressions $B_q\subset K$ specified in the proof. If $\sum_{q\mid x}(|B_qH|-|H|)\ge|K|-|H|$ for every proper subgroup $H\lt K$, then $B=K$ and shift $s$ succeeds. This is sufficient, not necessary.`,
-    notes: String.raw`The proof applies Kneser's addition theorem to the product set $B$ and then uses Lemma 1. It recovers Theorem 5 for safe-prime moduli. The independent review confirmed the proof and both $m=31$ examples; a standard-library checker tested $p<10^6$, $s\le20$ (85,765 nonresidue-factor cases). The finite check is not a proof. Dahan 2026b, Theorem 2.10, has a related Kneser quotient criterion for intersected blind sets; whether it contains this fixed-shift criterion is unestablished, so priority is <b>undetermined</b>. Failure of the inequality does not imply shift failure, and the criterion does not yet prove a density bound for non-tame shifts.`,
-    source: [THIS, DAHAN_B, ['review_kneser_shift.md', '../review/review_kneser_shift.md'], ['check_kneser_shift.py', '../review/check_kneser_shift.py']],
+    notes: String.raw`The proof applies Kneser's addition theorem to the product set $B$ and then uses Lemma 1. It recovers Theorem 5 for safe-prime moduli. The independent review confirmed the proof and both $m=31$ examples; a standard-library checker tested $p<10^6$, $s\le20$ (85,765 nonresidue-factor cases). The finite check is not a proof. Dahan 2026b, Theorem 2.10(c), gives an exact criterion on its prime-shift domain; the repository test is strictly sufficient there, as shown by $(p,m)=(409,59)$. Priority for the sufficient formulation remains <b>undetermined</b>. Failure of the inequality does not imply shift failure, and the criterion does not by itself give a density bound for non-tame shifts.`,
+    source: [THIS, DAHAN_B, ['review_kneser_shift.md', '../review_kneser_shift.md'], ['review_ratio_quotient.md', '../review_ratio_quotient.md'], ['check_kneser_shift.py', '../review/check_kneser_shift.py']],
     section: 'a-kneser-criterion-for-arbitrary-shifts' },
+  { id: 'quotient', label: 'Exact quotient obstruction (QK)', status: 'reviewed', pos: [41, -10, -1],
+    stmt: String.raw`For residual $p$, let $m=4s+3<p$, $x=(p+m)/4$, $G=(\mathbb Z/m)^*$, and $\mathcal Q(x)=\{d_1d_2^{-1}:d_1,d_2\mid x\}$. Shift $s$ succeeds exactly when $\mathcal Q(x)$ meets $\{-1,-p,-p^{-1}\}$. If it fails, let $H=\operatorname{Stab}_G(\mathcal Q(x))$, $e_q=v_q(x)$, $d_q=\operatorname{ord}_{G/H}(qH)$, and $r_H=|\{-H,-pH,-p^{-1}H\}|$. Then $$1+\sum_{q\mid x}\min(2e_q,d_q-1)\le [G:H]-r_H.$$`,
+    notes: String.raw`The exact ratio-set criterion is known (Bradford 2024; Dahan 2026a, Theorem 2.6 and Corollary 2.7); Dahan 2026b, Theorem 2.10(c), gives the prime-shift specialization. The reviewed contribution here is the actual-stabilizer Kneser deficit for general odd moduli and the two-prime quotient-trap corollary. That corollary requires $H=\langle q\rangle<G$, $2e+1\ge|H|$, $\operatorname{ord}(rH)\ge4$, coprimality, and disjointness between the three target cosets and $\{H,rH,r^{-1}H\}$. Priority for this general-modulus formulation and corollary is <b>undetermined</b>; no novelty claim is made. An independent review checked the theorem, edge cases, corollary, and comparison with Dahan. The finite classifier checked $p<10^6$, $s\le20$: 4,540 residual primes, 49,048 failing pairs, and 1,154 coarse profiles. This is an implementation check, not a proof or a full classification.`,
+    source: [THIS, DAHAN_A, DAHAN_B, ['review_ratio_quotient.md', '../review/review_ratio_quotient.md'], ['classify_ratio_quotient_failures.py', '../review/classify_ratio_quotient_failures.py'], ['ratio_quotient_failures_1e6.json', '../review/data/ratio_quotient_failures_1e6.json']],
+    section: 'the-subgroup-obstruction-and-what-fails-at-other-shifts' },
+  { id: 'pair15', label: 'Pair obstruction · shifts 1 and 5', status: 'reviewed', pos: [46, -15, 2],
+    stmt: String.raw`For a residual prime $p>23$, let $x_1=(p+7)/4$ and $x_5=(p+23)/4=x_1+4$. If both shifts fail, every prime factor of $x_1$ is a square modulo $7$, and $\mathcal Q_5(x_5)$ avoids $\{-1,-p,-p^{-1}\}$ modulo $23$. The safe-prime theorem further forces either every prime factor of $x_5$ to be a square modulo $23$, or a nonresidue factor with $\Omega_{23}(x_5)\le10$. Also $\gcd(x_1,x_5)\in\{2,4\}$.`,
+    notes: String.raw`The shift-1 quotient is exactly $K_7$: the forced factor $2$ has order $3$ modulo $7$ and fills the square subgroup. <b>Independently reviewed</b> (review/review_pair_obstructions_15.md); no incompatibility or covering theorem is proved. <b>Computed only:</b> the nonresidue/exponent branch has 15 examples below $10^6$, 97 below $10^7$, and 622 below $10^8$. All 15 small examples have $v_2(x_1)=v_2(x_5)=1$, $\Omega_{23}=3$, and quotient size 19 of 22; two examples below $10^8$ already have $\Omega_{23}=4$, so $\Omega\le3$ is false. The full factorizations and quotient data are saved at each endpoint. The reviewed joint sieve theorem gives $N_{\{1,5\}}(X)\ll X/(\log X)^{5/2}$.`,
+    source: [THIS, ['review_pair_obstructions_15.md', '../review/review_pair_obstructions_15.md'], ['classify_pair_obstructions_15.py', '../review/classify_pair_obstructions_15.py'], ['pair_obstructions_15_1e6.json', '../review/data/pair_obstructions_15_1e6.json'], ['pair_obstructions_15_1e7.json', '../review/data/pair_obstructions_15_1e7.json'], ['pair_obstructions_15_1e8.json', '../review/data/pair_obstructions_15_1e8.json'], ['claims_ledger.md', '../worklog/claims_ledger.md']],
+    section: 'first-simultaneous-quotient-constraints-shifts-1-and-5' },
+  { id: 'triple157', label: 'Exact quotient criterion · shifts 1, 5, 7', status: 'reviewed', pos: [51, -21, 4],
+    stmt: String.raw`For residual $p>31$, simultaneous failure at shifts $1,5,7$ is equivalent to: every prime factor of $x_1=(p+7)/4$ is a square modulo $7$; $\mathcal Q_{23}(x_5)$ avoids $\{-1,-p,-p^{-1}\}$; and $\mathcal Q_{31}(x_7)$ avoids the same three targets. For shift 5, the reviewed pair result further gives the all-QR or NR-with-$\Omega_{23}\le10$ alternative.`,
+    notes: String.raw`<b>PROVED HERE — REVIEWED</b> as a direct conjunction of the reviewed exact fixed-shift results; see review_triple_157.md. This is an exact quotient test, not a compressed arithmetic classification, proof of incompatibility, or finite-cover theorem. The finite transitions from 16,558 pair failures to 5,483 triple failures below $10^8$ are separate computed evidence.`,
+    source: [THIS, ['review_triple_157.md', '../review/review_triple_157.md'], ['review_ratio_quotient.md', '../review/review_ratio_quotient.md'], ['review_pair_obstructions_15.md', '../review/review_pair_obstructions_15.md'], ['triple_obstructions_157_1e8.json', '../review/data/triple_obstructions_157_1e8.json']],
+    section: 'first-simultaneous-quotient-constraints-shifts-1-and-5' },
+  { id: 'shift7local', label: 'Shift 7 eliminates a local family', status: 'reviewed', pos: [51, -17, -3],
+    stmt: String.raw`Let $H=\langle2\rangle=\{1,2,4,8,16\}$ modulo $31$. If residual $p>31$ has $p\equiv1\pmod{16}$ and $p\bmod31\in-H$, then shift $7$ succeeds.`,
+    notes: String.raw`Since $p\equiv1\pmod{16}$, $x_7=(p+31)/4$ is divisible by $4$. The symmetric factor-ratio progression from $2^{v_2(x_7)}$ contains $H$, and $-p\in H$ by the second condition. The exact quotient criterion then gives success. Independently reviewed in review_shift7_local_family.md. This removes one congruence-defined family, not an entire shift-5 branch.`,
+    source: [THIS, ['review_shift7_local_family.md', '../review/review_shift7_local_family.md']],
+    section: 'first-simultaneous-quotient-constraints-shifts-1-and-5' },
+  { id: 'tripledata', label: 'Pair-to-triple profile data (computed)', status: 'computed', pos: [56, -27, 0],
+    stmt: String.raw`Starting from exact pair-failure rows, shift $7$ reduces $E_{\{1,5\}}$ from 16,558 to 5,483 below $10^8$ (and 2,353 to 807 below $10^7$).`,
+    notes: String.raw`<b>COMPUTED ONLY.</b> At $10^8$, shift 7 succeeds for 10,672 of 15,936 shift-5 all-QR cases (66.98%) and 403 of 622 NR/exponent cases (64.79%). The finite conditional failure rates are 33.03% and 35.21%; this does not establish independence or a mechanism. There are 37 pair profiles and 61 quotient profiles among triple failures.`,
+    source: [THIS, ['classify_triple_obstructions_157.py', '../review/classify_triple_obstructions_157.py'], ['triple_obstructions_157_1e7.json', '../review/data/triple_obstructions_157_1e7.json'], ['triple_obstructions_157_1e8.json', '../review/data/triple_obstructions_157_1e8.json'], ['MANIFEST.json', '../data/MANIFEST.json']],
+    section: 'first-simultaneous-quotient-constraints-shifts-1-and-5' },
+  { id: 'infmod', label: 'Infinite factorization traps (not prime examples)', status: 'reviewed', pos: [43, -15, -5],
+    stmt: String.raw`Chebotarev gives infinitely many prime moduli $m\equiv7\pmod{24}$ for which $2$ is a sixth power. Thus $H=\langle2\rangle$ is a proper subgroup of the quadratic-residue group $K$, with $[K:H]\ge3$, and a construction gives factorization-level shift traps.`,
+    notes: String.raw`Independently reviewed, with scope limited to prime moduli and factorization-level traps. Dirichlet supplies the auxiliary prime factor, but does not make the resulting $p=4x-m$ prime or ensure $(p+3)/4$ is residual. No infinitude of genuine residual-prime counterexamples is claimed.`,
+    source: [THIS, ['review_infinite_obstruction_moduli.md', '../review/review_infinite_obstruction_moduli.md']],
+    section: 'infinitely-many-obstruction-moduli-and-factorizations-but-not-prime-examples' },
   // ---------------- lemmas ----------------
   { id: 'et', label: 'Elsholtz–Tao: counting solutions', status: 'known', pos: [-13, -10.5, -3],
     stmt: String.raw`Elsholtz and Tao study how many representations $\frac4n=\frac1x+\frac1y+\frac1z$ exist. Their §2 records the classical fact that $m/N$ is a sum of two unit fractions exactly when two divisors of $N$ have a sum divisible by $m$; they call a solution Type I if $p$ divides exactly one denominator and Type II if it divides two.`,
@@ -349,14 +393,24 @@ const NODES = [
     notes: String.raw`<b>Item 1 is known</b>: Dahan 2026a, Prop 4.14 (v2); his counts below $10^4,\dots,10^7$ (84, 606, 4540, 35&thinsp;750) agree with ours. <b>Items 2–3 are ours</b> (not found stated; they follow from the same standard upper-bound sieve, using Theorems 1 and 2). <b>Reviewed</b> (2026-12-13, review/review_theorem3_lemma3_theorem4.md): correct with fixes (sieve theorem and hypotheses now written out in erdos_straus.md). Computed: ratios to the predicted orders are stable up to $10^8$ (about $0.23$, $0.18$, $0.43$).`,
     source: [THIS, DAHAN_A, ['erdos_density_counts.py', '../erdos_density_counts.py'], ['review/review_theorem3_lemma3_theorem4.md', '../review/review_theorem3_lemma3_theorem4.md']],
     section: 'density-upper-bounds-from-the-sieve' },
-  { id: 'thm6', label: 'Theorem 6 · joint-shift sieve bound', status: 'unreviewed', pos: [-2, -25, 0],
+  { id: 'thm6', label: 'Theorem 6 · joint-shift sieve bound', status: 'reviewed', pos: [-2, -25, 0],
     stmt: String.raw`Let $m_s=4s+3$. For finite $S$, let $N_S(X)$ count residual primes $p\le X$ with $m_s\lt p$ for every $s\in S$, at which every shift in $S$ fails; let $L_S(X)$ count those where each failure is forced by Lemma 2. Then $L_S(X)\ll_S X/(\log X)^{3/2+|S|/2}$. If every shift is tame ($s=3$ or $m_s$ is a safe prime), the same bound holds for $N_S(X)$. The implied constants depend effectively on $S$.`,
-    notes: String.raw`Part (a) is rediscovered in substance from Dahan 2026a, Theorem 4.3; part (b), which includes exponent failures for tame shifts, is apparently original. <b>Proof written; independent review pending.</b> Computation through $10^8$ for ten shift sets is consistent with the exponents but does not prove them.`,
-    source: [THIS, DAHAN_A, ['erdos_joint_failures.py', '../erdos_joint_failures.py'], ['claims_ledger.md', '../worklog/claims_ledger.md']],
+    notes: String.raw`Part (a) is rediscovered in substance from Dahan 2026a, Theorem 4.3; part (b), which includes exponent failures for tame shifts, is apparently original. <b>Independently reviewed on 2026-12-13</b>: the sieve hypotheses and exceptional cases were checked; the empty-set convention and finite small-$p$ cases are explicit in the notes. Computation through $10^8$ for ten shift sets is consistent with the exponents but does not prove them.`,
+    source: [THIS, DAHAN_A, ['erdos_joint_failures.py', '../erdos_joint_failures.py'], ['claims_ledger.md', '../worklog/claims_ledger.md'], ['status.md', '../worklog/status.md']],
+    section: 'a-general-law-for-several-shifts' },
+  { id: 'primecorr', label: 'Prime-weighted pair correlation (open)', status: 'open', pos: [-7, -31, 0],
+    stmt: String.raw`For $\mathcal M_3$ (prime factors $1\bmod3$), $\mathcal M_7$ (prime factors with $(q/7)=1$), and $\mathcal M_{23}$ (prime factors with $(q/23)=1$), define $$C(T)=\sum_{2\le x\le T}\Lambda(4x-7)1_{\mathcal M_3}(x-1)1_{\mathcal M_7}(x)1_{\mathcal M_{23}}(x+4).$$ The local upper-bound sieve gives $C(T)\ll T/(\log T)^{3/2}$, equivalent to the existing $5/2$ pair exponent.`,
+    notes: String.raw`The research target is a strict saving beyond this baseline, such as $C(T)\ll T/(\log T)^{3/2+\delta}$ for some $\delta>0$. The reviewed reduction shows this would improve $N_{\{1,5\}}(P)$ by any $\eta<\min(\delta,9/22)$; it does not prove such an estimate. The Frobenian fields are $\mathbb Q(\sqrt{-3}),\mathbb Q(\sqrt{-7}),\mathbb Q(\sqrt{-23})$. Chebotarev gives each individual splitting density, not this shifted prime correlation. A positive-singular-series model heuristically predicts the baseline order, so an extra saving is not predicted by that model. See the reviewed reduction and bounded literature audit.`,
+    source: [THIS, ['review_prime_weighted_reduction.md', '../review/review_prime_weighted_reduction.md'], ['review_prime_weighted_literature.md', '../review/review_prime_weighted_literature.md']],
+    section: 'prime-weighted-correlation-behind-the-pair-bound' },
+  { id: 'cover', label: 'Finite shift-cover search (computed)', status: 'computed', pos: [4, -31, 1],
+    stmt: String.raw`For residual primes $p<10^8$, shifts $1\le s\le20$, and tested shift sets of size at most $4$, no set has zero simultaneous failures. The smallest counts by set size are 54,226 for $\{1\}$, 16,558 for $\{1,5\}$, 5,483 for $\{1,5,7\}$, and 1,751 for $\{5,9,11,17\}$.`,
+    notes: String.raw`This is a finite search using the exact fixed-shift criterion, with the domain condition $4\max(S)+3\lt p$. It identifies candidates and survivors only; it proves no finite shift cover and says nothing about primes beyond the limit. Reproducibility details and hashes are in the manifest.`,
+    source: [['erdos_shift_cover_search.py', '../erdos/erdos_shift_cover_search.py'], ['erdos_shift_cover_search_1e8.json', '../data/erdos_shift_cover_search_1e8.json'], ['MANIFEST.json', '../data/MANIFEST.json']],
     section: 'a-general-law-for-several-shifts' },
   { id: 'cor3', label: 'Corollary 3: almost all succeed at s = 1', status: 'conditional', pos: [11, -20.5, 0], scatter: 'thm1fail',
     stmt: String.raw`Assume FHRSS 2025, Proposition 3.8 (an unrefereed preprint). Then the number of residual primes up to $X$ is $\asymp X/(\log X)^{3/2}$. Among them, the share for which shift $1$ fails is $O((\log X)^{-1/2})$, and the share for which shifts $1$ and $3$ both fail is $O((\log X)^{-1})$. In particular, almost all residual primes succeed at shift $1$.`,
-    notes: String.raw`<b>Provisional; conditional on FHRSS 2025, Proposition 3.8.</b> Its parameter substitution and local condition are checked in the notes: $f=u^2+uv+v^2$, $D=-3$, $A=-3$, $B=4$, $\bar m=1$, and $2\mid AB$. FHRSS Lemma 4.1 supplies an admissible local pair. Since the genus of discriminant $-3$ has one class, Proposition 3.8 gives a lower bound for a subset of residual primes; this avoids their Theorem 3.9, whose bounded-exponent extension they say is not proved in the paper. The proof of Proposition 3.8 has not been independently audited, and this corollary is unreviewed. Divide Theorems 4.2 and 4.3 by the resulting lower bound for $R(X)$. Observed shift-1 failure share: $21.6\%$ below $10^5$, $20.0\%$ below $10^7$, $18.7\%$ below $10^8$ — consistent with a slow $(\log X)^{-1/2}$ decay.`,
+    notes: String.raw`<b>Conditional on FHRSS 2025, Proposition 3.8; application and deduction reviewed.</b> Its parameter substitution and local condition are checked in the notes: $f=u^2+uv+v^2$, $D=-3$, $A=-3$, $B=4$, $\bar m=1$, and $2\mid AB$. FHRSS Lemma 4.1 supplies an admissible local pair. Since the genus of discriminant $-3$ has one class, Proposition 3.8 gives a lower bound for a subset of residual primes; this avoids their Theorem 3.9, whose bounded-exponent extension they say is not proved in the paper. The external proposition proof has not been independently reconstructed; the parameter application and conditional deduction are independently reviewed. Divide Theorems 4.2 and 4.3 by the resulting lower bound for $R(X)$. Observed shift-1 failure share: $21.6\%$ below $10^5$, $20.0\%$ below $10^7$, $18.7\%$ below $10^8$ — consistent with a slow $(\log X)^{-1/2}$ decay.`,
     source: [THIS, ['Fuchs, Hsu, Rickards, Schindler & Stange, arXiv:2504.20289, Proposition 3.8', 'https://arxiv.org/abs/2504.20289']],
     section: 'density-upper-bounds-from-the-sieve' },
   { id: 'fhrss', label: 'FHRSS 2025: primes Bf(x,y)+A', status: 'known', pos: [21, -21, -3],
@@ -389,14 +443,20 @@ const PROOF_DETAILS = {
   s3: 'Apply the fixed-shift criterion with m = 15; the residual hypotheses force 2 | (p+15)/4. The Jacobi obstruction and the possible divisor residues show that shift 3 succeeds exactly when a prime factor has Jacobi symbol -1 modulo 15.',
   thm5: 'For m = 2r+1 with r prime, convert the prime factors of x into a subset of the additive group Z/rZ. The nonresidue and factor-count hypotheses let Cauchy–Davenport force a divisor in the target class; Lemma 1 then constructs y and z.',
   kneser: 'Factor the Type I target as q₀b with b in the Jacobi kernel. Kneser’s addition theorem shows that if the subgroup-expansion inequalities hold for every proper subgroup, the product set B must be the whole kernel. Then b exists and Lemma 1 constructs the solution; the full proof is in the linked section.',
+  quotient: 'Write each divisor ratio as a product of prime-power progressions. Lemma 1 turns success into membership of one of the three target residues. On failure, quotient by the ratio set’s actual stabilizer: Kneser bounds the quotient product below, and the missing target cosets bound it above. The two-prime corollary is the case where one factor progression fills a proper subgroup and the other contributes two inverse cosets.',
+  pair15: 'Shift 1 failure forces all prime factors of x₁ to lie in the square subgroup modulo 7; the forced factor 2 fills that subgroup in the ratio set. Shift 5 failure is exact target-coset avoidance modulo 23, with the reviewed safe-prime theorem restricting the nonresidue branch to Ω₂₃(x₅) ≤ 10. The full pair statement and its proof are in the linked section.',
+  triple157: 'Apply the reviewed shift-1 criterion and the exact ratio-set criterion separately at moduli 23 and 31. Their three target-avoidance conditions are exactly the simultaneous failure of shifts 5 and 7. The shift-5 safe-prime alternative is necessary structure, not a substitute for target avoidance.',
+  shift7local: 'If p ≡ 1 (mod 16), then x₇ = (p+31)/4 is divisible by 4. The symmetric ratio progression from its 2-adic factor contains H = ⟨2⟩ = {1,2,4,8,16} modulo 31. If p mod 31 lies in −H, then −p ∈ H ⊂ Q(x₇), so the exact quotient criterion makes shift 7 succeed.',
+  infmod: 'Use Chebotarev in the compositum of Q(ζ₂₄) and the splitting field of T³ − 2 to obtain infinitely many prime m ≡ 7 (mod 24) for which 2 is a sixth power. A proper subgroup H = ⟨2⟩ then supports factorization-level traps. The independent review explicitly does not establish primality or residuality of the resulting p.',
   lem1: 'Rearrange 4/p - 1/x = m/D as (my-D)(mz-D) = D². Factoring D² gives the two divisor congruences (Type I and Type II); conversely, either admissible divisor produces integer denominators and the identity.',
   lem2: 'Apply the Jacobi character to the divisor congruences in Lemma 1. If all prime factors of x have symbol +1, the required target has the wrong character in the relevant solution type, so success forces a prime factor with symbol -1.',
   lem3: 'Every divisor residue generated by the prime factors of x lies in the subgroup G_x. Lemma 1 therefore forces one of its two target residues into G_x; for prime powers, the character kernel gives the stated reduction to Lemma 2.',
   cor: 'Outside Mordell’s six residue classes, p is a quadratic nonresidue modulo 5 or modulo 7. The shift-3 criterion handles the former and the shift-1 criterion handles the latter.',
   cor2: 'Combine the previous corollary with Theorem 3: being outside the Mordell classes is ruled out when the minimal shift exceeds 3, while the shift-2 criterion excludes p ≡ 7,10 (mod 11); residual primes also cannot be 8 (mod 11).',
   thm4: 'Apply the upper-bound sieve to the quadratic-character restrictions from the shift criteria. The residual condition contributes sieve dimension 3/2; each additional independent character restriction contributes 1/2. The exact sieve hypotheses and effective-constant statements are written in this section.',
-  thm6: 'For each simultaneous-failure case, sieve primes avoiding the forbidden residues 0, -3, and -m_s. A character-obstruction failure adds one half to the sieve dimension. For safe-prime shifts, isolate the fewer than r_s exceptional prime divisors, sum over their products, and absorb the resulting log-log factor using the extra dimension. This gives the stated exponent; the full argument is in the linked section and remains unreviewed.',
-  cor3: 'Conditional deduction: FHRSS Proposition 3.8 gives R(X) ≫ X/(log X)^(3/2); Theorem 4.1 gives the matching upper bound. Dividing the reviewed bounds for N_{ {1} } and N_{ {1,3} } by R(X) gives the two stated failure proportions. The external proposition remains provisional here.',
+  thm6: 'For each simultaneous-failure case, sieve primes avoiding the forbidden residues 0, -3, and -m_s. A character-obstruction failure adds one half to the sieve dimension. For safe-prime shifts, isolate the fewer than r_s exceptional prime divisors, sum over their products, and absorb the resulting log-log factor using the extra dimension. The independent review checked these sieve hypotheses and exceptional cases; the full proof is in the linked section.',
+  primecorr: 'The local sieve already counts the prime form and the three half-density factor restrictions, producing dimension 5/2 (or weighted exponent 3/2). Its reviewed reduction identifies the precise additional prime-weighted correlation estimate that would be needed for a strict gain. No known theorem in the bounded search supplies that estimate; the positive-main-term heuristic instead predicts the baseline order.',
+  cor3: 'Conditional deduction: FHRSS Proposition 3.8 gives R(X) ≫ X/(log X)^(3/2); Theorem 4.1 gives the matching upper bound. Dividing the reviewed bounds for N_{ {1} } and N_{ {1,3} } by R(X) gives the two stated failure proportions. The conditional deduction and its application are reviewed; the external proposition\'s analytic proof has not been independently reconstructed.',
 };
 const LOCAL_PROOF_STATUSES = new Set(['reviewed', 'unreviewed', 'rederived']);
 const missingProofDetails = NODES.filter((n) => LOCAL_PROOF_STATUSES.has(n.status) && !PROOF_DETAILS[n.id]);
@@ -448,6 +508,21 @@ const EDGES = [
   ['kneser', 'lem1', 'uses', 'Type I target'],
   ['kneser', 'thm5', 'implies', 'recovers safe-prime case'],
   ['s4', 'kneser', 'uses', 'subgroup-sensitive sufficient test'],
+  ['quotient', 'lem1', 'uses', 'exact ratio-set criterion'],
+  ['quotient', 'kneser', 'relates', 'exact quotient bound vs sufficient Type I test'],
+  ['s4', 'quotient', 'uses', 'exact criterion for any fixed shift'],
+  ['dahan', 'quotient', 'relates', 'known prime-shift specialization; no priority claim'],
+  ['infmod', 'quotient', 'uses', 'proper-subgroup quotient trap'],
+  ['pair15', 'quotient', 'uses', 'simultaneous target-coset avoidance'],
+  ['pair15', 's1', 'uses', 'all factors of x₁ are squares mod 7'],
+  ['pair15', 'thm5', 'uses', 'safe-prime alternative for m = 23'],
+  ['triple157', 'pair15', 'uses', 'pair constraints plus the shift-7 quotient test'],
+  ['triple157', 'quotient', 'uses', 'exact target avoidance modulo 23 and 31'],
+  ['shift7local', 'quotient', 'uses', 'the order-5 subgroup modulo 31 fills the targets'],
+  ['shift7local', 'triple157', 'implies', 'this local family cannot lie in E{1,5,7}'],
+  ['pair15', 'tripledata', 'checks', 'pair survivors are input rows'],
+  ['triple157', 'tripledata', 'checks', 'exact quotient classifier'],
+  ['tripledata', 'cover', 'relates', 'computed triple count is one tested cover candidate'],
   ['s1', 'cor', 'implies', 'p nonresidue mod 7'],
   ['s3', 'cor', 'implies', 'p nonresidue mod 5'],
   ['cor', 'mordell', 'relates', 'recovers its congruence half (residual p)'],
@@ -470,6 +545,13 @@ const EDGES = [
   ['thm6', 'thm4', 'uses', 'joint version of the upper-bound sieve'],
   ['thm6', 's2', 'uses', 'Theorem 3 for shift 2'],
   ['thm6', 'thm5', 'uses', 'exponent-failure bound for safe-prime shifts'],
+  ['pair15', 'thm6', 'relates', 'existing O(X/log^{5/2} X) joint bound'],
+  ['pair15', 'primecorr', 'reduces', 'all-residue branch becomes C(T)'],
+  ['thm6', 'primecorr', 'relates', 'the target is a gain over this baseline'],
+  ['primecorr', 'resform', 'relates', 'norm form gives a two-variable reformulation, currently weaker'],
+  ['primecorr', 'fhrss', 'relates', 'denominator application audited; no shifted numerator bound'],
+  ['cover', 'pair15', 'checks', 'best tested two-shift set below 10⁸'],
+  ['cover', 'thm6', 'relates', 'finite counts do not prove the joint bound'],
   ['thm4', 'cor3', 'implies', 'with the lower bound'],
   ['cor3', 'fhrss', 'uses', 'lower bound (conditional)'],
   ['cor3', 'resform', 'uses', 'residual primes as a shifted form'],
@@ -582,6 +664,7 @@ function statusIcon(key, size = 14) {
     cone: `<polygon points="7,1 13,13 1,13" fill="${c}" stroke="${k}" stroke-width="1"/>`,
     belted: `<circle cx="7" cy="7" r="5.5" fill="${c}" stroke="${k}" stroke-width="1"/><ellipse cx="7" cy="7" rx="6.3" ry="2" fill="none" stroke="#008a17" stroke-width="2.2"/>`,
     capsule: `<rect x="0.8" y="3.5" width="12.4" height="7" rx="3.5" fill="${c}" stroke="${k}" stroke-width="1"/>`,
+    icosa: `<polygon points="7,0.8 12.4,3.9 12.4,10.1 7,13.2 1.6,10.1 1.6,3.9" fill="${c}" stroke="${k}" stroke-width="1"/>`,
   };
   return `<svg width="${w}" height="${h}" viewBox="0 0 14 14" aria-hidden="true">${shapes[STATUS[key].shape]}</svg>`;
 }
@@ -642,9 +725,59 @@ function resize() {
 const nodeById = Object.fromEntries(NODES.map((n) => [n.id, n]));
 const selected = { map: null };
 
-// Global spread of the proof-map layout (node `pos` values are multiplied by these).
-const LAYOUT_SCALE = [1.2, 1.15, 1];
-const layoutPos = (n) => new THREE.Vector3(n.pos[0] * LAYOUT_SCALE[0], n.pos[1] * LAYOUT_SCALE[1], n.pos[2] * LAYOUT_SCALE[2]);
+/* Family-tree grid layout, computed from EDGES (node `pos` is only the initial left-to-right order).
+   Parent above child: 'reduces' and 'implies' run from → to; 'uses' runs from the ingredient (to) down to the
+   result that uses it (from). 'checks', 'relates' and 'claims' are drawn but do not set the hierarchy.
+   Each node gets an integer row (generation) and column on a grid; rows are ordered by parent barycentres. */
+const GRID_DX = 6.2, GRID_DY = 5.2;
+const HIER = { reduces: 'down', implies: 'down', uses: 'up' };
+const GRID = computeGrid();
+function computeGrid() {
+  const ids = NODES.map((n) => n.id);
+  const par = Object.fromEntries(ids.map((i) => [i, new Set()]));
+  const kid = Object.fromEntries(ids.map((i) => [i, new Set()]));
+  const reaches = (a, b) => { const st = [a], seen = new Set(st); while (st.length) { const x = st.pop(); if (x === b) return true; for (const c of kid[x]) if (!seen.has(c)) { seen.add(c); st.push(c); } } return false; };
+  for (const kind of ['reduces', 'uses', 'implies']) for (const [f, t, ty] of EDGES) {
+    if (ty !== kind || !par[f] || !par[t]) continue;
+    const [pa, ch] = HIER[ty] === 'down' ? [f, t] : [t, f];
+    if (pa === ch || kid[pa].has(ch) || reaches(ch, pa)) continue;   // keep the tree acyclic
+    kid[pa].add(ch); par[ch].add(pa);
+  }
+  const indeg = Object.fromEntries(ids.map((i) => [i, par[i].size]));
+  const queue = ids.filter((i) => !indeg[i]), topo = [];
+  while (queue.length) { const x = queue.shift(); topo.push(x); for (const c of kid[x]) if (--indeg[c] === 0) queue.push(c); }
+  const row = {};
+  for (const x of topo) row[x] = par[x].size ? Math.max(...[...par[x]].map((q) => row[q])) + 1 : 0;
+  // a source (e.g. a cited paper) sits one generation above its highest child, not at the very top
+  for (const x of topo) if (!par[x].size && kid[x].size && x !== 'conj') row[x] = Math.min(...[...kid[x]].map((c) => row[c])) - 1;
+  // nodes with no hierarchical edge sit at the mean generation of the nodes they check or relate to
+  for (const x of ids) if (!par[x].size && !kid[x].size && x !== 'conj') {
+    const nb = EDGES.filter((e) => e[0] === x || e[1] === x).map((e) => (e[0] === x ? e[1] : e[0])).filter((y) => y in row && (par[y].size || kid[y].size));
+    row[x] = nb.length ? Math.round(nb.reduce((a, y) => a + row[y], 0) / nb.length) : 0;
+  }
+  const nRows = Math.max(...Object.values(row)) + 1;
+  const rows = Array.from({ length: nRows }, () => []);
+  for (const n of NODES) rows[row[n.id]].push(n.id);
+  const x = Object.fromEntries(NODES.map((n) => [n.id, n.pos[0]]));
+  const place = (r) => { r.forEach((id, i) => { x[id] = (i - (r.length - 1) / 2) * GRID_DX; }); };
+  rows.forEach((r) => { r.sort((a, b) => x[a] - x[b]); place(r); });
+  const bary = (id, rel) => { const s = [...rel[id]]; return s.length ? s.reduce((a, q) => a + x[q], 0) / s.length : x[id]; };
+  for (let it = 0; it < 6; it++) {
+    for (const r of rows) { const b = Object.fromEntries(r.map((id) => [id, bary(id, par)])); r.sort((a, c) => b[a] - b[c]); place(r); }
+    for (const r of [...rows].reverse()) { const b = Object.fromEntries(r.map((id) => [id, bary(id, kid)])); r.sort((a, c) => b[a] - b[c]); place(r); }
+  }
+  const pos = Object.fromEntries(ids.map((id) => [id, [x[id], -row[id] * GRID_DY, 0]]));
+  const width = Math.max(...rows.map((r) => r.length)) * GRID_DX;
+  return { pos, row, rows, nRows, width, parents: par, children: kid };
+}
+const layoutPos = (n) => new THREE.Vector3(...GRID.pos[n.id]);
+function gridHome() {
+  const h = (GRID.nRows + 0.6) * GRID_DY, w = GRID.width + 12, t = Math.tan(THREE.MathUtils.degToRad(22.5));
+  const aspect = Math.max(0.6, (stage.clientWidth || 1200) / (stage.clientHeight || 700));
+  const d = Math.max(h / 2 / t, w / 2 / (t * aspect)) * 1.02;
+  const cy = -((GRID.nRows - 1) * GRID_DY) / 2;
+  return { pos: [0, cy, d], target: [0, cy, 0] };
+}
 
 function shapeGeometry(shape, r) {
   switch (shape) {
@@ -656,11 +789,22 @@ function shapeGeometry(shape, r) {
     case 'cone': return new THREE.ConeGeometry(r * 1.05, r * 1.7, 4);
     case 'belted': return new THREE.SphereGeometry(r, 32, 20);
     case 'capsule': return new THREE.CapsuleGeometry(r * 0.62, r * 1.3, 8, 20);
+    case 'icosa': return new THREE.IcosahedronGeometry(r * 1.1, 0);
   }
 }
 
 function buildMap() {
-  const v = makeView('map', css2dMap, [-1, -4, 64], [6, -8, 0]);
+  const home = gridHome();
+  const v = makeView('map', css2dMap, home.pos, home.target);
+  // faint generation lines and labels (the grid of the family tree)
+  for (let r = 0; r < GRID.nRows; r++) {
+    const y = -r * GRID_DY, half = GRID.width / 2 + 2;
+    const line = new THREE.Mesh(new THREE.BoxGeometry(2 * half, 0.03, 0.03), new THREE.MeshBasicMaterial({ color: 0xd4d4d0 }));
+    line.position.set(0, y - GRID_DY / 2, -0.8);
+    if (r < GRID.nRows - 1) v.scene.add(line);
+    const gl = document.createElement('div'); gl.className = 'glabel'; gl.textContent = `Generation ${r}`;
+    const go = new CSS2DObject(gl); go.position.set(-half - 1, y + 0.9, 0); go.center.set(0, 0.5); v.scene.add(go);
+  }
   const meshes = [];
   for (const n of NODES) {
     const st = STATUS[n.status];
@@ -794,7 +938,7 @@ function renderNodePanel(n) {
     <div class="notes">${n.notes.replace('%RESID%', residCount)}</div>
     ${proof ? `<h3>Proof sketch</h3><div class="proof-card"><p>${esc(proof)}</p>
       <p><b>Where:</b> <a href="${MD}#${n.section}" target="_blank" rel="noopener">erdos_straus.md · ${esc(n.section)} ↗</a></p>
-      ${n.status === 'conditional' ? '<p class="provisional"><b>Provisional:</b> depends on an external result whose proof has not been independently audited.</p>' : ''}
+      ${n.status === 'conditional' ? '<p class="provisional"><b>External source:</b> the cited result’s proof has not been independently audited here.</p>' : ''}
     </div>` : ''}
     <h3>Source</h3><ul>${sourceHtml(n)}</ul>
     <p><a href="${MD}#${n.section}" target="_blank">Section in erdos_straus.md ↗</a>
@@ -817,8 +961,9 @@ function renderMapOverview() {
       items.map((n) => `<li data-label="${esc((n.label + ' ' + STATUS[n.status].label).toLowerCase())}"><button class="linklike" data-node="${n.id}">${esc(n.label)}</button></li>`).join('') + '</ul></section>';
   }).join('');
   panel.innerHTML = `<h2>Proof map</h2>
-    <p>The spine runs top to bottom: the conjecture for all <i>n</i> reduces to primes; primes <i>p</i> ≡ 3 (mod 4) are classical; for <i>p</i> ≡ 1 (mod 4) an exact construction settles everything except the <b>residual primes</b>; for those we shift the first denominator to <i>x</i> = (<i>p</i>+3)/4 + <i>s</i> and ask which shift <i>s</i> works. Shifts 1, 2 and 3 now have exact criteria: Theorem 1 (known, Dahan), Theorem 2 and Theorem 3 (ours, both reviewed). Shifts ≥ 4 in general are open. At the bottom, sieve bounds (Theorem 4, reviewed) show shift failures are rare, and, modulo an unrefereed cited lower bound, almost all residual primes succeed at shift 1 (Corollary 3).</p>
+    <p>The spine runs top to bottom: the conjecture for all <i>n</i> reduces to primes; primes <i>p</i> ≡ 3 (mod 4) are classical; for <i>p</i> ≡ 1 (mod 4) an exact construction settles everything except the <b>residual primes</b>; for those we shift the first denominator to <i>x</i> = (<i>p</i>+3)/4 + <i>s</i>. Theorems 1–3 give exact criteria for shifts 1, 2 and 3. For arbitrary shifts, the reviewed quotient obstruction gives an exact criterion and the Kneser test gives a sufficient one. The reviewed shift-1/5 proposition gives necessary structure but proves no incompatibility. A reviewed exact quotient test now describes E{1,5,7}; it does not compress the survivors into arithmetic families. A separate local theorem proves shift 7 succeeds on one congruence-defined family. The finite pair-to-triple profiles and shift-cover scan remain computation only. A separately reviewed Chebotarev construction gives infinitely many factorization-level obstruction moduli, not residual-prime examples. Theorem 6 gives a reviewed joint-failure bound; a new open node records the prime-weighted correlation required for a stronger pair exponent. Corollary 3 remains conditional on an unrefereed cited result, with its application reviewed.</p>
     <p class="muted">Nothing here proves the conjecture: the residual primes remain open, and “almost all” is not “all”. Search or select a statement to see its status, proof sketch, and location in the notes.</p>
+    ${glossaryHtml()}
     <label for="node-search"><b>Find a statement</b></label><input id="node-search" type="search" placeholder="Search theorem, shift, or status">
     <div class="statement-list">${groups}</div>`;
   panel.querySelectorAll('[data-node]').forEach((b) => (b.onclick = () => selectNode(b.dataset.node)));
@@ -856,13 +1001,14 @@ const LANE_GROUPS = [
   { key: 'D', label: 'p NR mod 5 and 7 → Thm 1: s = 1', m5: NR5, m7: NR7 },
 ];
 const LANES = []; // {m5, m7, z, group}
+const LANE_DZ = 1.6, GROUP_GAP = 3.2; // spacing of the (p mod 5, p mod 7) lanes and of their groups
 {
   let z = 0;
   LANE_GROUPS.forEach((g, gi) => {
     g.z0 = z;
-    for (const a of g.m5) for (const b of g.m7) { LANES.push({ m5: a, m7: b, z, group: g }); z += 0.75; }
-    g.z1 = z - 0.75;
-    z += 1.6;
+    for (const a of g.m5) for (const b of g.m7) { LANES.push({ m5: a, m7: b, z, group: g }); z += LANE_DZ; }
+    g.z1 = z - LANE_DZ;
+    z += GROUP_GAP;
   });
 }
 const laneOf = (p) => LANES.find((l) => l.m5 === p % 5 && l.m7 === p % 7);
@@ -884,7 +1030,7 @@ function decode() {
     const h = Math.sin(p * 12.9898) * 43758.5453, j = (h - Math.floor(h)) - 0.5;
     PTS.pos[3 * i] = (Math.log10(p) - X0) * SX;
     PTS.pos[3 * i + 1] = (PTS.s[i] - 1) * SY;
-    PTS.pos[3 * i + 2] = lane.z + j * 0.5;
+    PTS.pos[3 * i + 2] = lane.z + j * LANE_DZ * 0.66;
   }
 }
 
@@ -921,11 +1067,13 @@ function buildScatter() {
   decode();
   const zMax = LANES[LANES.length - 1].z, xMax = (7 - X0) * SX, yMax = 25 * SY;
   const center = [xMax / 2, 4, zMax / 2];
-  const v = makeView('scatter', css2dScatter, [-12, 17, zMax + 20], [center[0] + 1, 3, center[2]]);
+  // viewed from the front-left corner so the lane axis (z) runs across the screen rather than into it
+  const R = 1.25 * Math.max(xMax, zMax), dir = [-0.78, 0.5, 0.38];
+  const v = makeView('scatter', css2dScatter, [center[0] + dir[0] * R, 3 + dir[1] * R, center[2] - 3 + dir[2] * R], [center[0], 3, center[2] - 3]);
   v.center = center;
   // floor bands per lane group
   for (const g of LANE_GROUPS) {
-    const band = new THREE.Mesh(new THREE.PlaneGeometry(xMax + 1, g.z1 - g.z0 + 0.7),
+    const band = new THREE.Mesh(new THREE.PlaneGeometry(xMax + 1, g.z1 - g.z0 + LANE_DZ),
       new THREE.MeshBasicMaterial({ color: g.key === 'A' ? 0xf3dede : 0xececec, side: THREE.DoubleSide }));
     band.rotation.x = -Math.PI / 2;
     band.position.set(xMax / 2, -0.35, (g.z0 + g.z1) / 2);
@@ -1179,11 +1327,11 @@ window.addEventListener('hashchange', applyHash);
 window.__esReady = true;
 </script>
 <script>
-  // If the module never ran (CDN blocked, very old browser), say so instead of showing a blank stage.
+  // If the main script never finished (vendor/ missing, script error, very old browser), say so instead of a blank stage.
   setTimeout(function () {
     if (!window.__esReady) {
       var f = document.getElementById('fail'); f.style.display = 'block';
-      document.getElementById('fail-msg').textContent = 'The three.js module did not load.';
+      document.getElementById('fail-msg').textContent = window.THREE ? 'The page script stopped with an error; open the browser console for details.' : 'vendor/three-bundle.min.js did not load.';
     }
   }, 6000);
 </script>

@@ -1,2 +1,3 @@
 sympy==1.14.0
-numpy==2.5.5  # used only by the independent review scripts in research/review/
+mpmath==1.3.0  # a SymPy dependency; also used directly by research/erdos/erdos_singular_series.py
+numpy==2.5.5  # used by research/erdos/erdos_singular_series.py, erdos_shift_character_law.py and the review scripts in research/review/

@@ -1,0 +1,3475 @@
+{
+ "command": "python3 research/erdos/erdos_shift_character_law.py --limit 100000000 --pair-data research/review/data/pair_obstructions_15_1e8.json --out research/data/erdos_shift_character_law_1e8.json",
+ "status": "HEURISTIC model; COMPUTED tests only; not a proof",
+ "shift_table": [
+  {
+   "t": 1,
+   "m": 7,
+   "factorization": {
+    "7": 1
+   },
+   "jacobi_Q": [
+    7
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      7
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 2,
+   "m": 11,
+   "factorization": {
+    "11": 1
+   },
+   "jacobi_Q": [
+    11
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      11
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 3,
+   "m": 15,
+   "factorization": {
+    "3": 1,
+    "5": 1
+   },
+   "jacobi_Q": [
+    3,
+    5
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      3
+     ],
+     "jacobi": false,
+     "psi(2)": -1,
+     "locally_dead": "prime 2"
+    },
+    {
+     "Q": [
+      3,
+      5
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 4,
+   "m": 19,
+   "factorization": {
+    "19": 1
+   },
+   "jacobi_Q": [
+    19
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      19
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 5,
+   "m": 23,
+   "factorization": {
+    "23": 1
+   },
+   "jacobi_Q": [
+    23
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      23
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 6,
+   "m": 27,
+   "factorization": {
+    "3": 3
+   },
+   "jacobi_Q": [
+    3
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      3
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 7,
+   "m": 31,
+   "factorization": {
+    "31": 1
+   },
+   "jacobi_Q": [
+    31
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      31
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 8,
+   "m": 35,
+   "factorization": {
+    "5": 1,
+    "7": 1
+   },
+   "jacobi_Q": [
+    5,
+    7
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      7
+     ],
+     "jacobi": false,
+     "psi(2)": 1,
+     "locally_dead": "conductor block [3, 5, 7]"
+    },
+    {
+     "Q": [
+      5,
+      7
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 9,
+   "m": 39,
+   "factorization": {
+    "3": 1,
+    "13": 1
+   },
+   "jacobi_Q": [
+    3,
+    13
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      3
+     ],
+     "jacobi": false,
+     "psi(2)": -1,
+     "locally_dead": "prime 2"
+    },
+    {
+     "Q": [
+      3,
+      13
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 10,
+   "m": 43,
+   "factorization": {
+    "43": 1
+   },
+   "jacobi_Q": [
+    43
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      43
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 11,
+   "m": 47,
+   "factorization": {
+    "47": 1
+   },
+   "jacobi_Q": [
+    47
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      47
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 12,
+   "m": 51,
+   "factorization": {
+    "3": 1,
+    "17": 1
+   },
+   "jacobi_Q": [
+    3,
+    17
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      3
+     ],
+     "jacobi": false,
+     "psi(2)": -1,
+     "locally_dead": null
+    },
+    {
+     "Q": [
+      3,
+      17
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 13,
+   "m": 55,
+   "factorization": {
+    "5": 1,
+    "11": 1
+   },
+   "jacobi_Q": [
+    5,
+    11
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      11
+     ],
+     "jacobi": false,
+     "psi(2)": -1,
+     "locally_dead": "prime 2"
+    },
+    {
+     "Q": [
+      5,
+      11
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 14,
+   "m": 59,
+   "factorization": {
+    "59": 1
+   },
+   "jacobi_Q": [
+    59
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      59
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 15,
+   "m": 63,
+   "factorization": {
+    "3": 2,
+    "7": 1
+   },
+   "jacobi_Q": [
+    7
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      3
+     ],
+     "jacobi": false,
+     "psi(2)": -1,
+     "locally_dead": "prime 2"
+    },
+    {
+     "Q": [
+      7
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 16,
+   "m": 67,
+   "factorization": {
+    "67": 1
+   },
+   "jacobi_Q": [
+    67
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      67
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 17,
+   "m": 71,
+   "factorization": {
+    "71": 1
+   },
+   "jacobi_Q": [
+    71
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      71
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 18,
+   "m": 75,
+   "factorization": {
+    "3": 1,
+    "5": 2
+   },
+   "jacobi_Q": [
+    3
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      3
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    },
+    {
+     "Q": [
+      3,
+      5
+     ],
+     "jacobi": false,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 19,
+   "m": 79,
+   "factorization": {
+    "79": 1
+   },
+   "jacobi_Q": [
+    79
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      79
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 20,
+   "m": 83,
+   "factorization": {
+    "83": 1
+   },
+   "jacobi_Q": [
+    83
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      83
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 21,
+   "m": 87,
+   "factorization": {
+    "3": 1,
+    "29": 1
+   },
+   "jacobi_Q": [
+    3,
+    29
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      3
+     ],
+     "jacobi": false,
+     "psi(2)": -1,
+     "locally_dead": "prime 2"
+    },
+    {
+     "Q": [
+      3,
+      29
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 22,
+   "m": 91,
+   "factorization": {
+    "7": 1,
+    "13": 1
+   },
+   "jacobi_Q": [
+    7,
+    13
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      7
+     ],
+     "jacobi": false,
+     "psi(2)": 1,
+     "locally_dead": null
+    },
+    {
+     "Q": [
+      7,
+      13
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 23,
+   "m": 95,
+   "factorization": {
+    "5": 1,
+    "19": 1
+   },
+   "jacobi_Q": [
+    5,
+    19
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      19
+     ],
+     "jacobi": false,
+     "psi(2)": -1,
+     "locally_dead": "conductor block [3, 5, 19]"
+    },
+    {
+     "Q": [
+      5,
+      19
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 24,
+   "m": 99,
+   "factorization": {
+    "3": 2,
+    "11": 1
+   },
+   "jacobi_Q": [
+    11
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      3
+     ],
+     "jacobi": false,
+     "psi(2)": -1,
+     "locally_dead": null
+    },
+    {
+     "Q": [
+      11
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 25,
+   "m": 103,
+   "factorization": {
+    "103": 1
+   },
+   "jacobi_Q": [
+    103
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      103
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 26,
+   "m": 107,
+   "factorization": {
+    "107": 1
+   },
+   "jacobi_Q": [
+    107
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      107
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 27,
+   "m": 111,
+   "factorization": {
+    "3": 1,
+    "37": 1
+   },
+   "jacobi_Q": [
+    3,
+    37
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      3
+     ],
+     "jacobi": false,
+     "psi(2)": -1,
+     "locally_dead": "prime 2"
+    },
+    {
+     "Q": [
+      3,
+      37
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 28,
+   "m": 115,
+   "factorization": {
+    "5": 1,
+    "23": 1
+   },
+   "jacobi_Q": [
+    5,
+    23
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      23
+     ],
+     "jacobi": false,
+     "psi(2)": 1,
+     "locally_dead": null
+    },
+    {
+     "Q": [
+      5,
+      23
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 29,
+   "m": 119,
+   "factorization": {
+    "7": 1,
+    "17": 1
+   },
+   "jacobi_Q": [
+    7,
+    17
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      7
+     ],
+     "jacobi": false,
+     "psi(2)": 1,
+     "locally_dead": "conductor block [3, 7, 17]"
+    },
+    {
+     "Q": [
+      7,
+      17
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 30,
+   "m": 123,
+   "factorization": {
+    "3": 1,
+    "41": 1
+   },
+   "jacobi_Q": [
+    3,
+    41
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      3
+     ],
+     "jacobi": false,
+     "psi(2)": -1,
+     "locally_dead": null
+    },
+    {
+     "Q": [
+      3,
+      41
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 31,
+   "m": 127,
+   "factorization": {
+    "127": 1
+   },
+   "jacobi_Q": [
+    127
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      127
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 32,
+   "m": 131,
+   "factorization": {
+    "131": 1
+   },
+   "jacobi_Q": [
+    131
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      131
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 33,
+   "m": 135,
+   "factorization": {
+    "3": 3,
+    "5": 1
+   },
+   "jacobi_Q": [
+    3,
+    5
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      3
+     ],
+     "jacobi": false,
+     "psi(2)": -1,
+     "locally_dead": "prime 2"
+    },
+    {
+     "Q": [
+      3,
+      5
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 34,
+   "m": 139,
+   "factorization": {
+    "139": 1
+   },
+   "jacobi_Q": [
+    139
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      139
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 35,
+   "m": 143,
+   "factorization": {
+    "11": 1,
+    "13": 1
+   },
+   "jacobi_Q": [
+    11,
+    13
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      11
+     ],
+     "jacobi": false,
+     "psi(2)": -1,
+     "locally_dead": "prime 2"
+    },
+    {
+     "Q": [
+      11,
+      13
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 36,
+   "m": 147,
+   "factorization": {
+    "3": 1,
+    "7": 2
+   },
+   "jacobi_Q": [
+    3
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      3
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    },
+    {
+     "Q": [
+      7
+     ],
+     "jacobi": false,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 37,
+   "m": 151,
+   "factorization": {
+    "151": 1
+   },
+   "jacobi_Q": [
+    151
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      151
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 38,
+   "m": 155,
+   "factorization": {
+    "5": 1,
+    "31": 1
+   },
+   "jacobi_Q": [
+    5,
+    31
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      31
+     ],
+     "jacobi": false,
+     "psi(2)": 1,
+     "locally_dead": "conductor block [3, 5, 31]"
+    },
+    {
+     "Q": [
+      5,
+      31
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 39,
+   "m": 159,
+   "factorization": {
+    "3": 1,
+    "53": 1
+   },
+   "jacobi_Q": [
+    3,
+    53
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      3
+     ],
+     "jacobi": false,
+     "psi(2)": -1,
+     "locally_dead": "prime 2"
+    },
+    {
+     "Q": [
+      3,
+      53
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 40,
+   "m": 163,
+   "factorization": {
+    "163": 1
+   },
+   "jacobi_Q": [
+    163
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      163
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 41,
+   "m": 167,
+   "factorization": {
+    "167": 1
+   },
+   "jacobi_Q": [
+    167
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      167
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 42,
+   "m": 171,
+   "factorization": {
+    "3": 2,
+    "19": 1
+   },
+   "jacobi_Q": [
+    19
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      3
+     ],
+     "jacobi": false,
+     "psi(2)": -1,
+     "locally_dead": null
+    },
+    {
+     "Q": [
+      19
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 43,
+   "m": 175,
+   "factorization": {
+    "5": 2,
+    "7": 1
+   },
+   "jacobi_Q": [
+    7
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      7
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    },
+    {
+     "Q": [
+      5,
+      7
+     ],
+     "jacobi": false,
+     "psi(2)": -1,
+     "locally_dead": "prime 2"
+    }
+   ]
+  },
+  {
+   "t": 44,
+   "m": 179,
+   "factorization": {
+    "179": 1
+   },
+   "jacobi_Q": [
+    179
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      179
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 45,
+   "m": 183,
+   "factorization": {
+    "3": 1,
+    "61": 1
+   },
+   "jacobi_Q": [
+    3,
+    61
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      3
+     ],
+     "jacobi": false,
+     "psi(2)": -1,
+     "locally_dead": "prime 2"
+    },
+    {
+     "Q": [
+      3,
+      61
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 46,
+   "m": 187,
+   "factorization": {
+    "11": 1,
+    "17": 1
+   },
+   "jacobi_Q": [
+    11,
+    17
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      11
+     ],
+     "jacobi": false,
+     "psi(2)": -1,
+     "locally_dead": null
+    },
+    {
+     "Q": [
+      11,
+      17
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 47,
+   "m": 191,
+   "factorization": {
+    "191": 1
+   },
+   "jacobi_Q": [
+    191
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      191
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 48,
+   "m": 195,
+   "factorization": {
+    "3": 1,
+    "5": 1,
+    "13": 1
+   },
+   "jacobi_Q": [
+    3,
+    5,
+    13
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      3
+     ],
+     "jacobi": false,
+     "psi(2)": -1,
+     "locally_dead": null
+    },
+    {
+     "Q": [
+      3,
+      5
+     ],
+     "jacobi": false,
+     "psi(2)": 1,
+     "locally_dead": null
+    },
+    {
+     "Q": [
+      3,
+      13
+     ],
+     "jacobi": false,
+     "psi(2)": 1,
+     "locally_dead": null
+    },
+    {
+     "Q": [
+      3,
+      5,
+      13
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 49,
+   "m": 199,
+   "factorization": {
+    "199": 1
+   },
+   "jacobi_Q": [
+    199
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      199
+     ],
+     "jacobi": true,
+     "psi(2)": 1,
+     "locally_dead": null
+    }
+   ]
+  },
+  {
+   "t": 50,
+   "m": 203,
+   "factorization": {
+    "7": 1,
+    "29": 1
+   },
+   "jacobi_Q": [
+    7,
+    29
+   ],
+   "leading_branches": [
+    {
+     "Q": [
+      7
+     ],
+     "jacobi": false,
+     "psi(2)": 1,
+     "locally_dead": "conductor block [3, 7, 29]"
+    },
+    {
+     "Q": [
+      7,
+      29
+     ],
+     "jacobi": true,
+     "psi(2)": -1,
+     "locally_dead": null
+    }
+   ]
+  }
+ ],
+ "jacobi_character_classes": {
+  "3": [
+   0,
+   6,
+   18,
+   36
+  ],
+  "7": [
+   1,
+   15,
+   43
+  ],
+  "11": [
+   2,
+   24
+  ],
+  "3*5": [
+   3,
+   33
+  ],
+  "19": [
+   4,
+   42
+  ]
+ },
+ "dependent_sets_t_le_20": [
+  {
+   "S0": [
+    0,
+    6
+   ],
+   "rank": 1,
+   "conductor_ratio": 4.499999999999998,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    18
+   ],
+   "rank": 1,
+   "conductor_ratio": 5.2734374999999964,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    6
+   ],
+   "rank": 2,
+   "conductor_ratio": 7.874999999999995,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    15
+   ],
+   "rank": 2,
+   "conductor_ratio": 9.187499999999993,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    18
+   ],
+   "rank": 2,
+   "conductor_ratio": 7.690429687499995,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    2,
+    6
+   ],
+   "rank": 2,
+   "conductor_ratio": 5.989499999999999,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    2,
+    18
+   ],
+   "rank": 2,
+   "conductor_ratio": 7.018945312499997,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    3,
+    6
+   ],
+   "rank": 2,
+   "conductor_ratio": 13.183593749999993,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    3,
+    18
+   ],
+   "rank": 2,
+   "conductor_ratio": 13.183593749999993,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    4,
+    6
+   ],
+   "rank": 2,
+   "conductor_ratio": 7.1249999999999964,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    4,
+    18
+   ],
+   "rank": 2,
+   "conductor_ratio": 8.349609374999995,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    5,
+    6
+   ],
+   "rank": 2,
+   "conductor_ratio": 5.14195154019534,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    5,
+    18
+   ],
+   "rank": 2,
+   "conductor_ratio": 7.532155576458013,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    6,
+    7
+   ],
+   "rank": 2,
+   "conductor_ratio": 6.974999999999997,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    6,
+    8
+   ],
+   "rank": 2,
+   "conductor_ratio": 5.1269531249999964,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    6,
+    9
+   ],
+   "rank": 2,
+   "conductor_ratio": 7.312499999999997,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    6,
+    10
+   ],
+   "rank": 2,
+   "conductor_ratio": 6.910714285714283,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    6,
+    11
+   ],
+   "rank": 2,
+   "conductor_ratio": 4.7999044546724745,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    6,
+    12
+   ],
+   "rank": 2,
+   "conductor_ratio": 8.096374511718745,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    6,
+    13
+   ],
+   "rank": 2,
+   "conductor_ratio": 8.773681640624996,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    6,
+    14
+   ],
+   "rank": 2,
+   "conductor_ratio": 4.736794764032964,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    6,
+    15
+   ],
+   "rank": 2,
+   "conductor_ratio": 7.874999999999995,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    6,
+    16
+   ],
+   "rank": 2,
+   "conductor_ratio": 6.852272727272724,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    6,
+    17
+   ],
+   "rank": 2,
+   "conductor_ratio": 4.695625364431485,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    6,
+    18
+   ],
+   "rank": 1,
+   "conductor_ratio": 13.183593749999993,
+   "2^(|S0|-rank)": 4
+  },
+  {
+   "S0": [
+    0,
+    6,
+    19
+   ],
+   "rank": 2,
+   "conductor_ratio": 6.836538461538458,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    6,
+    20
+   ],
+   "rank": 2,
+   "conductor_ratio": 4.6666500413516925,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    7,
+    18
+   ],
+   "rank": 2,
+   "conductor_ratio": 8.173828124999996,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    8,
+    18
+   ],
+   "rank": 2,
+   "conductor_ratio": 7.690429687499994,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    9,
+    18
+   ],
+   "rank": 2,
+   "conductor_ratio": 8.569335937499995,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    10,
+    18
+   ],
+   "rank": 2,
+   "conductor_ratio": 10.123116629464281,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    11,
+    18
+   ],
+   "rank": 2,
+   "conductor_ratio": 4.687406694016087,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    12,
+    18
+   ],
+   "rank": 2,
+   "conductor_ratio": 9.487938880920405,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    13,
+    18
+   ],
+   "rank": 2,
+   "conductor_ratio": 11.405786132812496,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    14,
+    18
+   ],
+   "rank": 2,
+   "conductor_ratio": 5.550931364101127,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    15,
+    18
+   ],
+   "rank": 2,
+   "conductor_ratio": 11.535644531249991,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    16,
+    18
+   ],
+   "rank": 2,
+   "conductor_ratio": 6.691672585227269,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    17,
+    18
+   ],
+   "rank": 2,
+   "conductor_ratio": 5.5026859739431435,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    18,
+    19
+   ],
+   "rank": 2,
+   "conductor_ratio": 8.01156850961538,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    18,
+    20
+   ],
+   "rank": 2,
+   "conductor_ratio": 6.835913146511264,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    2,
+    6
+   ],
+   "rank": 3,
+   "conductor_ratio": 12.228562499999994,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    2,
+    15
+   ],
+   "rank": 3,
+   "conductor_ratio": 12.969687499999988,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    2,
+    18
+   ],
+   "rank": 3,
+   "conductor_ratio": 11.941955566406241,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    3,
+    6
+   ],
+   "rank": 3,
+   "conductor_ratio": 33.64562988281247,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    3,
+    8
+   ],
+   "rank": 3,
+   "conductor_ratio": 26.16882324218748,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    3,
+    15
+   ],
+   "rank": 3,
+   "conductor_ratio": 39.25323486328121,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    3,
+    18
+   ],
+   "rank": 3,
+   "conductor_ratio": 33.64562988281247,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    4,
+    6
+   ],
+   "rank": 3,
+   "conductor_ratio": 13.161458333333321,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    4,
+    15
+   ],
+   "rank": 3,
+   "conductor_ratio": 16.208092206790106,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    4,
+    18
+   ],
+   "rank": 3,
+   "conductor_ratio": 12.85298665364582,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    5,
+    6
+   ],
+   "rank": 3,
+   "conductor_ratio": 10.498151061232146,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    5,
+    15
+   ],
+   "rank": 3,
+   "conductor_ratio": 11.715327995867757,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    5,
+    18
+   ],
+   "rank": 3,
+   "conductor_ratio": 12.815125807168146,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    6,
+    7
+   ],
+   "rank": 3,
+   "conductor_ratio": 12.613124999999988,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    6,
+    8
+   ],
+   "rank": 3,
+   "conductor_ratio": 22.430419921874986,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    6,
+    9
+   ],
+   "rank": 3,
+   "conductor_ratio": 16.17382812499998,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    6,
+    10
+   ],
+   "rank": 3,
+   "conductor_ratio": 14.109374999999991,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    6,
+    11
+   ],
+   "rank": 3,
+   "conductor_ratio": 8.582437856452414,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    6,
+    12
+   ],
+   "rank": 3,
+   "conductor_ratio": 17.563229084014875,
+   "2^(|S0|-rank)": 2
+  },
+  {
+   "S0": [
+    0,
+    1,
+    6,
+    13
+   ],
+   "rank": 3,
+   "conductor_ratio": 19.192428588867173,
+   "2^(|S0|-rank)": 2
+  }
+ ],
+ "dependent_sets_count": 383,
+ "local_zero_search": {
+  "sets_tested": 2324,
+  "branch_choices_tested": 6801,
+  "jacobi_branch_zero": [],
+  "zero_branch_examples": [
+   {
+    "S": [
+     3
+    ],
+    "Q": [
+     [
+      3
+     ]
+    ],
+    "zero_at": "prime 2"
+   },
+   {
+    "S": [
+     8
+    ],
+    "Q": [
+     [
+      7
+     ]
+    ],
+    "zero_at": "conductor block [3, 5, 7]"
+   },
+   {
+    "S": [
+     9
+    ],
+    "Q": [
+     [
+      3
+     ]
+    ],
+    "zero_at": "prime 2"
+   },
+   {
+    "S": [
+     13
+    ],
+    "Q": [
+     [
+      11
+     ]
+    ],
+    "zero_at": "prime 2"
+   },
+   {
+    "S": [
+     15
+    ],
+    "Q": [
+     [
+      3
+     ]
+    ],
+    "zero_at": "prime 2"
+   },
+   {
+    "S": [
+     21
+    ],
+    "Q": [
+     [
+      3
+     ]
+    ],
+    "zero_at": "prime 2"
+   },
+   {
+    "S": [
+     23
+    ],
+    "Q": [
+     [
+      19
+     ]
+    ],
+    "zero_at": "conductor block [3, 5, 19]"
+   },
+   {
+    "S": [
+     1,
+     3
+    ],
+    "Q": [
+     [
+      7
+     ],
+     [
+      3
+     ]
+    ],
+    "zero_at": "prime 2"
+   },
+   {
+    "S": [
+     1,
+     8
+    ],
+    "Q": [
+     [
+      7
+     ],
+     [
+      7
+     ]
+    ],
+    "zero_at": "conductor block [3, 5, 7]"
+   },
+   {
+    "S": [
+     1,
+     9
+    ],
+    "Q": [
+     [
+      7
+     ],
+     [
+      3
+     ]
+    ],
+    "zero_at": "prime 2"
+   },
+   {
+    "S": [
+     1,
+     13
+    ],
+    "Q": [
+     [
+      7
+     ],
+     [
+      11
+     ]
+    ],
+    "zero_at": "prime 2"
+   },
+   {
+    "S": [
+     1,
+     15
+    ],
+    "Q": [
+     [
+      7
+     ],
+     [
+      3
+     ]
+    ],
+    "zero_at": "prime 2"
+   },
+   {
+    "S": [
+     1,
+     21
+    ],
+    "Q": [
+     [
+      7
+     ],
+     [
+      3
+     ]
+    ],
+    "zero_at": "prime 2"
+   },
+   {
+    "S": [
+     1,
+     23
+    ],
+    "Q": [
+     [
+      7
+     ],
+     [
+      19
+     ]
+    ],
+    "zero_at": "conductor block [3, 5, 7, 19]"
+   },
+   {
+    "S": [
+     2,
+     3
+    ],
+    "Q": [
+     [
+      11
+     ],
+     [
+      3
+     ]
+    ],
+    "zero_at": "prime 2"
+   },
+   {
+    "S": [
+     2,
+     8
+    ],
+    "Q": [
+     [
+      11
+     ],
+     [
+      7
+     ]
+    ],
+    "zero_at": "conductor block [3, 5, 7, 11]"
+   },
+   {
+    "S": [
+     2,
+     9
+    ],
+    "Q": [
+     [
+      11
+     ],
+     [
+      3
+     ]
+    ],
+    "zero_at": "prime 2"
+   },
+   {
+    "S": [
+     2,
+     13
+    ],
+    "Q": [
+     [
+      11
+     ],
+     [
+      11
+     ]
+    ],
+    "zero_at": "prime 2"
+   },
+   {
+    "S": [
+     2,
+     15
+    ],
+    "Q": [
+     [
+      11
+     ],
+     [
+      3
+     ]
+    ],
+    "zero_at": "prime 2"
+   },
+   {
+    "S": [
+     2,
+     21
+    ],
+    "Q": [
+     [
+      11
+     ],
+     [
+      3
+     ]
+    ],
+    "zero_at": "prime 2"
+   },
+   {
+    "S": [
+     2,
+     23
+    ],
+    "Q": [
+     [
+      11
+     ],
+     [
+      19
+     ]
+    ],
+    "zero_at": "conductor block [3, 5, 11, 19]"
+   },
+   {
+    "S": [
+     3,
+     4
+    ],
+    "Q": [
+     [
+      3
+     ],
+     [
+      19
+     ]
+    ],
+    "zero_at": "prime 2"
+   },
+   {
+    "S": [
+     3,
+     5
+    ],
+    "Q": [
+     [
+      3
+     ],
+     [
+      23
+     ]
+    ],
+    "zero_at": "prime 2"
+   },
+   {
+    "S": [
+     3,
+     6
+    ],
+    "Q": [
+     [
+      3
+     ],
+     [
+      3
+     ]
+    ],
+    "zero_at": "prime 2"
+   },
+   {
+    "S": [
+     3,
+     7
+    ],
+    "Q": [
+     [
+      3
+     ],
+     [
+      31
+     ]
+    ],
+    "zero_at": "prime 2"
+   }
+  ],
+  "sets_with_all_leading_branches_zero": []
+ },
+ "next_shift_ranking_relative_to_{1,5}": {
+  "pair_jacobi_survivors": 15936,
+  "pair_all_survivors": 16558,
+  "pair_predicted_leading_count_SD2": 14798.5,
+  "rows": [
+   {
+    "t": 2,
+    "m": 11,
+    "live_leading_branches": [
+     [
+      11
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.35067,
+    "predicted_conditional_rate_asymptotic_at_X": 0.3147,
+    "predicted_leading_count": 4920.0,
+    "observed_leading_count": 5349,
+    "observed_jacobi_count": 5349,
+    "obs/pred_leading": 1.0872,
+    "exact_failure_count_among_pair": 6277,
+    "exact_conditional_failure_rate": 0.37909
+   },
+   {
+    "t": 3,
+    "m": 15,
+    "live_leading_branches": [
+     [
+      3,
+      5
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 2.10644,
+    "predicted_conditional_rate_asymptotic_at_X": 0.49079,
+    "predicted_leading_count": 7663.8,
+    "observed_leading_count": 8350,
+    "observed_jacobi_count": 8350,
+    "obs/pred_leading": 1.0895,
+    "exact_failure_count_among_pair": 8683,
+    "exact_conditional_failure_rate": 0.5244
+   },
+   {
+    "t": 4,
+    "m": 19,
+    "live_leading_branches": [
+     [
+      19
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.30766,
+    "predicted_conditional_rate_asymptotic_at_X": 0.30468,
+    "predicted_leading_count": 4756.7,
+    "observed_leading_count": 5239,
+    "observed_jacobi_count": 5239,
+    "obs/pred_leading": 1.1014,
+    "exact_failure_count_among_pair": 8148,
+    "exact_conditional_failure_rate": 0.49209
+   },
+   {
+    "t": 6,
+    "m": 27,
+    "live_leading_branches": [
+     [
+      3
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 2.20153,
+    "predicted_conditional_rate_asymptotic_at_X": 0.51294,
+    "predicted_leading_count": 7922.1,
+    "observed_leading_count": 8510,
+    "observed_jacobi_count": 8510,
+    "obs/pred_leading": 1.0742,
+    "exact_failure_count_among_pair": 10704,
+    "exact_conditional_failure_rate": 0.64645
+   },
+   {
+    "t": 7,
+    "m": 31,
+    "live_leading_branches": [
+     [
+      31
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.03678,
+    "predicted_conditional_rate_asymptotic_at_X": 0.24156,
+    "predicted_leading_count": 3816.9,
+    "observed_leading_count": 4125,
+    "observed_jacobi_count": 4125,
+    "obs/pred_leading": 1.0807,
+    "exact_failure_count_among_pair": 5483,
+    "exact_conditional_failure_rate": 0.33114
+   },
+   {
+    "t": 8,
+    "m": 35,
+    "live_leading_branches": [
+     [
+      5,
+      7
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 2.47048,
+    "predicted_conditional_rate_asymptotic_at_X": 0.57561,
+    "predicted_leading_count": 8986.0,
+    "observed_leading_count": 9961,
+    "observed_jacobi_count": 9961,
+    "obs/pred_leading": 1.1085,
+    "exact_failure_count_among_pair": 11295,
+    "exact_conditional_failure_rate": 0.68215
+   },
+   {
+    "t": 9,
+    "m": 39,
+    "live_leading_branches": [
+     [
+      3,
+      13
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.2808,
+    "predicted_conditional_rate_asymptotic_at_X": 0.29842,
+    "predicted_leading_count": 4695.0,
+    "observed_leading_count": 5253,
+    "observed_jacobi_count": 5253,
+    "obs/pred_leading": 1.1189,
+    "exact_failure_count_among_pair": 6377,
+    "exact_conditional_failure_rate": 0.38513
+   },
+   {
+    "t": 10,
+    "m": 43,
+    "live_leading_branches": [
+     [
+      43
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.3714,
+    "predicted_conditional_rate_asymptotic_at_X": 0.31953,
+    "predicted_leading_count": 4955.9,
+    "observed_leading_count": 5218,
+    "observed_jacobi_count": 5218,
+    "obs/pred_leading": 1.0529,
+    "exact_failure_count_among_pair": 12672,
+    "exact_conditional_failure_rate": 0.76531
+   },
+   {
+    "t": 11,
+    "m": 47,
+    "live_leading_branches": [
+     [
+      47
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.21024,
+    "predicted_conditional_rate_asymptotic_at_X": 0.28198,
+    "predicted_leading_count": 4479.1,
+    "observed_leading_count": 5058,
+    "observed_jacobi_count": 5058,
+    "obs/pred_leading": 1.1292,
+    "exact_failure_count_among_pair": 6011,
+    "exact_conditional_failure_rate": 0.36303
+   },
+   {
+    "t": 12,
+    "m": 51,
+    "live_leading_branches": [
+     [
+      3
+     ],
+     [
+      3,
+      17
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 2.70382,
+    "predicted_conditional_rate_asymptotic_at_X": 0.62998,
+    "predicted_leading_count": 9784.0,
+    "observed_leading_count": 8498,
+    "observed_jacobi_count": 6179,
+    "obs/pred_leading": 0.8686,
+    "exact_failure_count_among_pair": 11498,
+    "exact_conditional_failure_rate": 0.69441
+   },
+   {
+    "t": 13,
+    "m": 55,
+    "live_leading_branches": [
+     [
+      5,
+      11
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.54618,
+    "predicted_conditional_rate_asymptotic_at_X": 0.36025,
+    "predicted_leading_count": 5662.7,
+    "observed_leading_count": 6150,
+    "observed_jacobi_count": 6150,
+    "obs/pred_leading": 1.0861,
+    "exact_failure_count_among_pair": 8319,
+    "exact_conditional_failure_rate": 0.50242
+   },
+   {
+    "t": 14,
+    "m": 59,
+    "live_leading_branches": [
+     [
+      59
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.20476,
+    "predicted_conditional_rate_asymptotic_at_X": 0.2807,
+    "predicted_leading_count": 4432.4,
+    "observed_leading_count": 4929,
+    "observed_jacobi_count": 4929,
+    "obs/pred_leading": 1.112,
+    "exact_failure_count_among_pair": 7822,
+    "exact_conditional_failure_rate": 0.4724
+   },
+   {
+    "t": 15,
+    "m": 63,
+    "live_leading_branches": [
+     [
+      7
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 2.15484,
+    "predicted_conditional_rate_asymptotic_at_X": 0.50207,
+    "predicted_leading_count": 7843.4,
+    "observed_leading_count": 8590,
+    "observed_jacobi_count": 8590,
+    "obs/pred_leading": 1.0952,
+    "exact_failure_count_among_pair": 10065,
+    "exact_conditional_failure_rate": 0.60786
+   },
+   {
+    "t": 16,
+    "m": 67,
+    "live_leading_branches": [
+     [
+      67
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.31633,
+    "predicted_conditional_rate_asymptotic_at_X": 0.3067,
+    "predicted_leading_count": 4725.7,
+    "observed_leading_count": 4886,
+    "observed_jacobi_count": 4886,
+    "obs/pred_leading": 1.0339,
+    "exact_failure_count_among_pair": 14029,
+    "exact_conditional_failure_rate": 0.84726
+   },
+   {
+    "t": 17,
+    "m": 71,
+    "live_leading_branches": [
+     [
+      71
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.10603,
+    "predicted_conditional_rate_asymptotic_at_X": 0.2577,
+    "predicted_leading_count": 4106.3,
+    "observed_leading_count": 4572,
+    "observed_jacobi_count": 4572,
+    "obs/pred_leading": 1.1134,
+    "exact_failure_count_among_pair": 5888,
+    "exact_conditional_failure_rate": 0.3556
+   },
+   {
+    "t": 18,
+    "m": 75,
+    "live_leading_branches": [
+     [
+      3
+     ],
+     [
+      3,
+      5
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 3.78928,
+    "predicted_conditional_rate_asymptotic_at_X": 0.88288,
+    "predicted_leading_count": 13691.3,
+    "observed_leading_count": 10557,
+    "observed_jacobi_count": 9454,
+    "obs/pred_leading": 0.7711,
+    "exact_failure_count_among_pair": 13074,
+    "exact_conditional_failure_rate": 0.78959
+   },
+   {
+    "t": 19,
+    "m": 79,
+    "live_leading_branches": [
+     [
+      79
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.20078,
+    "predicted_conditional_rate_asymptotic_at_X": 0.27978,
+    "predicted_leading_count": 4435.6,
+    "observed_leading_count": 4905,
+    "observed_jacobi_count": 4905,
+    "obs/pred_leading": 1.1058,
+    "exact_failure_count_among_pair": 8662,
+    "exact_conditional_failure_rate": 0.52313
+   },
+   {
+    "t": 20,
+    "m": 83,
+    "live_leading_branches": [
+     [
+      83
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.3019,
+    "predicted_conditional_rate_asymptotic_at_X": 0.30334,
+    "predicted_leading_count": 4779.5,
+    "observed_leading_count": 5231,
+    "observed_jacobi_count": 5231,
+    "obs/pred_leading": 1.0945,
+    "exact_failure_count_among_pair": 10403,
+    "exact_conditional_failure_rate": 0.62828
+   },
+   {
+    "t": 21,
+    "m": 87,
+    "live_leading_branches": [
+     [
+      3,
+      29
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.29176,
+    "predicted_conditional_rate_asymptotic_at_X": 0.30097,
+    "predicted_leading_count": 4749.4,
+    "observed_leading_count": 5305,
+    "observed_jacobi_count": 5305,
+    "obs/pred_leading": 1.117,
+    "exact_failure_count_among_pair": 8543,
+    "exact_conditional_failure_rate": 0.51594
+   },
+   {
+    "t": 22,
+    "m": 91,
+    "live_leading_branches": [
+     [
+      7
+     ],
+     [
+      7,
+      13
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 2.8703,
+    "predicted_conditional_rate_asymptotic_at_X": 0.66877,
+    "predicted_leading_count": 10415.7,
+    "observed_leading_count": 9073,
+    "observed_jacobi_count": 6308,
+    "obs/pred_leading": 0.8711,
+    "exact_failure_count_among_pair": 13928,
+    "exact_conditional_failure_rate": 0.84116
+   },
+   {
+    "t": 23,
+    "m": 95,
+    "live_leading_branches": [
+     [
+      5,
+      19
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.35874,
+    "predicted_conditional_rate_asymptotic_at_X": 0.31658,
+    "predicted_leading_count": 5015.8,
+    "observed_leading_count": 5569,
+    "observed_jacobi_count": 5569,
+    "obs/pred_leading": 1.1103,
+    "exact_failure_count_among_pair": 7398,
+    "exact_conditional_failure_rate": 0.44679
+   },
+   {
+    "t": 24,
+    "m": 99,
+    "live_leading_branches": [
+     [
+      3
+     ],
+     [
+      11
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 2.58436,
+    "predicted_conditional_rate_asymptotic_at_X": 0.60214,
+    "predicted_leading_count": 9278.1,
+    "observed_leading_count": 7933,
+    "observed_jacobi_count": 5448,
+    "obs/pred_leading": 0.855,
+    "exact_failure_count_among_pair": 12795,
+    "exact_conditional_failure_rate": 0.77274
+   },
+   {
+    "t": 25,
+    "m": 103,
+    "live_leading_branches": [
+     [
+      103
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.17734,
+    "predicted_conditional_rate_asymptotic_at_X": 0.27431,
+    "predicted_leading_count": 4341.4,
+    "observed_leading_count": 4700,
+    "observed_jacobi_count": 4700,
+    "obs/pred_leading": 1.0826,
+    "exact_failure_count_among_pair": 9563,
+    "exact_conditional_failure_rate": 0.57755
+   },
+   {
+    "t": 26,
+    "m": 107,
+    "live_leading_branches": [
+     [
+      107
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.30894,
+    "predicted_conditional_rate_asymptotic_at_X": 0.30498,
+    "predicted_leading_count": 4794.8,
+    "observed_leading_count": 5251,
+    "observed_jacobi_count": 5251,
+    "obs/pred_leading": 1.0951,
+    "exact_failure_count_among_pair": 12007,
+    "exact_conditional_failure_rate": 0.72515
+   },
+   {
+    "t": 27,
+    "m": 111,
+    "live_leading_branches": [
+     [
+      3,
+      37
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.2812,
+    "predicted_conditional_rate_asymptotic_at_X": 0.29851,
+    "predicted_leading_count": 4726.6,
+    "observed_leading_count": 5314,
+    "observed_jacobi_count": 5314,
+    "obs/pred_leading": 1.1243,
+    "exact_failure_count_among_pair": 8401,
+    "exact_conditional_failure_rate": 0.50737
+   },
+   {
+    "t": 28,
+    "m": 115,
+    "live_leading_branches": [
+     [
+      23
+     ],
+     [
+      5,
+      23
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 3.63259,
+    "predicted_conditional_rate_asymptotic_at_X": 0.84638,
+    "predicted_leading_count": 13217.8,
+    "observed_leading_count": 10186,
+    "observed_jacobi_count": 8744,
+    "obs/pred_leading": 0.7706,
+    "exact_failure_count_among_pair": 14032,
+    "exact_conditional_failure_rate": 0.84745
+   },
+   {
+    "t": 29,
+    "m": 119,
+    "live_leading_branches": [
+     [
+      7,
+      17
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.30619,
+    "predicted_conditional_rate_asymptotic_at_X": 0.30434,
+    "predicted_leading_count": 4835.0,
+    "observed_leading_count": 5362,
+    "observed_jacobi_count": 5362,
+    "obs/pred_leading": 1.109,
+    "exact_failure_count_among_pair": 6990,
+    "exact_conditional_failure_rate": 0.42215
+   },
+   {
+    "t": 30,
+    "m": 123,
+    "live_leading_branches": [
+     [
+      3
+     ],
+     [
+      3,
+      41
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 3.62917,
+    "predicted_conditional_rate_asymptotic_at_X": 0.84558,
+    "predicted_leading_count": 13062.1,
+    "observed_leading_count": 10803,
+    "observed_jacobi_count": 5217,
+    "obs/pred_leading": 0.827,
+    "exact_failure_count_among_pair": 14982,
+    "exact_conditional_failure_rate": 0.90482
+   },
+   {
+    "t": 31,
+    "m": 127,
+    "live_leading_branches": [
+     [
+      127
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.3803,
+    "predicted_conditional_rate_asymptotic_at_X": 0.3216,
+    "predicted_leading_count": 5080.7,
+    "observed_leading_count": 5438,
+    "observed_jacobi_count": 5438,
+    "obs/pred_leading": 1.0703,
+    "exact_failure_count_among_pair": 12457,
+    "exact_conditional_failure_rate": 0.75233
+   },
+   {
+    "t": 32,
+    "m": 131,
+    "live_leading_branches": [
+     [
+      131
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.20277,
+    "predicted_conditional_rate_asymptotic_at_X": 0.28024,
+    "predicted_leading_count": 4442.5,
+    "observed_leading_count": 4942,
+    "observed_jacobi_count": 4942,
+    "obs/pred_leading": 1.1124,
+    "exact_failure_count_among_pair": 9800,
+    "exact_conditional_failure_rate": 0.59186
+   },
+   {
+    "t": 33,
+    "m": 135,
+    "live_leading_branches": [
+     [
+      3,
+      5
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 2.40736,
+    "predicted_conditional_rate_asymptotic_at_X": 0.5609,
+    "predicted_leading_count": 8758.4,
+    "observed_leading_count": 9589,
+    "observed_jacobi_count": 9589,
+    "obs/pred_leading": 1.0948,
+    "exact_failure_count_among_pair": 12257,
+    "exact_conditional_failure_rate": 0.74025
+   },
+   {
+    "t": 34,
+    "m": 139,
+    "live_leading_branches": [
+     [
+      139
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.3558,
+    "predicted_conditional_rate_asymptotic_at_X": 0.3159,
+    "predicted_leading_count": 4964.6,
+    "observed_leading_count": 5284,
+    "observed_jacobi_count": 5284,
+    "obs/pred_leading": 1.0643,
+    "exact_failure_count_among_pair": 13722,
+    "exact_conditional_failure_rate": 0.82872
+   },
+   {
+    "t": 35,
+    "m": 143,
+    "live_leading_branches": [
+     [
+      11,
+      13
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.30228,
+    "predicted_conditional_rate_asymptotic_at_X": 0.30342,
+    "predicted_leading_count": 4817.9,
+    "observed_leading_count": 5532,
+    "observed_jacobi_count": 5532,
+    "obs/pred_leading": 1.1482,
+    "exact_failure_count_among_pair": 8312,
+    "exact_conditional_failure_rate": 0.50199
+   },
+   {
+    "t": 36,
+    "m": 147,
+    "live_leading_branches": [
+     [
+      3
+     ],
+     [
+      7
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 4.35636,
+    "predicted_conditional_rate_asymptotic_at_X": 1.01501,
+    "predicted_leading_count": 15688.5,
+    "observed_leading_count": 11027,
+    "observed_jacobi_count": 8281,
+    "obs/pred_leading": 0.7029,
+    "exact_failure_count_among_pair": 14650,
+    "exact_conditional_failure_rate": 0.88477
+   },
+   {
+    "t": 37,
+    "m": 151,
+    "live_leading_branches": [
+     [
+      151
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.25424,
+    "predicted_conditional_rate_asymptotic_at_X": 0.29223,
+    "predicted_leading_count": 4640.1,
+    "observed_leading_count": 5108,
+    "observed_jacobi_count": 5108,
+    "obs/pred_leading": 1.1008,
+    "exact_failure_count_among_pair": 10545,
+    "exact_conditional_failure_rate": 0.63685
+   },
+   {
+    "t": 38,
+    "m": 155,
+    "live_leading_branches": [
+     [
+      5,
+      31
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.44407,
+    "predicted_conditional_rate_asymptotic_at_X": 0.33646,
+    "predicted_leading_count": 5271.2,
+    "observed_leading_count": 5760,
+    "observed_jacobi_count": 5760,
+    "obs/pred_leading": 1.0927,
+    "exact_failure_count_among_pair": 12612,
+    "exact_conditional_failure_rate": 0.76169
+   },
+   {
+    "t": 39,
+    "m": 159,
+    "live_leading_branches": [
+     [
+      3,
+      53
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.20882,
+    "predicted_conditional_rate_asymptotic_at_X": 0.28165,
+    "predicted_leading_count": 4467.4,
+    "observed_leading_count": 4894,
+    "observed_jacobi_count": 4894,
+    "obs/pred_leading": 1.0955,
+    "exact_failure_count_among_pair": 8854,
+    "exact_conditional_failure_rate": 0.53473
+   },
+   {
+    "t": 40,
+    "m": 163,
+    "live_leading_branches": [
+     [
+      163
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.0027,
+    "predicted_conditional_rate_asymptotic_at_X": 0.23362,
+    "predicted_leading_count": 3517.0,
+    "observed_leading_count": 3633,
+    "observed_jacobi_count": 3633,
+    "obs/pred_leading": 1.033,
+    "exact_failure_count_among_pair": 15334,
+    "exact_conditional_failure_rate": 0.92608
+   },
+   {
+    "t": 41,
+    "m": 167,
+    "live_leading_branches": [
+     [
+      167
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.16698,
+    "predicted_conditional_rate_asymptotic_at_X": 0.2719,
+    "predicted_leading_count": 4344.2,
+    "observed_leading_count": 4881,
+    "observed_jacobi_count": 4881,
+    "obs/pred_leading": 1.1236,
+    "exact_failure_count_among_pair": 8022,
+    "exact_conditional_failure_rate": 0.48448
+   },
+   {
+    "t": 42,
+    "m": 171,
+    "live_leading_branches": [
+     [
+      3
+     ],
+     [
+      19
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 2.41024,
+    "predicted_conditional_rate_asymptotic_at_X": 0.56158,
+    "predicted_leading_count": 8709.0,
+    "observed_leading_count": 7974,
+    "observed_jacobi_count": 5478,
+    "obs/pred_leading": 0.9156,
+    "exact_failure_count_among_pair": 13144,
+    "exact_conditional_failure_rate": 0.79382
+   },
+   {
+    "t": 43,
+    "m": 175,
+    "live_leading_branches": [
+     [
+      7
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 2.29849,
+    "predicted_conditional_rate_asymptotic_at_X": 0.53554,
+    "predicted_leading_count": 8366.2,
+    "observed_leading_count": 9107,
+    "observed_jacobi_count": 9107,
+    "obs/pred_leading": 1.0885,
+    "exact_failure_count_among_pair": 12891,
+    "exact_conditional_failure_rate": 0.77854
+   },
+   {
+    "t": 44,
+    "m": 179,
+    "live_leading_branches": [
+     [
+      179
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.39589,
+    "predicted_conditional_rate_asymptotic_at_X": 0.32524,
+    "predicted_leading_count": 5142.9,
+    "observed_leading_count": 5740,
+    "observed_jacobi_count": 5740,
+    "obs/pred_leading": 1.1161,
+    "exact_failure_count_among_pair": 12724,
+    "exact_conditional_failure_rate": 0.76845
+   },
+   {
+    "t": 45,
+    "m": 183,
+    "live_leading_branches": [
+     [
+      3,
+      61
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.36872,
+    "predicted_conditional_rate_asymptotic_at_X": 0.3189,
+    "predicted_leading_count": 5033.5,
+    "observed_leading_count": 5449,
+    "observed_jacobi_count": 5449,
+    "obs/pred_leading": 1.0826,
+    "exact_failure_count_among_pair": 11797,
+    "exact_conditional_failure_rate": 0.71247
+   },
+   {
+    "t": 46,
+    "m": 187,
+    "live_leading_branches": [
+     [
+      11
+     ],
+     [
+      11,
+      17
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 2.29174,
+    "predicted_conditional_rate_asymptotic_at_X": 0.53396,
+    "predicted_leading_count": 8277.9,
+    "observed_leading_count": 6900,
+    "observed_jacobi_count": 4904,
+    "obs/pred_leading": 0.8335,
+    "exact_failure_count_among_pair": 14906,
+    "exact_conditional_failure_rate": 0.90023
+   },
+   {
+    "t": 47,
+    "m": 191,
+    "live_leading_branches": [
+     [
+      191
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.07869,
+    "predicted_conditional_rate_asymptotic_at_X": 0.25133,
+    "predicted_leading_count": 4022.9,
+    "observed_leading_count": 4561,
+    "observed_jacobi_count": 4561,
+    "obs/pred_leading": 1.1338,
+    "exact_failure_count_among_pair": 7417,
+    "exact_conditional_failure_rate": 0.44794
+   },
+   {
+    "t": 48,
+    "m": 195,
+    "live_leading_branches": [
+     [
+      3
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      3,
+      13
+     ],
+     [
+      3,
+      5,
+      13
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 5.88175,
+    "predicted_conditional_rate_asymptotic_at_X": 1.37042,
+    "predicted_leading_count": 21231.6,
+    "observed_leading_count": 12095,
+    "observed_jacobi_count": 5888,
+    "obs/pred_leading": 0.5697,
+    "exact_failure_count_among_pair": 14822,
+    "exact_conditional_failure_rate": 0.89516
+   },
+   {
+    "t": 49,
+    "m": 199,
+    "live_leading_branches": [
+     [
+      199
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.19885,
+    "predicted_conditional_rate_asymptotic_at_X": 0.27933,
+    "predicted_leading_count": 4446.9,
+    "observed_leading_count": 4937,
+    "observed_jacobi_count": 4937,
+    "obs/pred_leading": 1.1102,
+    "exact_failure_count_among_pair": 10817,
+    "exact_conditional_failure_rate": 0.65328
+   },
+   {
+    "t": 50,
+    "m": 203,
+    "live_leading_branches": [
+     [
+      7,
+      29
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.19585,
+    "predicted_conditional_rate_asymptotic_at_X": 0.27863,
+    "predicted_leading_count": 4355.3,
+    "observed_leading_count": 4802,
+    "observed_jacobi_count": 4802,
+    "obs/pred_leading": 1.1026,
+    "exact_failure_count_among_pair": 13299,
+    "exact_conditional_failure_rate": 0.80318
+   }
+  ],
+  "spearman(kappa, exact_rate)": 0.5835,
+  "spearman(kappa, observed_leading)": 0.9529,
+  "best_by_kappa": [
+   {
+    "t": 40,
+    "m": 163,
+    "live_leading_branches": [
+     [
+      163
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.0027,
+    "predicted_conditional_rate_asymptotic_at_X": 0.23362,
+    "predicted_leading_count": 3517.0,
+    "observed_leading_count": 3633,
+    "observed_jacobi_count": 3633,
+    "obs/pred_leading": 1.033,
+    "exact_failure_count_among_pair": 15334,
+    "exact_conditional_failure_rate": 0.92608
+   },
+   {
+    "t": 7,
+    "m": 31,
+    "live_leading_branches": [
+     [
+      31
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.03678,
+    "predicted_conditional_rate_asymptotic_at_X": 0.24156,
+    "predicted_leading_count": 3816.9,
+    "observed_leading_count": 4125,
+    "observed_jacobi_count": 4125,
+    "obs/pred_leading": 1.0807,
+    "exact_failure_count_among_pair": 5483,
+    "exact_conditional_failure_rate": 0.33114
+   },
+   {
+    "t": 47,
+    "m": 191,
+    "live_leading_branches": [
+     [
+      191
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.07869,
+    "predicted_conditional_rate_asymptotic_at_X": 0.25133,
+    "predicted_leading_count": 4022.9,
+    "observed_leading_count": 4561,
+    "observed_jacobi_count": 4561,
+    "obs/pred_leading": 1.1338,
+    "exact_failure_count_among_pair": 7417,
+    "exact_conditional_failure_rate": 0.44794
+   },
+   {
+    "t": 17,
+    "m": 71,
+    "live_leading_branches": [
+     [
+      71
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.10603,
+    "predicted_conditional_rate_asymptotic_at_X": 0.2577,
+    "predicted_leading_count": 4106.3,
+    "observed_leading_count": 4572,
+    "observed_jacobi_count": 4572,
+    "obs/pred_leading": 1.1134,
+    "exact_failure_count_among_pair": 5888,
+    "exact_conditional_failure_rate": 0.3556
+   },
+   {
+    "t": 41,
+    "m": 167,
+    "live_leading_branches": [
+     [
+      167
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.16698,
+    "predicted_conditional_rate_asymptotic_at_X": 0.2719,
+    "predicted_leading_count": 4344.2,
+    "observed_leading_count": 4881,
+    "observed_jacobi_count": 4881,
+    "obs/pred_leading": 1.1236,
+    "exact_failure_count_among_pair": 8022,
+    "exact_conditional_failure_rate": 0.48448
+   },
+   {
+    "t": 25,
+    "m": 103,
+    "live_leading_branches": [
+     [
+      103
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.17734,
+    "predicted_conditional_rate_asymptotic_at_X": 0.27431,
+    "predicted_leading_count": 4341.4,
+    "observed_leading_count": 4700,
+    "observed_jacobi_count": 4700,
+    "obs/pred_leading": 1.0826,
+    "exact_failure_count_among_pair": 9563,
+    "exact_conditional_failure_rate": 0.57755
+   },
+   {
+    "t": 50,
+    "m": 203,
+    "live_leading_branches": [
+     [
+      7,
+      29
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.19585,
+    "predicted_conditional_rate_asymptotic_at_X": 0.27863,
+    "predicted_leading_count": 4355.3,
+    "observed_leading_count": 4802,
+    "observed_jacobi_count": 4802,
+    "obs/pred_leading": 1.1026,
+    "exact_failure_count_among_pair": 13299,
+    "exact_conditional_failure_rate": 0.80318
+   },
+   {
+    "t": 49,
+    "m": 199,
+    "live_leading_branches": [
+     [
+      199
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.19885,
+    "predicted_conditional_rate_asymptotic_at_X": 0.27933,
+    "predicted_leading_count": 4446.9,
+    "observed_leading_count": 4937,
+    "observed_jacobi_count": 4937,
+    "obs/pred_leading": 1.1102,
+    "exact_failure_count_among_pair": 10817,
+    "exact_conditional_failure_rate": 0.65328
+   }
+  ],
+  "best_by_exact_rate": [
+   {
+    "t": 7,
+    "m": 31,
+    "live_leading_branches": [
+     [
+      31
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.03678,
+    "predicted_conditional_rate_asymptotic_at_X": 0.24156,
+    "predicted_leading_count": 3816.9,
+    "observed_leading_count": 4125,
+    "observed_jacobi_count": 4125,
+    "obs/pred_leading": 1.0807,
+    "exact_failure_count_among_pair": 5483,
+    "exact_conditional_failure_rate": 0.33114
+   },
+   {
+    "t": 17,
+    "m": 71,
+    "live_leading_branches": [
+     [
+      71
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.10603,
+    "predicted_conditional_rate_asymptotic_at_X": 0.2577,
+    "predicted_leading_count": 4106.3,
+    "observed_leading_count": 4572,
+    "observed_jacobi_count": 4572,
+    "obs/pred_leading": 1.1134,
+    "exact_failure_count_among_pair": 5888,
+    "exact_conditional_failure_rate": 0.3556
+   },
+   {
+    "t": 11,
+    "m": 47,
+    "live_leading_branches": [
+     [
+      47
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.21024,
+    "predicted_conditional_rate_asymptotic_at_X": 0.28198,
+    "predicted_leading_count": 4479.1,
+    "observed_leading_count": 5058,
+    "observed_jacobi_count": 5058,
+    "obs/pred_leading": 1.1292,
+    "exact_failure_count_among_pair": 6011,
+    "exact_conditional_failure_rate": 0.36303
+   },
+   {
+    "t": 2,
+    "m": 11,
+    "live_leading_branches": [
+     [
+      11
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.35067,
+    "predicted_conditional_rate_asymptotic_at_X": 0.3147,
+    "predicted_leading_count": 4920.0,
+    "observed_leading_count": 5349,
+    "observed_jacobi_count": 5349,
+    "obs/pred_leading": 1.0872,
+    "exact_failure_count_among_pair": 6277,
+    "exact_conditional_failure_rate": 0.37909
+   },
+   {
+    "t": 9,
+    "m": 39,
+    "live_leading_branches": [
+     [
+      3,
+      13
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.2808,
+    "predicted_conditional_rate_asymptotic_at_X": 0.29842,
+    "predicted_leading_count": 4695.0,
+    "observed_leading_count": 5253,
+    "observed_jacobi_count": 5253,
+    "obs/pred_leading": 1.1189,
+    "exact_failure_count_among_pair": 6377,
+    "exact_conditional_failure_rate": 0.38513
+   },
+   {
+    "t": 29,
+    "m": 119,
+    "live_leading_branches": [
+     [
+      7,
+      17
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.30619,
+    "predicted_conditional_rate_asymptotic_at_X": 0.30434,
+    "predicted_leading_count": 4835.0,
+    "observed_leading_count": 5362,
+    "observed_jacobi_count": 5362,
+    "obs/pred_leading": 1.109,
+    "exact_failure_count_among_pair": 6990,
+    "exact_conditional_failure_rate": 0.42215
+   },
+   {
+    "t": 23,
+    "m": 95,
+    "live_leading_branches": [
+     [
+      5,
+      19
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.35874,
+    "predicted_conditional_rate_asymptotic_at_X": 0.31658,
+    "predicted_leading_count": 5015.8,
+    "observed_leading_count": 5569,
+    "observed_jacobi_count": 5569,
+    "obs/pred_leading": 1.1103,
+    "exact_failure_count_among_pair": 7398,
+    "exact_conditional_failure_rate": 0.44679
+   },
+   {
+    "t": 47,
+    "m": 191,
+    "live_leading_branches": [
+     [
+      191
+     ]
+    ],
+    "kappa=C_{1,5,t}/C_{1,5}": 1.07869,
+    "predicted_conditional_rate_asymptotic_at_X": 0.25133,
+    "predicted_leading_count": 4022.9,
+    "observed_leading_count": 4561,
+    "observed_jacobi_count": 4561,
+    "obs/pred_leading": 1.1338,
+    "exact_failure_count_among_pair": 7417,
+    "exact_conditional_failure_rate": 0.44794
+   }
+  ]
+ },
+ "runtime_seconds": 86.4,
+ "python": "3.14.0",
+ "numpy": "2.5.5",
+ "sympy": "1.14.0",
+ "platform": "macOS-26.2-arm64-arm-64bit-Mach-O",
+ "randomness": "none"
+}

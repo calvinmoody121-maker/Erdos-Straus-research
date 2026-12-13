@@ -53,6 +53,18 @@ COMMANDS = {
     "research/data/erdos_triple_failures_123_1e8.json":
         ("research/erdos/erdos_joint_failures.py",
          "python3 research/erdos/erdos_joint_failures.py --limit 100000000 --shifts 1,2,3 --max-set-size 3"),
+    "research/data/erdos_shift_cover_search_1e8.json":
+        ("research/erdos/erdos_shift_cover_search.py",
+         "python3 research/erdos/erdos_shift_cover_search.py --limit 100000000 --max-shift 20 --max-set-size 4"),
+    "research/data/erdos_singular_series_1e8.json":
+        ("research/erdos/erdos_singular_series.py",
+         "python3 research/erdos/erdos_singular_series.py --limit 100000000 --euler-cutoff 10000000 --out research/data/erdos_singular_series_1e8.json"),
+    "research/data/erdos_shift_character_law_1e8.json":
+        ("research/erdos/erdos_shift_character_law.py",
+         "python3 research/erdos/erdos_shift_character_law.py --limit 100000000 --pair-data research/review/data/pair_obstructions_15_1e8.json --out research/data/erdos_shift_character_law_1e8.json"),
+    "research/review/data/check_theorem6_independent_1e8.json":
+        ("research/review/check_theorem6_independent.py",
+         "python3 -B research/review/check_theorem6_independent.py --limit 100000000 --mech-limit 10000000 --ell-max 1000 --json research/review/data/check_theorem6_independent_1e8.json"),
     "research/review/data/check_kneser_shift_1e6.json":
         ("research/review/check_kneser_shift.py",
          "python3 research/review/check_kneser_shift.py --limit 1000000 --smax 20"),
@@ -71,6 +83,24 @@ COMMANDS = {
     "research/review/data/check_theorem5_independent_1e8.json":
         ("research/review/check_theorem5_independent.py",
          "see research/review/review_theorem3_lemma3_theorem4.md"),
+    "research/review/data/ratio_quotient_failures_1e6.json":
+        ("research/review/classify_ratio_quotient_failures.py",
+         "python3 research/review/classify_ratio_quotient_failures.py --limit 1000000 --smax 20"),
+    "research/review/data/pair_obstructions_15_1e6.json":
+        ("research/review/classify_pair_obstructions_15.py",
+         "python3 research/review/classify_pair_obstructions_15.py --limit 1000000"),
+    "research/review/data/pair_obstructions_15_1e7.json":
+        ("research/review/classify_pair_obstructions_15.py",
+         "python3 research/review/classify_pair_obstructions_15.py --limit 10000000"),
+    "research/review/data/pair_obstructions_15_1e8.json":
+        ("research/review/classify_pair_obstructions_15.py",
+         "python3 research/review/classify_pair_obstructions_15.py --limit 100000000"),
+    "research/review/data/triple_obstructions_157_1e7.json":
+        ("research/review/classify_triple_obstructions_157.py",
+         "python3 research/review/classify_triple_obstructions_157.py --input research/review/data/pair_obstructions_15_1e7.json"),
+    "research/review/data/triple_obstructions_157_1e8.json":
+        ("research/review/classify_triple_obstructions_157.py",
+         "python3 research/review/classify_triple_obstructions_157.py --input research/review/data/pair_obstructions_15_1e8.json"),
 }
 
 
@@ -133,6 +163,7 @@ def main() -> None:
             "python": sys.version.split()[0],
             "sympy": version("sympy"),
             "numpy": version("numpy"),
+            "mpmath": version("mpmath"),
             "machine": platform.machine(),
             "platform": platform.platform(),
             "requirements_txt": [ln.split("#")[0].strip() for ln in (ROOT / "requirements.txt").read_text().splitlines() if ln.split("#")[0].strip()],
