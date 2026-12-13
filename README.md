@@ -62,7 +62,9 @@ None of this proves the conjecture.
 | [research/review/data/pair_obstructions_15_1e8.json](research/review/data/pair_obstructions_15_1e8.json) | Full pair survivor factorizations, characters, quotient sets, target cosets, orders, and combined congruence residues below $10^8$. |
 | [research/review/data/triple_obstructions_157_1e8.json](research/review/data/triple_obstructions_157_1e8.json) | Pair-to-triple profile transitions and exact shift-7 quotient data below $10^8$. |
 | [research/review/review_triple_157.md](research/review/review_triple_157.md) | Independent review of the exact $E_{\{1,5,7\}}$ quotient criterion and its scope. |
-| [research/visualization/index.html](research/visualization/index.html) | 3D proof map and 3D plot of residual primes (open in a browser). |
+| [research/visualization/index.html](research/visualization/index.html) | 3D proof map, 3D plot of residual primes, and charts of the saved computations (open in a browser). |
+| [research/visualization/make_charts_data.py](research/visualization/make_charts_data.py) | Writes `charts_data.js` for the Charts tab from saved outputs only; `charts.js` draws the charts. |
+| [research/visualization/check_links.py](research/visualization/check_links.py) | Checks that every link in the proof map points to an existing file and heading; `--online` also requests the external URLs. Run it after editing the page. |
 | [research/erdos/erdos_shift2_check.py](research/erdos/erdos_shift2_check.py) | Checks Theorem 3 (shift 2), with a brute-force cross-check. |
 | [research/erdos/erdos_safe_prime_check.py](research/erdos/erdos_safe_prime_check.py) | Checks Theorem 5 (safe-prime shifts). |
 | [research/erdos/erdos_density_counts.py](research/erdos/erdos_density_counts.py) | Density counts for Theorem 4 and the failure types of shifts 1–12. |
@@ -71,6 +73,9 @@ None of this proves the conjecture.
 | [research/erdos/erdos_shift_character_law.py](research/erdos/erdos_shift_character_law.py) | Shared Jacobi characters, $\mathbb F_2$-ranks, the local-zero search, and the model-against-data ranking of the next shift after $\{1,5\}$, for shifts $t\le50$. |
 | [research/review/review_sharpness_literature.md](research/review/review_sharpness_literature.md) | Literature review for the sharpness question: Hughes's obstruction, the FHRSS and Iwaniec 1972 audits, and a table of multi-shift results. |
 | [research/review/review_theorem6.md](research/review/review_theorem6.md) | Referee report on Theorem 6, with an independent program that reproduces the counts. |
+| [research/review/review_sharpness_singular_series.md](research/review/review_sharpness_singular_series.md) | Referee report on "Is the 5/2 exponent sharp?": Lemma 4, Theorem 7, the singular series, the FHL$_\Lambda$ equivalence and the data commentary. Its program, [check_sharpness_singular_series_independent.py](research/review/check_sharpness_singular_series_independent.py), imports nothing from the repository and reruns in about 37 s to $10^8$. |
+| [research/review/review_openai_math_collection.md](research/review/review_openai_math_collection.md) | Literature check of the [openai/math](https://github.com/openai/math) manuscript collection: nothing on Erdős–Straus, four adjacent families, and the four manuscripts that Hughes's preprint cites. |
+| [research/review/review_hughes_lean_theorem7.md](research/review/review_hughes_lean_theorem7.md) | Hughes's Lean statement of his Theorem 7, compared clause by clause with the printed one: they match, our $R(X)$ use is an instance, and three of the five literature hypotheses were checked against their sources. Nothing was built or run. |
 | [research/erdos/make_manifest.py](research/erdos/make_manifest.py) | Writes the provenance manifest `research/data/MANIFEST.json`. |
 | [research/worklog/claims_ledger.md](research/worklog/claims_ledger.md) | Status of every claim: priority, proof, review, computation. |
 | [research/erdos/erdos_residual_form_check.py](research/erdos/erdos_residual_form_check.py) | Checks that residual primes are the primes $4(U^2+UV+V^2)-3$. |
@@ -80,10 +85,19 @@ None of this proves the conjecture.
 
 ## Interactive visualizations
 
-Open [research/visualization/index.html](research/visualization/index.html) in a modern browser. It works directly from `file://`, without a local server and without an internet connection. three.js and KaTeX are vendored in [research/visualization/vendor/](research/visualization/vendor/), so keep that folder next to `index.html`. The browser must support WebGL. The layout adapts to narrow screens, with the visualization above its details panel on mobile.
+Open [research/visualization/index.html](research/visualization/index.html) in a modern browser. It works directly from `file://`, without a local server and without an internet connection. three.js and KaTeX are vendored in [research/visualization/vendor/](research/visualization/vendor/), so keep that folder next to `index.html`. The two 3D tabs need WebGL; the Charts tab does not. The layout adapts to narrow screens, with the visualization above its details panel on mobile.
 
 - **Proof map:** rotate by dragging, zoom with the scroll wheel, and pan with right-drag. Click a node to highlight its direct connections and open its statement, status, sources, proof sketch (when a proof is recorded), and a link to the relevant section of [research/erdos_straus.md](research/erdos_straus.md). Use **Show labels** when you need node labels in the 3D view; the labels are hidden initially to keep the graph legible. The side-panel search filters statements by name and status.
 - **Residual-prime plot:** select the second tab, hover over a point for its prime, minimal shift, and a checked representation, or click it to pin the details. Use the filter selector to isolate congruence classes, shifts, theorem conditions, or record primes. A theorem node in the proof map can open this plot with its corresponding filter.
+- **Charts:** the third tab, also reachable as `index.html#charts`, has six plain charts:
+  - residual-prime counts against the model;
+  - minimal shifts;
+  - minimal shift by residue class;
+  - joint failures scaled by the Theorem 6 bound;
+  - observed ÷ predicted for the singular-series model;
+  - the next-shift ranking after {1, 5}.
+
+  Each chart is tagged COMPUTED or HEURISTIC. Hover or focus a mark for its values, and open its table for the numbers.
 - **Navigation:** **Reset view** restores the camera. The collapsible legends explain status shapes and colours, arrow types, shift colours, and plot groups. Proof-section links open the Markdown notes; when viewing locally, use the repository/editor to read those notes if your browser does not render Markdown.
 
 The map distinguishes published, re-derived, proved, computed, conditional, heuristic, and open claims. A proof sketch and a link identify where a result is established in the notes; they do not upgrade a conditional or unreviewed result, and the visualization does not claim to prove the still-open Erdős–Straus conjecture.

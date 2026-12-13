@@ -159,7 +159,7 @@
     for (const r of o.refs || []) {           // reference lines: under the data lines, full width, name + number
       const y = Y(r.y);
       el('line', { x1: m.l, x2: W - m.r, y1: y, y2: y, stroke: C.text2, 'stroke-width': 1.5, 'stroke-dasharray': '6 4' }, svg);
-      el('text', { x: W - m.r, y: y + (r.below ? 13 : -5), 'text-anchor': 'end', class: 'ch-reflabel' }, svg, r.label);
+      el('text', { x: r.left ? m.l + 6 : W - m.r, y: y + (r.below ? 13 : -5), 'text-anchor': r.left ? 'start' : 'end', class: 'ch-reflabel' }, svg, r.label);
     }
     for (const s of o.series) {
       const pts = s.pts.map(([x, y]) => [X(x), Y(y)]);
@@ -207,21 +207,21 @@
     const c = card(root, {
       title: 'Residual primes: count against the singular-series model',
       tags: ['computed', 'heuristic'],
-      subtitle: ' R(X), the number of residual primes up to X, divided by X/(log X)^{3/2}. The model constants were computed before the comparison; nothing is fitted. The dashed line is the limit the model predicts (conditional on Hughes 2026, Theorem 7).',
+      subtitle: ' R(X), the number of residual primes up to X, divided by X/(log X)^(3/2). The model constants were computed before the comparison; nothing is fitted. The dashed line is the limit the model predicts (conditional on Hughes 2026, Theorem 7).',
     });
     const series = [
       { name: 'observed R(X)', color: PAL[0], markers: true, pts: R.rows.map((r) => [r.X, norm(r, r.observed)]) },
       { name: 'model, two-term Selberg–Delange', color: PAL[1], pts: R.rows.map((r) => [r.X, norm(r, r.sd2)]) },
       { name: 'model, first order', color: PAL[2], pts: R.rows.map((r) => [r.X, norm(r, r.first)]) },
     ];
-    legend(c, series.map((s) => ({ name: s.name, color: s.color, kind: 'line' })).concat([{ name: 'asymptotic constant ' + R.C.toFixed(4), dashed: true }]));
+    legend(c, series.map((s) => ({ name: s.name, color: s.color, kind: 'line' })));  // the dashed line is labelled in place
     const nd = niceDomain(series.flatMap((s) => s.pts.map((p) => p[1])).concat([R.C]), 5);
     const dec = decimalsFor(nd.ticks);
     lineChart(c, {
       width, height: 250, m: { l: 52, r: 16, t: 26, b: 34 }, aria: 'Line chart of R(X) normalized by X/(log X)^(3/2), observed and modelled, for X from 10^5 to 10^8.',
       x: { type: 'log', domain: [R.rows[0].X, R.rows[R.rows.length - 1].X], ticks: [1e5, 1e6, 1e7, 1e8], fmt: fmtX, title: 'X (log scale)' },
-      y: { type: 'lin', domain: nd.domain, ticks: nd.ticks, fmt: (v) => v.toFixed(dec), fmtTip: (v) => v.toFixed(4), title: 'R(X) · (log X)^{3/2} / X' },
-      series, refs: [{ y: R.C, label: 'asymptote ' + R.C.toFixed(4), below: true }],
+      y: { type: 'lin', domain: nd.domain, ticks: nd.ticks, fmt: (v) => v.toFixed(dec), fmtTip: (v) => v.toFixed(4), title: 'R(X) · (log X)^(3/2) / X' },
+      series, refs: [{ y: R.C, label: 'model limit ' + R.C.toFixed(4), below: true }],
     });
     table(c, ['X', 'R(X)', 'first order', 'two-term SD', 'pure asymptotic', 'R ÷ two-term'],
       R.rows.map((r) => [fmtX(r.X), fmtInt(r.observed), fmtInt(r.first), fmtInt(r.sd2), fmtInt(r.pure), (r.observed / r.sd2).toFixed(3)]));
@@ -238,49 +238,61 @@
     });
     const W = width, H = 250, m = { l: 52, r: 12, t: 26, b: 34 };
     const yt = [1, 10, 100, 1e3, 1e4, 1e5, 1e6];
+    // A jump in s (no minima for s = 16..25) gets its own gap on the axis, marked with an ellipsis.
+    const brk = cats.findIndex((cat, i) => i > 0 && cat.s - cats[i - 1].s > 1), gapW = brk > 0 ? 0.9 : 0;
+    const posOf = (i) => i + 0.5 + (brk > 0 && i >= brk ? gapW : 0);
     const f = frame(c, {
       width: W, height: H, m, aria: 'Column chart, log scale, of residual primes below 10^8 by minimal shift.',
-      x: { type: 'lin', domain: [0, cats.length], ticks: [], fmt: String, title: 'minimal shift s' },
+      x: { type: 'lin', domain: [0, cats.length + gapW], ticks: [], fmt: String, title: 'minimal shift s' },
       y: { type: 'log', domain: [0.5, 1e6], ticks: yt, fmt: fmtCompact, title: 'residual primes (log scale)' },
     });
-    const { svg, X, Y } = f, slot = (W - m.l - m.r) / cats.length, bw = Math.min(24, slot * 0.72), y0 = H - m.b;
+    const { svg, X, Y } = f, slot = X(1) - X(0), bw = Math.min(24, slot * 0.72), y0 = H - m.b;
     cats.forEach((cat, i) => {
-      const cx = X(i + 0.5), y1 = Y(cat.value), r = Math.min(4, (y0 - y1) / 2, bw / 2), x0 = cx - bw / 2, x1 = cx + bw / 2;
+      const cx = X(posOf(i)), y1 = Y(cat.value), r = Math.min(4, (y0 - y1) / 2, bw / 2), x0 = cx - bw / 2, x1 = cx + bw / 2;
       const mark = el('path', { d: `M${x0},${y0}V${y1 + r}Q${x0},${y1} ${x0 + r},${y1}H${x1 - r}Q${x1},${y1} ${x1},${y1 + r}V${y0}Z`,
         fill: PAL[0], class: 'ch-mark' }, svg);
       el('text', { x: cx, y: y0 + 16, 'text-anchor': 'middle', class: 'ch-tick' }, svg, String(cat.s));
-      if (i === 0 || i === cats.length - 1) el('text', { x: cx, y: y1 - 6, 'text-anchor': 'middle', class: 'ch-val' }, svg, fmtInt(cat.value));
+      // Value labels on the first and last columns only; anchored to the column edge so they clear the y-axis ticks.
+      if (i === 0) el('text', { x: x0, y: y1 - 6, 'text-anchor': 'start', class: 'ch-val' }, svg, fmtInt(cat.value));
+      if (i === cats.length - 1) el('text', { x: x1, y: y1 - 6, 'text-anchor': 'end', class: 'ch-val' }, svg, fmtInt(cat.value));
       const hit = el('rect', { x: cx - slot / 2, y: m.t, width: slot, height: H - m.t - m.b, fill: 'transparent', tabindex: 0,
         'aria-label': `minimal shift ${cat.s}: ${fmtInt(cat.value)} primes` }, svg);
       bindTip(hit, mark, 'minimal shift s = ' + cat.s, [{ value: fmtInt(cat.value), name: 'residual primes' },
         { value: pct(cat.value / M.total, cat.value / M.total < 0.001 ? 4 : 2), name: 'of all residual primes below 10⁸' }]);
     });
-    const brk = cats.findIndex((cat, i) => i > 0 && cat.s - cats[i - 1].s > 1);
-    if (brk > 0) el('text', { x: X(brk), y: y0 + 16, 'text-anchor': 'middle', class: 'ch-tick' }, svg, '…');
+    if (brk > 0) el('text', { x: X(brk + gapW / 2), y: y0 + 16, 'text-anchor': 'middle', class: 'ch-tick' }, svg, '…');
     table(c, ['s', 'residual primes', 'share'], cats.map((cat) => [String(cat.s), fmtInt(cat.value), pct(cat.value / M.total, 4)]));
     source(c, 'Source: research/data/erdos_shift_criterion_1e8.json (erdos_shift_criterion.py).');
   }
 
   function chartByResidue(root, D, width) {
-    const B = D.by_residue, lanes = B.lanes;
-    const GROUP = { A: "Mordell's classes", C: 'non-residue mod 5', B: 'non-residue mod 7', D: 'non-residue mod 5 and 7' };
+    const B = D.by_residue;
+    const laneTotal = (l) => SHIFT.reduce((a, s) => a + l.bins[s.key], 0);
+    // p = 2 (mod 5) never occurs: then 5 divides (p+3)/4 and 5 = 2 (mod 3). Those six lanes are empty, so drop them.
+    const lanes = B.lanes.filter((l) => laneTotal(l) > 0);
+    const GROUP = { A: "Mordell's classes", C: 'non-residue mod 5', B: 'non-residue mod 7', D: 'non-residue mod 5 and mod 7' };
+    const SHORT = { A: "Mordell's classes", C: 'NR mod 5', B: 'NR mod 7', D: 'NR mod 5, 7' };
     const c = card(root, {
       title: 'Minimal shift by (p mod 5, p mod 7), residual primes below 10⁷',
       tags: ['computed'],
-      subtitle: ` Share of each minimal shift in each of the 24 classes (${fmtInt(B.total)} primes). Theorem 1 forces s = 1 when p is a non-residue mod 7, and Theorem 2 forces s ≤ 3 when p is a non-residue mod 5. Shifts of 4 or more occur only in Mordell's six classes.`,
+      subtitle: ` Share of each minimal shift in each class (${fmtInt(B.total)} primes; NR = quadratic non-residue). No residual prime is ≡ 2 (mod 5), since 5 would divide (p+3)/4, so ${lanes.length} of the 24 classes occur. Theorem 1 gives s = 1 when p is a non-residue mod 7. A residual non-residue mod 5 is ≡ 3 (mod 5), so 5 divides (p+7)/4 and Theorem 1 again gives s = 1. Every shift above 1 is in Mordell's six classes.`,
     });
     legend(c, SHIFT.map((s) => ({ name: s.label, color: s.color, kind: 'rect' })));
-    const W = width, H = 300, m = { l: 52, r: 10, t: 22, b: 66 }, gap = 0.9;
-    const slots = []; let pos = 0, prev = null;
+    const gap = 0.9, slots = []; let pos = 0, prev = null;
     for (const l of lanes) { if (prev && l.group !== prev) pos += gap; slots.push(pos + 0.5); pos += 1; prev = l.group; }
+    // Group captions go on two lines when one line would be wider than its group (narrow screens).
+    const nIn = {}; for (const l of lanes) nIn[l.group] = (nIn[l.group] || 0) + 1;
+    const slotPx = (width - 52 - 10) / pos;
+    const wrap = Object.keys(nIn).some((g) => SHORT[g].length * 6.4 > (nIn[g] + gap) * slotPx);
+    const W = width, H = wrap ? 312 : 300, m = { l: 52, r: 10, t: 22, b: wrap ? 78 : 66 };
     const f = frame(c, {
-      width: W, height: H, m, aria: 'Stacked columns: share of each minimal shift in the 24 classes of (p mod 5, p mod 7), residual primes below 10^7.',
+      width: W, height: H, m, aria: `Stacked columns: share of each minimal shift in the ${lanes.length} classes of (p mod 5, p mod 7) that occur, residual primes below 10^7.`,
       x: { type: 'lin', domain: [0, pos], ticks: [], fmt: String },
       y: { type: 'lin', domain: [0, 1], ticks: [0, 0.25, 0.5, 0.75, 1], fmt: (v) => Math.round(100 * v) + '%', title: 'share of the class' },
     });
     const { svg, X, Y } = f, slotW = X(1) - X(0), bw = Math.min(24, slotW * 0.78), y0 = H - m.b;
     lanes.forEach((l, i) => {
-      const total = SHIFT.reduce((a, s) => a + l.bins[s.key], 0), cx = X(slots[i]), x0 = cx - bw / 2;
+      const total = laneTotal(l), cx = X(slots[i]), x0 = cx - bw / 2;
       const segs = SHIFT.map((s) => ({ ...s, n: l.bins[s.key] })).filter((s) => s.n > 0);
       let acc = 0;
       segs.forEach((s, j) => {
@@ -300,20 +312,30 @@
     });
     el('text', { x: m.l - 6, y: y0 + 14, 'text-anchor': 'end', class: 'ch-axtitle' }, svg, 'p mod 7');
     el('text', { x: m.l - 6, y: y0 + 29, 'text-anchor': 'end', class: 'ch-axtitle' }, svg, 'p mod 5');
-    for (let i = 0; i < lanes.length; i += 3) {       // p mod 5 under each triple of lanes
-      el('text', { x: (X(slots[i]) + X(slots[i + 2])) / 2, y: y0 + 29, 'text-anchor': 'middle', class: 'ch-tick' }, svg, String(lanes[i].m5));
+    for (let i = 0; i < lanes.length;) {               // p mod 5 under each run of lanes with the same group and p mod 5
+      let j = i;
+      while (j + 1 < lanes.length && lanes[j + 1].group === lanes[i].group && lanes[j + 1].m5 === lanes[i].m5) j++;
+      el('text', { x: (X(slots[i]) + X(slots[j])) / 2, y: y0 + 29, 'text-anchor': 'middle', class: 'ch-tick' }, svg, String(lanes[i].m5));
+      i = j + 1;
     }
     for (const g of ['A', 'C', 'B', 'D']) {           // group captions
       const idx = lanes.map((l, i) => (l.group === g ? i : -1)).filter((i) => i >= 0);
+      if (!idx.length) continue;
       const xa = X(slots[idx[0]]) - bw / 2, xb = X(slots[idx[idx.length - 1]]) + bw / 2;
       el('line', { x1: xa, x2: xb, y1: y0 + 37, y2: y0 + 37, stroke: C.axis }, svg);
-      el('text', { x: (xa + xb) / 2, y: y0 + 51, 'text-anchor': 'middle', class: 'ch-ptlabel' }, svg, GROUP[g]);
+      const cx = (xa + xb) / 2, t = el('text', { x: cx, y: y0 + 51, 'text-anchor': 'middle', class: 'ch-ptlabel' }, svg);
+      if (!wrap) { t.textContent = SHORT[g]; continue; }
+      const words = SHORT[g].split(' ');           // split at the space that best balances the two lines
+      let k = 1, bestDiff = Infinity;
+      for (let i = 1; i < words.length; i++) {
+        const d = Math.abs(words.slice(0, i).join(' ').length - words.slice(i).join(' ').length);
+        if (d < bestDiff) { bestDiff = d; k = i; }
+      }
+      el('tspan', { x: cx, dy: 0 }, t, words.slice(0, k).join(' '));
+      if (words.length > 1) el('tspan', { x: cx, dy: 13 }, t, words.slice(k).join(' '));
     }
     table(c, ['class', 'p mod 5', 'p mod 7', 'primes'].concat(SHIFT.map((s) => s.label)),
-      lanes.map((l) => {
-        const total = SHIFT.reduce((a, s) => a + l.bins[s.key], 0);
-        return [GROUP[l.group], String(l.m5), String(l.m7), fmtInt(total)].concat(SHIFT.map((s) => fmtInt(l.bins[s.key])));
-      }));
+      lanes.map((l) => [GROUP[l.group], String(l.m5), String(l.m7), fmtInt(laneTotal(l))].concat(SHIFT.map((s) => fmtInt(l.bins[s.key])))));
     source(c, 'Source: research/visualization/data.js (make_data.py, which also asserts Theorems 1–3 on every prime).');
   }
 
@@ -322,7 +344,7 @@
     const c = card(root, {
       title: 'Joint failures, scaled by the Theorem 6 bound',
       tags: ['computed'],
-      subtitle: ' N_S(X), the residual primes up to X at which every shift in S fails, divided by X/(log X)^{3/2+|S|/2}. Level lines are consistent with the exponent of Theorem 6; they do not show that it is sharp.',
+      subtitle: ' N_S(X), the residual primes up to X at which every shift in S fails, divided by X/(log X)^α(S), where α(S) = 3/2 + |S|/2. Level lines are consistent with the exponent of Theorem 6; they do not show that it is sharp.',
     });
     const series = J.sets.map((s, i) => ({ name: 'S = ' + s.name + ', exponent ' + s.alpha, endLabel: s.name, color: PAL[i],
       markers: true, pts: s.rows.map((r) => [r.X, r.normalized]) }));
@@ -331,7 +353,7 @@
       width, height: 260, m: { l: 46, r: 112, t: 26, b: 34 }, endLabels: true,
       aria: 'Line chart of N_S(X) divided by X/(log X)^alpha for five shift sets, X from 10^5 to 10^8.',
       x: { type: 'log', domain: [1e5, 1e8], ticks: [1e5, 1e6, 1e7, 1e8], fmt: fmtX, title: 'X (log scale)' },
-      y: { type: 'lin', domain: [0, nd.domain[1]], ticks: nd.ticks.filter((t) => t >= 0), fmt: (v) => v.toFixed(1), fmtTip: (v) => v.toFixed(3), title: 'N_S(X) · (log X)^{α(S)} / X' },
+      y: { type: 'lin', domain: [0, nd.domain[1]], ticks: nd.ticks.filter((t) => t >= 0), fmt: (v) => v.toFixed(1), fmtTip: (v) => v.toFixed(3), title: 'N_S(X) · (log X)^α(S) / X' },
       series,
     });
     table(c, ['S', 'α(S)', 'X', 'N_S(X)', 'L_S(X)', 'scaled'],
@@ -347,14 +369,14 @@
       subtitle: ' Observed count ÷ model prediction (two-term Selberg–Delange) for five shift sets; each count is the all-Jacobi branch. The constants were computed before the comparison; nothing is fitted. Ratios near 1 support the model; they prove nothing.',
     });
     const series = S.map((s, i) => ({ name: setName(s.name), color: PAL[i], markers: true, pts: s.rows.map((r) => [r.X, r.observed / r.sd2]) }));
-    legend(c, series.map((s) => ({ name: s.name, color: s.color, kind: 'line' })).concat([{ name: 'prediction = observed', dashed: true }]));
+    legend(c, series.map((s) => ({ name: s.name, color: s.color, kind: 'line' })));  // the dashed line is labelled in place
     const nd = niceDomain(series.flatMap((s) => s.pts.map((p) => p[1])).concat([1]), 5);
     lineChart(c, {
       width, height: 260, m: { l: 46, r: 16, t: 26, b: 34 },
       aria: 'Line chart of observed divided by predicted counts for five shift sets, X from 10^5 to 10^8.',
       x: { type: 'log', domain: [1e5, 1e8], ticks: [1e5, 1e6, 1e7, 1e8], fmt: fmtX, title: 'X (log scale)' },
       y: { type: 'lin', domain: nd.domain, ticks: nd.ticks, fmt: (v) => v.toFixed(decimalsFor(nd.ticks)), fmtTip: (v) => v.toFixed(3), title: 'observed ÷ predicted' },
-      series, refs: [{ y: 1, label: 'ratio 1' }],
+      series, refs: [{ y: 1, label: 'observed = predicted', left: true }],   // left end: every line is below 1 there
     });
     table(c, ['S', 'singular series', 'C_S', 'X', 'observed', 'predicted', 'ratio'],
       S.flatMap((s) => s.rows.map((r) => [s.name, s.singular_series.toFixed(3), s.C.toFixed(5), fmtX(r.X), fmtInt(r.observed), fmtInt(r.sd2), (r.observed / r.sd2).toFixed(3)])));
@@ -377,7 +399,7 @@
     const xmax = Math.ceil(Math.max(...pts.map((p) => p.rho)));
     const f = frame(c, {
       width: W, height: H, m, aria: 'Scatter plot of the model constant rho_t against exact and leading-branch failure rates for shifts up to 50.',
-      x: { type: 'lin', domain: [0.8, xmax], ticks: niceTicks(1, xmax, 6), fmt: String, title: 'model constant ϱ_t = C_{1,5,t} / C_{1,5}' },
+      x: { type: 'lin', domain: [0.8, xmax], ticks: niceTicks(1, xmax, 6), fmt: String, title: 'model constant ϱ_t = C(1,5,t) / C(1,5)' },
       y: { type: 'lin', domain: [0, 1], ticks: [0, 0.25, 0.5, 0.75, 1], fmt: (v) => Math.round(100 * v) + '%', title: 'share of the {1,5} survivors failing t' },
     });
     const { svg, X, Y } = f;
@@ -396,11 +418,32 @@
           { value: p.rho.toFixed(3), name: 'ϱ_t' }]);
       }
     }
-    for (const t of [40, 7, 48]) {             // selective direct labels: the model's best, the data's best, the extreme
+    // Selective direct labels: the model's best, the data's best, the extreme. Each label takes the first nearby
+    // position whose box is clear of every dot and of earlier labels; a far position gets a leader line.
+    const dots = pts.flatMap((p) => series.map((s) => [X(p.rho), Y(p[s.key])]));
+    const placed = [];
+    for (const t of [40, 7, 48]) {
       const p = pts.find((q) => q.t === t);
       if (!p) continue;
-      const right = X(p.rho) < W - 120;
-      el('text', { x: X(p.rho) + (right ? 9 : -9), y: Y(p.exact) + 4, 'text-anchor': right ? 'start' : 'end', class: 'ch-ptlabel' }, svg, `t = ${t} (m = ${p.m})`);
+      const px = X(p.rho), py = Y(p.exact), txt = `t = ${t} (m = ${p.m})`, w = txt.length * 6.2;
+      let best = null;
+      for (const r of [1, 2.2, 3.6, 5]) {
+        for (const [ux, uy] of [[1, 0], [-1, 0], [0.6, -1], [0.6, 1], [-0.6, -1], [-0.6, 1]]) {
+          const dx = ux * 9 * r, dy = uy * 12 * r, end = dx < 0, bx = end ? px + dx - w : px + dx;
+          const box = [bx - 2, py + dy - 7, bx + w + 2, py + dy + 8];
+          if (box[0] < m.l || box[2] > W - m.r || box[1] < m.t - 6 || box[3] > H - m.b) continue;
+          let hits = 0;
+          for (const [qx, qy] of dots) if (qx > box[0] - 5 && qx < box[2] + 5 && qy > box[1] - 5 && qy < box[3] + 5) hits++;
+          for (const b of placed) if (!(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3])) hits += 100;
+          if (!best || hits < best.hits) best = { dx, dy, end, box, hits, far: r > 1 };
+          if (hits === 0) break;
+        }
+        if (best && best.hits === 0) break;
+      }
+      if (!best) continue;
+      placed.push(best.box);
+      if (best.far) el('line', { x1: px, y1: py, x2: best.end ? best.box[2] : best.box[0], y2: py + best.dy, stroke: C.text2, 'stroke-width': 1 }, svg);
+      el('text', { x: px + best.dx, y: py + best.dy + 4, 'text-anchor': best.end ? 'end' : 'start', class: 'ch-ptlabel' }, svg, txt);
     }
     table(c, ['t', 'm_t', 'ϱ_t', 'all failures', 'leading branch', 'model', 'branches'],
       pts.slice().sort((a, b) => a.rho - b.rho).map((p) => [String(p.t), String(p.m), p.rho.toFixed(3), pct(p.exact), pct(p.leading), pct(p.rho * K.model_slope), String(p.branches)]));
@@ -441,13 +484,13 @@
       <h3>What the charts show</h3>
       <ul><li><b>Residual primes.</b> The count follows the model to within about 2% from 10⁶ on.</li>
       <li><b>Minimal shift.</b> Shift 1 already works for 81% of residual primes below 10⁸, and large minimal shifts are rare.</li>
-      <li><b>By residue class.</b> Theorems 1 and 2 at work: large shifts occur only in Mordell's classes.</li>
-      <li><b>Joint failures.</b> Scaled by the Theorem 6 bound, the counts are level from 10⁶ on. This is consistent with the bound being sharp, and does not prove it.</li>
-      <li><b>Observed ÷ predicted.</b> The model tracks the counts of the failure sets to within 9% at 10⁸.</li>
-      <li><b>Next shift.</b> The model ranks the leading-branch failures well but not all failures. The best shift asymptotically (t = 40) is not the best at any computable size (t = 7).</li></ul>
+      <li><b>By residue class.</b> Theorem 1 at work: outside Mordell's six classes every residual prime has minimal shift 1.</li>
+      <li><b>Joint failures.</b> Scaled by the Theorem 6 bound, the counts are roughly level from 10⁶ on. The largest set, with only 1,247 primes at 10⁸, moves by up to 13%. This is consistent with the bound being sharp, and does not prove it.</li>
+      <li><b>Observed ÷ predicted.</b> The model is within 9% of the counts for all five sets at 10⁸.</li>
+      <li><b>Next shift.</b> The model ranks the leading-branch failures well, but not all failures. Its best shift, t = 40 (m = 163), has the fewest leading-branch failures. Yet 93% of the {1, 5} survivors below 10⁸ fail it in some way, the most of any t ≤ 50. The fewest failures at 10⁸ are at t = 7 (m = 31), the model's second choice.</li></ul>
       <p class="muted">No chart shows that any set of residual primes is infinite, and none proves the conjecture.</p>
       <h3>Data</h3>
-      <p class="muted"><code>charts_data.js</code>, written by <code>make_charts_data.py</code> from these saved outputs:</p><ul class="muted">${src}</ul>`;
+      <p class="muted"><code>charts_data.js</code>, written by <code>make_charts_data.py</code> from these saved outputs:</p><ul class="muted" style="overflow-wrap:anywhere">${src}</ul>`;
   }
   // Styles for this tab only, so index.html needs no chart CSS.
   const css = `
@@ -476,6 +519,7 @@
   .ch-focus { pointer-events: none; }
   .ch-svg [tabindex]:focus { outline: none; }
   .ch-svg [tabindex]:focus-visible { outline: 2px solid #1757ac; }
+  .ch-table { overflow-x: auto; }
   .ch-table summary { cursor: pointer; font-size: 12px; color: #1757ac; margin-top: 4px; }
   .ch-table table { margin-top: 4px; font-variant-numeric: tabular-nums; }
   .ch-src { font-size: 11px; color: #5c5c5c; margin: 6px 0 0; }

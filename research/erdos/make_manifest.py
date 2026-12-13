@@ -65,6 +65,9 @@ COMMANDS = {
     "research/review/data/check_theorem6_independent_1e8.json":
         ("research/review/check_theorem6_independent.py",
          "python3 -B research/review/check_theorem6_independent.py --limit 100000000 --mech-limit 10000000 --ell-max 1000 --json research/review/data/check_theorem6_independent_1e8.json"),
+    "research/review/data/check_sharpness_singular_series_independent_1e8.json":
+        ("research/review/check_sharpness_singular_series_independent.py",
+         "python3 -B research/review/check_sharpness_singular_series_independent.py --limit 100000000 --out research/review/data/check_sharpness_singular_series_independent_1e8.json"),
     "research/review/data/check_kneser_shift_1e6.json":
         ("research/review/check_kneser_shift.py",
          "python3 research/review/check_kneser_shift.py --limit 1000000 --smax 20"),

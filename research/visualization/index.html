@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Erdős–Straus: proof map and residual primes (3D)</title>
-<meta name="claude:search" content="An interactive 3D map of a number theory research project on the Erdős–Straus conjecture, 4/n = 1/x + 1/y + 1/z. One view is a rotatable graph of statements coloured by status (known, proved, open, conditional) with clickable details and citations; the other is a 3D scatter plot of about 36,000 residual primes by size and minimal shift. Similar to a proof dependency graph or knowledge map.">
+<meta name="claude:search" content="An interactive 3D map of a number theory research project on the Erdős–Straus conjecture, 4/n = 1/x + 1/y + 1/z. One view is a rotatable graph of statements coloured by status (known, proved, open, conditional) with clickable details and citations; the other is a 3D scatter plot of about 36,000 residual primes by size and minimal shift. A third tab has plain charts of the saved computations: residual-prime counts, minimal shifts, joint failures and the heuristic singular-series model. Similar to a proof dependency graph or knowledge map.">
 <!-- Libraries are vendored in vendor/ (see vendor/README.md) so the page works offline and from file://. -->
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 <script defer src="vendor/katex/katex.min.js"></script>
@@ -13,6 +13,9 @@
 <script src="vendor/three-bundle.min.js"></script>
 <!-- Residual-prime data, written by make_data.py. A classic local script works from file://. -->
 <script src="data.js"></script>
+<!-- Charts tab: summaries of saved outputs (charts_data.js, written by make_charts_data.py), drawn as plain SVG by charts.js. -->
+<script src="charts_data.js"></script>
+<script src="charts.js"></script>
 <style>
   :root {
     color-scheme: light;
@@ -128,10 +131,11 @@
 <header>
   <h1>Erdős–Straus conjecture: how the pieces fit</h1>
   <p><b>The problem.</b> For every integer <i>n</i>&nbsp;&gt;&nbsp;2, can 4/<i>n</i> be written as 1/<i>x</i>&nbsp;+&nbsp;1/<i>y</i>&nbsp;+&nbsp;1/<i>z</i> with distinct positive integers <i>x</i>&nbsp;&lt;&nbsp;<i>y</i>&nbsp;&lt;&nbsp;<i>z</i>? This is open; it has been checked by computer for all <i>n</i>&nbsp;≤&nbsp;10<sup>18</sup>.</p>
-  <p class="how"><b>Use the tabs</b> to switch between the proof map and residual-prime plot. Click a node or dot for details; use the side panel to open proof locations and sources. Drag to rotate, scroll to zoom, and right-drag to pan.</p>
+  <p class="how"><b>Use the tabs</b> to switch between the proof map, the residual-prime plot and the charts. Click a node or dot for details; use the side panel to open proof locations and sources. Drag to rotate, scroll to zoom, and right-drag to pan.</p>
   <div class="tabs" role="tablist">
     <button role="tab" id="tab-map" aria-selected="true">1 · Proof map</button>
     <button role="tab" id="tab-scatter" aria-selected="false">2 · Residual primes</button>
+    <button role="tab" id="tab-charts" aria-selected="false">3 · Charts</button>
   </div>
 </header>
 <main>
@@ -146,6 +150,7 @@
       <summary>Plot legend · shifts and groups</summary>
       <div id="legend-scatter-content" class="legend-content"></div>
     </details>
+    <div id="charts" class="charts-root" role="tabpanel" aria-labelledby="tab-charts" style="display:none"></div>
     <div class="toolbar"><button class="btn" id="reset">Reset view</button><button class="btn" id="toggle-labels">Show labels</button></div>
     <div id="tooltip"></div>
     <div id="fail"><b>The 3D view could not start.</b> <span id="fail-msg"></span><br>
@@ -202,11 +207,11 @@ function glossaryHtml() {
 }
 
 const MD = '../erdos_straus.md';
-const LIT = '../literature_connections.md';
+const LIT = '../extra_info/literature_connections.md';
 const DAHAN_A = ['B. Dahan, arXiv:2608.24035 (v1 Aug 2026, v2 Nov 2026; numbering of v2), not peer reviewed', 'https://arxiv.org/abs/2608.24035'];
 const DAHAN_B = ['B. Dahan, arXiv:2611.08717 (Nov 2026), not peer reviewed', 'https://arxiv.org/abs/2611.08717'];
 const JIANG = ['X. Jiang, arXiv:2609.09204 v1 (Sep 2026), withdrawn in v2 for "some errors"', 'https://arxiv.org/abs/2609.09204v1'];
-const THIS = ['This project (erdos_straus.md)', null];
+const THIS = ['This project (erdos_straus.md)', MD];
 const NODES = [
   // ---------------- top: the problem, the claimed proof, the finite verification ----------------
   { id: 'conj', label: 'Erdős–Straus conjecture (all n > 2)', status: 'open', pos: [0, 15, 0], size: 1.5,
@@ -225,7 +230,7 @@ const NODES = [
     notes: String.raw`It has not been verified, and the problem is still listed as open. Nothing else on this map relies on it.<br><br>
       From literature_connections.md: the explicit identities are correct algebra, but everything rests on the final claim that the listed classes form a <b>covering system</b> of all primes $p\equiv1\pmod4$, which is <b>asserted, not proved</b>. Moreover <b>no finite subfamily can cover</b>: none of its classes contains $1$, so the infinitely many primes $p\equiv1$ modulo the lcm of the moduli are missed (Dirichlet). This is the familiar obstruction that covered classes are never squares (Yamamoto Thm 2; Elsholtz–Tao Prop 1.6; Bello-Hernández et al. Thm 8). That finite-subfamily argument is proved in literature_connections.md and is unreviewed. Computed: the families do work for every residual prime below $2\cdot10^5$, so the gap is a missing proof, not a numerical failure.`,
     source: [['K. Bradford, “A solution to the Straus–Erdős conjecture”, arXiv:2602.11774 (v1 only)', 'https://arxiv.org/abs/2602.11774'],
-             ['literature_connections.md, “The 2026 claimed proof”', LIT + '#the-2026-claimed-proof']],
+             ['literature_connections.md, “The 2026 claimed proof” (local only: extra_info/ is not in git)', LIT + '#the-2026-claimed-proof']],
     section: 'statement-and-status' },
   // ---------------- reductions ----------------
   { id: 'primes', label: 'Reduce to prime n', status: 'known', pos: [0, 10, 0],
@@ -242,7 +247,7 @@ const NODES = [
   { id: 'p3', label: 'p ≡ 3 (mod 4)', status: 'known', pos: [-7, 5, 0],
     stmt: String.raw`For a prime $p\equiv3\pmod4$, with $k=(p+1)/4$, $$\frac4p=\frac1k+\frac1{pk}=\frac1k+\frac1{pk+1}+\frac1{pk(pk+1)},$$ and $k\lt pk+1\lt pk(pk+1)$.`,
     notes: String.raw`A classical identity; this case is settled.`,
-    source: [['Classical identity, as stated in erdos_straus.md', null]],
+    source: [['Classical identity, as stated in erdos_straus.md', MD]],
     section: 'consequences-and-limits' },
   { id: 'p1', label: 'p ≡ 1 (mod 4)', status: 'open', pos: [6, 5, 0],
     stmt: String.raw`The conjecture for primes $p\equiv1\pmod4$. The exact construction covers every such $p$ for which $p(p+3)/4$ has a prime factor $q\equiv2\pmod3$, in particular $p\equiv5\pmod8$ and $p\equiv17\pmod{24}$. What remains are the residual primes.`,
@@ -251,7 +256,7 @@ const NODES = [
   { id: 'constr', label: 'Exact construction (q ≡ 2 mod 3)', status: 'reviewed', pos: [18, 6, 2],
     stmt: String.raw`Let $p>3$ be prime with $p\equiv1\pmod4$, $a=\frac{p+3}4$, $A=pa$. If $A$ has a prime divisor $q\equiv2\pmod3$, then $$x=a,\qquad y=\frac{A+q}3,\qquad z=\frac{A+A^2/q}3$$ are integers with $x\lt y\lt z$ and $\frac4p=\frac1x+\frac1y+\frac1z$.`,
     notes: String.raw`Proof: $\frac1y+\frac1z=\frac3A=\frac4p-\frac1a$. Proved in erdos_straus.md and covered by the 2026-12-12 audit of the note's earlier claims. literature_connections.md finds the sufficient direction in Ionascu–Wilson (Props 1.2–1.3, by congruences).`,
-    source: [THIS, ['literature_connections.md (credit table)', LIT]],
+    source: [THIS, ['literature_connections.md (credit table; local only: extra_info/ is not in git)', LIT]],
     section: 'an-exact-construction' },
   { id: 'p5m8', label: 'p ≡ 5 (mod 8): q = 2', status: 'reviewed', pos: [-4, 0, 2],
     stmt: String.raw`If $p\equiv5\pmod8$, then $p+3\equiv0\pmod8$, so $a$ and $A$ are even, and $q=2$ works in the construction.`,
@@ -270,7 +275,7 @@ const NODES = [
   { id: 'resform', label: 'Residual ⇔ p = 4(U²+UV+V²) − 3', status: 'reviewed', pos: [29, 2, -1],
     stmt: String.raw`For a prime $p>3$: $p$ is residual if and only if $p=4(U^2+UV+V^2)-3$ for some coprime integers $U,V$.`,
     notes: String.raw`An independent referee checked the Eisenstein norm equivalence, the coprimality condition, the parity and mod-3 consequences, and the restriction $p>3$; see review_residual_form.md. The finite check through $10^7$ agrees (35&thinsp;750 primes) but is supplementary. This supplies the algebraic reduction used in Corollary 3; it does not review FHRSS's analytic input.`,
-    source: [THIS, ['review_residual_form.md', '../review/review_residual_form.md'], ['erdos_residual_form_check.py', '../erdos_residual_form_check.py']],
+    source: [THIS, ['review_residual_form.md', '../review/review_residual_form.md'], ['erdos_residual_form_check.py', '../erdos/erdos_residual_form_check.py']],
     section: 'density-upper-bounds-from-the-sieve' },
   // ---------------- the shifts ----------------
   { id: 's1', label: 'Theorem 1 · s = 1', status: 'rederived', pos: [-4, -5, 2], scatter: 's1',
@@ -284,7 +289,7 @@ const NODES = [
       <b>(b)</b> $x=3uw$, where every prime factor of $w$ is $\equiv1\pmod{11}$, and $u$ is $q$, $q'$, or $qq'$ for primes $q\equiv2$ and $q'\equiv6\pmod{11}$.<br>
       In particular, shift $2$ succeeds whenever $p\equiv7$ or $10\pmod{11}$.`,
     notes: String.raw`In words, (b): $3$ divides $x$ exactly once, every other prime factor is $\equiv1,2,6\pmod{11}$, and, with multiplicity, at most one is $\equiv2$ and at most one is $\equiv6$. Smallest (b) examples: $p=193$ ($x=3\cdot17$), $1201$, $19801$. <b>Reviewed</b> (2026-12-13, review/review_theorem3_lemma3_theorem4.md): correct; the referee's standalone program reproduces every count to $10^8$ and checks a proof witness for each success. Computed: no mismatch with Lemma 1 for all residual primes below $10^8$ (and with a full divisor search below $10^6$); shift 2 fails for 88&thinsp;571 of them, 76&thinsp;220 by (a) and 12&thinsp;351 by (b). Prior work: Dahan 2026b Thm 9.9 gives sufficient conditions that overlap case 1 and the Type II count; the exact condition with exception (b) was not found elsewhere.`,
-    source: [THIS, ['erdos_shift2_check.py', '../erdos_shift2_check.py'], ['review/review_theorem3_lemma3_theorem4.md', '../review/review_theorem3_lemma3_theorem4.md']],
+    source: [THIS, ['erdos_shift2_check.py', '../erdos/erdos_shift2_check.py'], ['review/review_theorem3_lemma3_theorem4.md', '../review/review_theorem3_lemma3_theorem4.md']],
     section: 'theorem-for-shift-2' },
   { id: 's3', label: 'Theorem 2 · s = 3', status: 'reviewed', pos: [14, -5, 2], scatter: 's3',
     stmt: String.raw`Let $p$ be a residual prime. Shift $3$ succeeds if and only if $(p+15)/4$ has a prime factor $q$ with $\left(\frac q{15}\right)=-1$, that is, $q\equiv7,11,13,14\pmod{15}$. In particular, shift $3$ succeeds whenever $p\equiv2,3\pmod5$.`,
@@ -294,17 +299,17 @@ const NODES = [
   { id: 's4', label: 's ≥ 4 in general · open', status: 'open', pos: [23, -5, 1], scatter: 's4plus',
     stmt: String.raw`Find exact criteria for shifts $s\ge4$. By Lemma 3, for prime-power $m$ the only failures beyond Lemma 2 are exponent failures; find, for $s=4,5,6,7$, the exact list of exceptional factorization shapes, as case (b) does for $s=2$.`,
     notes: String.raw`For $s=5$, $6\mid x$, and both $2$ and $3$ have order $11$ modulo $23$. For $s=4$ and $s=10$ no small prime is forced to divide $x$, and exponent failures are common. Theorem 5 handles safe-prime $m$ when $x$ has many prime factors. Some residual primes need large shifts: $p=118801$ needs $s=14$, $p=8803369$ needs $s=26$.`,
-    source: [['This project (erdos_straus.md, Next questions)', null]],
+    source: [['This project (erdos_straus.md, Next questions)', MD + '#next-questions']],
     section: 'next-questions' },
   { id: 'thm5', label: 'Theorem 5 · safe-prime shifts', status: 'reviewed', pos: [31, -6, -2],
     stmt: String.raw`Let $p$ be a residual prime and $s\ge1$, and suppose $m=4s+3\lt p$ is a safe prime, $m=2r+1$ with $r$ prime. If $x=a+s$ has a prime factor that is a quadratic nonresidue modulo $m$, and $\Omega_m(x)\ge r$, then shift $s$ succeeds. Here $\Omega_m(x)=\sum v_q(x)$ over primes $q\mid x$ with $q\not\equiv\pm1\pmod m$.`,
     notes: String.raw`Safe-prime shifts: $s=1,2,5,11,14,20,26,\dots$ ($m=7,11,23,47,59,83,107,\dots$). <b>The safe-prime hypothesis is needed:</b> for $m=31$ ($r=15$ not prime) the statement fails at $p=11730913$, $x=2^{14}\cdot179$, and at $p=22740961$, $x=2^{14}\cdot347$ (shift 7 fails although $\Omega_{31}(x)=15$), because $2$ has order $5$ modulo $31$ (11 such failures below $10^8$). <b>Reviewed</b> (2026-12-13, review/review_theorem3_lemma3_theorem4.md): correct. Computed: no counterexample for $m=7,11,23,47,59,83,107$ over the 96&thinsp;724 residual primes in $[124,3\cdot10^7)$, $s\le30$; but <b>below $3\cdot10^7$ the hypothesis is met only for $m=7,11,23$</b>, so for $m\ge47$ that check is vacuous. The referee's independent program checked Theorem 5 to $10^8$, with the same finding. A Selberg–Delange count suggesting Lemma 2 is asymptotically the whole story for these shifts is a heuristic only.`,
-    source: [THIS, ['erdos_safe_prime_check.py', '../erdos_safe_prime_check.py'], ['review/review_theorem3_lemma3_theorem4.md', '../review/review_theorem3_lemma3_theorem4.md']],
+    source: [THIS, ['erdos_safe_prime_check.py', '../erdos/erdos_safe_prime_check.py'], ['review/review_theorem3_lemma3_theorem4.md', '../review/review_theorem3_lemma3_theorem4.md']],
     section: 'safe-prime-shifts-many-prime-factors-suffice' },
   { id: 'kneser', label: 'Kneser criterion · arbitrary shifts', status: 'reviewed', pos: [35, -8, 3],
     stmt: String.raw`For residual $p$, $s\ge1$, $m=4s+3\lt p$, and $x=(p+m)/4$, let $K$ be the Jacobi kernel modulo $m$, choose a prime $q_0\mid x$ with $\left(\frac{q_0}{m}\right)=-1$, and form the product set $B$ of the factorization progressions $B_q\subset K$ specified in the proof. If $\sum_{q\mid x}(|B_qH|-|H|)\ge|K|-|H|$ for every proper subgroup $H\lt K$, then $B=K$ and shift $s$ succeeds. This is sufficient, not necessary.`,
     notes: String.raw`The proof applies Kneser's addition theorem to the product set $B$ and then uses Lemma 1. It recovers Theorem 5 for safe-prime moduli. The independent review confirmed the proof and both $m=31$ examples; a standard-library checker tested $p<10^6$, $s\le20$ (85,765 nonresidue-factor cases). The finite check is not a proof. Dahan 2026b, Theorem 2.10(c), gives an exact criterion on its prime-shift domain; the repository test is strictly sufficient there, as shown by $(p,m)=(409,59)$. Priority for the sufficient formulation remains <b>undetermined</b>. Failure of the inequality does not imply shift failure, and the criterion does not by itself give a density bound for non-tame shifts.`,
-    source: [THIS, DAHAN_B, ['review_kneser_shift.md', '../review_kneser_shift.md'], ['review_ratio_quotient.md', '../review_ratio_quotient.md'], ['check_kneser_shift.py', '../review/check_kneser_shift.py']],
+    source: [THIS, DAHAN_B, ['review_kneser_shift.md', '../review/review_kneser_shift.md'], ['review_ratio_quotient.md', '../review/review_ratio_quotient.md'], ['check_kneser_shift.py', '../review/check_kneser_shift.py']],
     section: 'a-kneser-criterion-for-arbitrary-shifts' },
   { id: 'quotient', label: 'Exact quotient obstruction (QK)', status: 'reviewed', pos: [41, -10, -1],
     stmt: String.raw`For residual $p$, let $m=4s+3<p$, $x=(p+m)/4$, $G=(\mathbb Z/m)^*$, and $\mathcal Q(x)=\{d_1d_2^{-1}:d_1,d_2\mid x\}$. Shift $s$ succeeds exactly when $\mathcal Q(x)$ meets $\{-1,-p,-p^{-1}\}$. If it fails, let $H=\operatorname{Stab}_G(\mathcal Q(x))$, $e_q=v_q(x)$, $d_q=\operatorname{ord}_{G/H}(qH)$, and $r_H=|\{-H,-pH,-p^{-1}H\}|$. Then $$1+\sum_{q\mid x}\min(2e_q,d_q-1)\le [G:H]-r_H.$$`,
@@ -315,27 +320,27 @@ const NODES = [
     stmt: String.raw`For a residual prime $p>23$, let $x_1=(p+7)/4$ and $x_5=(p+23)/4=x_1+4$. If both shifts fail, every prime factor of $x_1$ is a square modulo $7$, and $\mathcal Q_5(x_5)$ avoids $\{-1,-p,-p^{-1}\}$ modulo $23$. The safe-prime theorem further forces either every prime factor of $x_5$ to be a square modulo $23$, or a nonresidue factor with $\Omega_{23}(x_5)\le10$. Also $\gcd(x_1,x_5)\in\{2,4\}$.`,
     notes: String.raw`The shift-1 quotient is exactly $K_7$: the forced factor $2$ has order $3$ modulo $7$ and fills the square subgroup. <b>Independently reviewed</b> (review/review_pair_obstructions_15.md); no incompatibility or covering theorem is proved. <b>Computed only:</b> the nonresidue/exponent branch has 15 examples below $10^6$, 97 below $10^7$, and 622 below $10^8$. All 15 small examples have $v_2(x_1)=v_2(x_5)=1$, $\Omega_{23}=3$, and quotient size 19 of 22; two examples below $10^8$ already have $\Omega_{23}=4$, so $\Omega\le3$ is false. The full factorizations and quotient data are saved at each endpoint. The reviewed joint sieve theorem gives $N_{\{1,5\}}(X)\ll X/(\log X)^{5/2}$.`,
     source: [THIS, ['review_pair_obstructions_15.md', '../review/review_pair_obstructions_15.md'], ['classify_pair_obstructions_15.py', '../review/classify_pair_obstructions_15.py'], ['pair_obstructions_15_1e6.json', '../review/data/pair_obstructions_15_1e6.json'], ['pair_obstructions_15_1e7.json', '../review/data/pair_obstructions_15_1e7.json'], ['pair_obstructions_15_1e8.json', '../review/data/pair_obstructions_15_1e8.json'], ['claims_ledger.md', '../worklog/claims_ledger.md']],
-    section: 'first-simultaneous-quotient-constraints-shifts-1-and-5' },
+    section: 'a-general-law-for-several-shifts' },
   { id: 'triple157', label: 'Exact quotient criterion · shifts 1, 5, 7', status: 'reviewed', pos: [51, -21, 4],
     stmt: String.raw`For residual $p>31$, simultaneous failure at shifts $1,5,7$ is equivalent to: every prime factor of $x_1=(p+7)/4$ is a square modulo $7$; $\mathcal Q_{23}(x_5)$ avoids $\{-1,-p,-p^{-1}\}$; and $\mathcal Q_{31}(x_7)$ avoids the same three targets. For shift 5, the reviewed pair result further gives the all-QR or NR-with-$\Omega_{23}\le10$ alternative.`,
     notes: String.raw`<b>PROVED HERE — REVIEWED</b> as a direct conjunction of the reviewed exact fixed-shift results; see review_triple_157.md. This is an exact quotient test, not a compressed arithmetic classification, proof of incompatibility, or finite-cover theorem. The finite transitions from 16,558 pair failures to 5,483 triple failures below $10^8$ are separate computed evidence.`,
     source: [THIS, ['review_triple_157.md', '../review/review_triple_157.md'], ['review_ratio_quotient.md', '../review/review_ratio_quotient.md'], ['review_pair_obstructions_15.md', '../review/review_pair_obstructions_15.md'], ['triple_obstructions_157_1e8.json', '../review/data/triple_obstructions_157_1e8.json']],
-    section: 'first-simultaneous-quotient-constraints-shifts-1-and-5' },
+    section: 'a-general-law-for-several-shifts' },
   { id: 'shift7local', label: 'Shift 7 eliminates a local family', status: 'reviewed', pos: [51, -17, -3],
     stmt: String.raw`Let $H=\langle2\rangle=\{1,2,4,8,16\}$ modulo $31$. If residual $p>31$ has $p\equiv1\pmod{16}$ and $p\bmod31\in-H$, then shift $7$ succeeds.`,
     notes: String.raw`Since $p\equiv1\pmod{16}$, $x_7=(p+31)/4$ is divisible by $4$. The symmetric factor-ratio progression from $2^{v_2(x_7)}$ contains $H$, and $-p\in H$ by the second condition. The exact quotient criterion then gives success. Independently reviewed in review_shift7_local_family.md. This removes one congruence-defined family, not an entire shift-5 branch.`,
     source: [THIS, ['review_shift7_local_family.md', '../review/review_shift7_local_family.md']],
-    section: 'first-simultaneous-quotient-constraints-shifts-1-and-5' },
+    section: 'a-general-law-for-several-shifts' },
   { id: 'tripledata', label: 'Pair-to-triple profile data (computed)', status: 'computed', pos: [56, -27, 0],
     stmt: String.raw`Starting from exact pair-failure rows, shift $7$ reduces $E_{\{1,5\}}$ from 16,558 to 5,483 below $10^8$ (and 2,353 to 807 below $10^7$).`,
     notes: String.raw`<b>COMPUTED ONLY.</b> At $10^8$, shift 7 succeeds for 10,672 of 15,936 shift-5 all-QR cases (66.98%) and 403 of 622 NR/exponent cases (64.79%). The finite conditional failure rates are 33.03% and 35.21%; this does not establish independence or a mechanism. There are 37 pair profiles and 61 quotient profiles among triple failures.`,
     source: [THIS, ['classify_triple_obstructions_157.py', '../review/classify_triple_obstructions_157.py'], ['triple_obstructions_157_1e7.json', '../review/data/triple_obstructions_157_1e7.json'], ['triple_obstructions_157_1e8.json', '../review/data/triple_obstructions_157_1e8.json'], ['MANIFEST.json', '../data/MANIFEST.json']],
-    section: 'first-simultaneous-quotient-constraints-shifts-1-and-5' },
+    section: 'a-general-law-for-several-shifts' },
   { id: 'infmod', label: 'Infinite factorization traps (not prime examples)', status: 'reviewed', pos: [43, -15, -5],
     stmt: String.raw`Chebotarev gives infinitely many prime moduli $m\equiv7\pmod{24}$ for which $2$ is a sixth power. Thus $H=\langle2\rangle$ is a proper subgroup of the quadratic-residue group $K$, with $[K:H]\ge3$, and a construction gives factorization-level shift traps.`,
     notes: String.raw`Independently reviewed, with scope limited to prime moduli and factorization-level traps. Dirichlet supplies the auxiliary prime factor, but does not make the resulting $p=4x-m$ prime or ensure $(p+3)/4$ is residual. No infinitude of genuine residual-prime counterexamples is claimed.`,
     source: [THIS, ['review_infinite_obstruction_moduli.md', '../review/review_infinite_obstruction_moduli.md']],
-    section: 'infinitely-many-obstruction-moduli-and-factorizations-but-not-prime-examples' },
+    section: 'a-kneser-criterion-for-arbitrary-shifts' },
   // ---------------- lemmas ----------------
   { id: 'et', label: 'Elsholtz–Tao: counting solutions', status: 'known', pos: [-13, -10.5, -3],
     stmt: String.raw`Elsholtz and Tao study how many representations $\frac4n=\frac1x+\frac1y+\frac1z$ exist. Their §2 records the classical fact that $m/N$ is a sum of two unit fractions exactly when two divisors of $N$ have a sum divisible by $m$; they call a solution Type I if $p$ divides exactly one denominator and Type II if it divides two.`,
@@ -359,7 +364,7 @@ const NODES = [
     section: 'the-subgroup-obstruction-and-what-fails-at-other-shifts' },
   { id: 'unb', label: 'Minimal shift unbounded? (heuristic)', status: 'open', pos: [27, -11, 0], scatter: 's4plus',
     stmt: String.raw`Expected, not proved: the minimal shift is unbounded over residual primes.`,
-    notes: String.raw`A prime fails shifts $1,\dots,S$ whenever each of $a+1,\dots,a+S$ has only prime factors with symbol $+1$ modulo the corresponding $m$ (Lemma 2). These are conditions on factorizations of $S$ different integers, not congruences, so no congruence argument is expected to exclude them. Records grow slowly: the next after $s=26$ is $s=27$ at $p\approx1.2\cdot10^{11}$.`,
+    notes: String.raw`A prime fails shifts $1,\dots,S$ whenever each of $a+1,\dots,a+S$ has only prime factors with symbol $+1$ modulo the corresponding $m$ (Lemma 2). These are conditions on factorizations of $S$ different integers, not congruences. Theorem 7 (reviewed) proves that no congruence condition excludes them, for any finite set of shifts. Conjecture B (heuristic) predicts that every finite set fails for about $C_SX/(\log X)^{3/2+|S|/2}$ residual primes up to $X$, so no finite set of shifts would cover them all. Neither proves that the minimal shift is unbounded. Records grow slowly: the next after $s=26$ is $s=27$ at $p\approx1.2\cdot10^{11}$.`,
     source: [THIS], section: 'search-below-108' },
   // ---------------- corollaries, computations, records ----------------
   { id: 'cor', label: 'Corollary: outside Mordell ⇒ s ≤ 3', status: 'reviewed', pos: [1, -16, 3], scatter: 'notmordell',
@@ -375,9 +380,9 @@ const NODES = [
   { id: 'search', label: 'Our computations (to 10⁸)', status: 'computed', pos: [-9, -16, 3], scatter: 'all',
     stmt: String.raw`All 289&thinsp;372 residual primes below $10^8$ have a solution with $s\le26$ (criterion search, Lemma 1). Theorems 1, 2, 3 and the first corollary agree with the direct criterion on every one. Theorem 5: no counterexample below $3\cdot10^7$. The counts behind Theorem 4 match its orders up to $10^8$. Below $10^5$, an independent full divisor search agrees exactly (606 residual primes, all with $s\le7$).`,
     notes: String.raw`Finite computations; every reported representation is re-checked with exact rational arithmetic. View 2 shows the part below $10^7$, regenerated by make_data.py, which re-asserts Theorems 1–3 and the corollary on every point.`,
-    source: [['erdos_shift_criterion.py', '../erdos_shift_criterion.py'], ['erdos_shift_theorems_check.py', '../erdos_shift_theorems_check.py'],
-             ['erdos_shift2_check.py', '../erdos_shift2_check.py'], ['erdos_safe_prime_check.py', '../erdos_safe_prime_check.py'],
-             ['erdos_density_counts.py', '../erdos_density_counts.py'], ['data/', '../data/']],
+    source: [['erdos_shift_criterion.py', '../erdos/erdos_shift_criterion.py'], ['erdos_shift_theorems_check.py', '../erdos/erdos_shift_theorems_check.py'],
+             ['erdos_shift2_check.py', '../erdos/erdos_shift2_check.py'], ['erdos_safe_prime_check.py', '../erdos/erdos_safe_prime_check.py'],
+             ['erdos_density_counts.py', '../erdos/erdos_density_counts.py'], ['data/', '../data/']],
     section: 'search-below-108' },
   { id: 'records', label: 'Record shifts (OEIS A400619/20)', status: 'known', pos: [23, -16, 3], scatter: 'records',
     stmt: String.raw`OEIS A400619 lists the primes at which $4x(p)-p$ sets a record and A400620 the record values, from a search of all primes below $4\cdot10^{11}$ (M. Witteveen, October 2026). Records $p=73,1129,1201,21169,118801,8803369$ have values $m=7,11,23,31,59,107$, i.e. minimal shifts $s=1,2,5,7,14,26$. The next record is $p=119945383009$ with value $111$ ($s=27$).`,
@@ -391,16 +396,16 @@ const NODES = [
       2. the number of residual primes $p\le X$ for which shift $1$ fails is $\ll X/(\log X)^{2}$;<br>
       3. the number of residual primes $p\le X$ for which shifts $1$ and $3$ both fail is $\ll X/(\log X)^{5/2}$.`,
     notes: String.raw`<b>Item 1 is known</b>: Dahan 2026a, Prop 4.14 (v2); his counts below $10^4,\dots,10^7$ (84, 606, 4540, 35&thinsp;750) agree with ours. <b>Items 2–3 are ours</b> (not found stated; they follow from the same standard upper-bound sieve, using Theorems 1 and 2). <b>Reviewed</b> (2026-12-13, review/review_theorem3_lemma3_theorem4.md): correct with fixes (sieve theorem and hypotheses now written out in erdos_straus.md). Computed: ratios to the predicted orders are stable up to $10^8$ (about $0.23$, $0.18$, $0.43$).`,
-    source: [THIS, DAHAN_A, ['erdos_density_counts.py', '../erdos_density_counts.py'], ['review/review_theorem3_lemma3_theorem4.md', '../review/review_theorem3_lemma3_theorem4.md']],
+    source: [THIS, DAHAN_A, ['erdos_density_counts.py', '../erdos/erdos_density_counts.py'], ['review/review_theorem3_lemma3_theorem4.md', '../review/review_theorem3_lemma3_theorem4.md']],
     section: 'density-upper-bounds-from-the-sieve' },
   { id: 'thm6', label: 'Theorem 6 · joint-shift sieve bound', status: 'reviewed', pos: [-2, -25, 0],
-    stmt: String.raw`Let $m_s=4s+3$. For finite $S$, let $N_S(X)$ count residual primes $p\le X$ with $m_s\lt p$ for every $s\in S$, at which every shift in $S$ fails; let $L_S(X)$ count those where each failure is forced by Lemma 2. Then $L_S(X)\ll_S X/(\log X)^{3/2+|S|/2}$. If every shift is tame ($s=3$ or $m_s$ is a safe prime), the same bound holds for $N_S(X)$. The implied constants depend effectively on $S$.`,
-    notes: String.raw`Part (a) is rediscovered in substance from Dahan 2026a, Theorem 4.3; part (b), which includes exponent failures for tame shifts, is apparently original. <b>Independently reviewed on 2026-12-13</b>: the sieve hypotheses and exceptional cases were checked; the empty-set convention and finite small-$p$ cases are explicit in the notes. Computation through $10^8$ for ten shift sets is consistent with the exponents but does not prove them.`,
-    source: [THIS, DAHAN_A, ['erdos_joint_failures.py', '../erdos_joint_failures.py'], ['claims_ledger.md', '../worklog/claims_ledger.md'], ['status.md', '../worklog/status.md']],
+    stmt: String.raw`Let $m_s=4s+3$. For a finite set $S$ of shifts $s\ge1$, let $N_S(X)$ count residual primes $p\le X$ with $m_s\lt p$ for every $s\in S$, at which every shift in $S$ fails; let $L_S(X)$ count those where each failure is forced by Lemma 2. Then $L_S(X)\ll_S X/(\log X)^{3/2+|S|/2}$. If every shift is tame ($s=3$ or $m_s$ is a safe prime), the same bound holds for $N_S(X)$. The implied constants depend effectively on $S$.`,
+    notes: String.raw`Part (a) is rediscovered in substance from Dahan 2026a, Theorem 4.3; part (b), which includes exponent failures for tame shifts, is apparently original. <b>Reviewed, with a written report</b> (review/review_theorem6.md, 2026-12-13). Part (b) is correct after expository fixes. Part (a) was false as first written: it allowed $s=0$, where $L_{\{0\}}=R(X)$; it now requires $s\ge1$. All seven fixes (F1–F7) are applied. The referee reproduced all 84 saved counts and checked 116,900 failures against the dichotomy, with no violation. An earlier version of this map called the theorem reviewed before any report existed. Computation through $10^8$ for ten shift sets is consistent with the exponents but does not prove them; the singular-series model predicts their constants (heuristic nodes below).`,
+    source: [THIS, DAHAN_A, ['review/review_theorem6.md', '../review/review_theorem6.md'], ['erdos_joint_failures.py', '../erdos/erdos_joint_failures.py'], ['claims_ledger.md', '../worklog/claims_ledger.md'], ['status.md', '../worklog/status.md']],
     section: 'a-general-law-for-several-shifts' },
   { id: 'primecorr', label: 'Prime-weighted pair correlation (open)', status: 'open', pos: [-7, -31, 0],
     stmt: String.raw`For $\mathcal M_3$ (prime factors $1\bmod3$), $\mathcal M_7$ (prime factors with $(q/7)=1$), and $\mathcal M_{23}$ (prime factors with $(q/23)=1$), define $$C(T)=\sum_{2\le x\le T}\Lambda(4x-7)1_{\mathcal M_3}(x-1)1_{\mathcal M_7}(x)1_{\mathcal M_{23}}(x+4).$$ The local upper-bound sieve gives $C(T)\ll T/(\log T)^{3/2}$, equivalent to the existing $5/2$ pair exponent.`,
-    notes: String.raw`The research target is a strict saving beyond this baseline, such as $C(T)\ll T/(\log T)^{3/2+\delta}$ for some $\delta>0$. The reviewed reduction shows this would improve $N_{\{1,5\}}(P)$ by any $\eta<\min(\delta,9/22)$; it does not prove such an estimate. The Frobenian fields are $\mathbb Q(\sqrt{-3}),\mathbb Q(\sqrt{-7}),\mathbb Q(\sqrt{-23})$. Chebotarev gives each individual splitting density, not this shifted prime correlation. A positive-singular-series model heuristically predicts the baseline order, so an extra saving is not predicted by that model. See the reviewed reduction and bounded literature audit.`,
+    notes: String.raw`The research target is a strict saving beyond this baseline, such as $C(T)\ll T/(\log T)^{3/2+\delta}$ for some $\delta>0$. The reviewed reduction shows this would improve $N_{\{1,5\}}(P)$ by any $\eta<\min(\delta,9/22)$; it does not prove such an estimate. The Frobenian fields are $\mathbb Q(\sqrt{-3}),\mathbb Q(\sqrt{-7}),\mathbb Q(\sqrt{-23})$. Chebotarev gives each individual splitting density, not this shifted prime correlation. The singular-series model (heuristic) predicts $C(T)\approx0.69647\,T/(\log T)^{3/2}$, exactly the baseline order, so it predicts no extra saving. An asymptotic for $C(T)$ is equivalent to sharpness of the pair exponent (node “Pair sharpness ⇔ hypothesis FHL(Λ)”). See the reviewed reduction and bounded literature audit.`,
     source: [THIS, ['review_prime_weighted_reduction.md', '../review/review_prime_weighted_reduction.md'], ['review_prime_weighted_literature.md', '../review/review_prime_weighted_literature.md']],
     section: 'prime-weighted-correlation-behind-the-pair-bound' },
   { id: 'cover', label: 'Finite shift-cover search (computed)', status: 'computed', pos: [4, -31, 1],
@@ -421,13 +426,69 @@ const NODES = [
   { id: 'dahan', label: 'Dahan 2026 preprints', status: 'known', pos: [-10, -21, -3],
     stmt: String.raw`Dahan 2026a: fixed-shift criterion, quadratic-residue and subgroup obstructions, the residual-prime count $\ll N(\log N)^{-3/2}$ (Prop 4.14), and Thm 4.3: each independent witness condition adds $1/2$ to the sieve dimension. Dahan 2026b: Theorem 2.9 (our Theorem 1), and an exceptional-set bound $E(N)\ll N\exp(-c(\log N)^{5/7}/(\log\log N)^{2/7})$.`,
     notes: String.raw`Not peer reviewed. Thm 4.3's mechanism is the general form of our Theorem 4. His Thm 4.15 counts primes $\equiv1\pmod{24}$ failing shift 1 by Lemma 2, not intersected with the residual primes. Summary from literature_connections.md.`,
-    source: [DAHAN_A, DAHAN_B, ['literature_connections.md', LIT]],
+    source: [DAHAN_A, DAHAN_B, ['literature_connections.md (local only: extra_info/ is not in git)', LIT]],
     section: 'density-upper-bounds-from-the-sieve' },
   { id: 'tryb', label: 'Trybushnyi: exponent 3/4', status: 'known', pos: [-19, -20, -2],
     stmt: String.raw`$E_K(N)\le N\exp\bigl(-c((\log N)^3/K)^{1/4}\bigr)$ uniformly for $4\le K\le(\log N)^3/B$, with explicit constants and a Lean 4 formalization: the “exponent $3/4$” for the exceptional sets of $K/n=1/x+1/y+1/z$.`,
     notes: String.raw`Preprint, <b>unrefereed</b>. It bounds the <b>exceptional set</b> (the $n$ with no representation at all), which is far smaller than our shift-failure sets; it neither implies nor contains Theorem 4.`,
     source: [['D. Trybushnyi, arXiv:2611.14167 (v2 Dec 2026), not peer reviewed', 'https://arxiv.org/abs/2611.14167']],
     section: 'references' },
+  // ---------------- sharpness sprint (2026-12-13): is the 5/2 pair exponent the truth? ----------------
+  // Two chains: sieve → 5/2 bound → C(T) → singular-series heuristic → Conjecture B;
+  // characters → rank → exponent → positive singular series → finite covers. Heuristic nodes prove nothing.
+  { id: 'thm7', label: 'Theorem 7 · no congruence obstruction', status: 'reviewed', pos: [8, -26, 0],
+    stmt: String.raw`Let $S$ be a finite set of shifts, $S_0=S\cup\{0\}$, and $L$ a finite set of odd primes containing every prime factor of $\prod_{t\in S_0}m_t$. Call $\ell$ forbidden at $t$ if $\ell\mid m_t$ or $(\ell/m_t)=-1$. If $p\equiv1\pmod{8\prod_{\ell\in L}\ell}$, then for every $t\in S_0$ no forbidden prime of $L\cup\{2\}$ divides $x_t=(p+m_t)/4$, and $(x_t/m_t)=1$. So no congruence condition on $p$, to any modulus, excludes simultaneous Jacobi failure at every shift of $S$. This is a statement about local conditions only: it does not show that any prime fails every shift of $S$.`,
+    notes: String.raw`<b>Proved here and reviewed</b> (review_sharpness_singular_series.md, 2026-12-13). The referee found the proof correct and asked for two fixes, both applied: the hypothesis is one joint congruence modulo $8\prod_{\ell\in L}\ell$, and the conclusion is stated as local only. Priority undetermined: it is the shift-by-shift form of the classical obstruction that polynomial identities cannot solve $4/n$ on square classes (Yamamoto 1965; Schinzel 2000; Elsholtz–Tao 2013, Proposition 1.6, which credits Schinzel and Yamamoto). Consequence: no argument that uses only congruence conditions on $p$ can show that a finite set of shifts covers every residual prime. It does not say that failures occur; that is a question about factorizations.`,
+    source: [THIS, ['review_sharpness_singular_series.md (referee report)', '../review/review_sharpness_singular_series.md'], ['claims_ledger.md', '../worklog/claims_ledger.md']],
+    section: 'lemma-4-and-theorem-7-no-congruence-obstruction' },
+  { id: 'charrank', label: 'Character rank and local zeros (computed)', status: 'computed', pos: [-4, -27, 2],
+    stmt: String.raw`Shifts can share a Jacobi character. Below $t=50$: $(\cdot/3)$ at $t=0,6,18,36$; $(\cdot/7)$ at $t=1,15,43$; $(\cdot/11)$ at $t=2,24$; $(\cdot/15)$ at $t=3,33$; $(\cdot/19)$ at $t=4,42$. Among $S\subseteq\{1,\dots,20\}$ with $|S|\le3$, 383 sets have character rank below $|S_0|$. For all 2,324 sets $S\subseteq\{1,\dots,24\}$ with $|S|\le3$ and all 6,801 choices of leading branches, no Jacobi branch has a zero local factor, and no set has all its leading branches zero.`,
+    notes: String.raw`Exact computation of local factors; no primes are counted here. It checks Theorem 7 and the positivity statement on these sets, and it finds the dependent sets, on which only the constant changes. Non-Jacobi branches can be locally dead: 16 of the 78 leading branches of single shifts $t\le50$ are.`,
+    source: [['erdos_shift_character_law.py', '../erdos/erdos_shift_character_law.py'], ['erdos_shift_character_law_1e8.json', '../data/erdos_shift_character_law_1e8.json']],
+    section: 'the-triple-and-arbitrary-s' },
+  { id: 'alphaS', label: 'Exponent 3/2 + |S|/2 for every S', status: 'reviewed', pos: [0, -28, 0],
+    stmt: String.raw`For every finite set $S$ of shifts, the local sieve dimension of simultaneous failure is $\kappa(S)=1+\tfrac12|S_0|=\tfrac32+\tfrac12|S|$, whatever the $\mathbb F_2$-rank $r$ of the Jacobi characters $(\cdot/m_t)$. Dependent characters change only the constant, by the factor $2^{|S_0|-r}$ in the conductor term.`,
+    notes: String.raw`<b>Proved here as a local statement, and reviewed</b> (review_sharpness_singular_series.md). It is the exponent of Theorem 6. Inside the model it rules out the guess $\alpha(S)=1+\tfrac12r(S)$: a dependent shift still costs a full $1/2$. Example: $m_6=27$ has Jacobi character $(\cdot/3)$, the residual character. Shift 6 still adds $1/2$ to the exponent, but its conductor condition is automatic, so its constant doubles. The doubling is exact only when no excluded class falls at a conductor prime; in general the lower bound doubles.`,
+    source: [THIS, ['review_sharpness_singular_series.md (referee report)', '../review/review_sharpness_singular_series.md']], section: 'the-singular-series' },
+  { id: 'sspos', label: 'Singular series: convergent and positive', status: 'reviewed', pos: [4, -31, 0],
+    stmt: String.raw`For each finite $S$ and choice of leading branches $\psi$, the singular series $\mathfrak S^\psi_S=\frac{\rho_{\mathcal C}}{\mu_{\mathcal C}}\prod_{\ell\notin\mathcal C}\frac{\rho_\ell}{\mu_\ell}$ converges absolutely. For the all-Jacobi branch, $\mathfrak S^J_S>0$ for every finite $S$, and the conductor factor satisfies $\rho_{\mathcal C}\ge2^{-r}\prod_{\ell\in\mathcal C}\bigl(1-\frac{1+e_\ell}{\ell}\bigr)$.`,
+    notes: String.raw`<b>Proved here and reviewed</b> (review_sharpness_singular_series.md; statements about an explicitly defined product). The referee asked for the prime $2$ to be treated in the positivity proof ($\rho_2=1/2$); that is done. A positive singular series is what lets the model predict failures; it does not prove that any exist. Values: $\mathfrak S_{1,5}=5.96413$, $\mathfrak S_{1,5,7}=9.19249$.`,
+    source: [THIS, ['erdos_singular_series.py', '../erdos/erdos_singular_series.py'], ['review_sharpness_singular_series.md (referee report)', '../review/review_sharpness_singular_series.md']], section: 'the-singular-series' },
+  { id: 'ssmodel', label: 'Singular-series model (heuristic)', status: 'heuristic', pos: [6, -35, 0],
+    stmt: String.raw`Model: for each finite $S$ and branch choice $\psi$, $N^\psi_S(X)\sim C^\psi_S\,X/(\log X)^{3/2+|S|/2}$ with $C^\psi_S=\tfrac14\mathfrak S^\psi_S\prod_{t\in S_0}c_{\psi_t}$, where $c_\psi$ is the Selberg–Delange constant of the integers whose prime factors $q$ all have $\psi(q)=1$. For the pair, $C_{1,5}=0.17412$; for the prime-weighted sum, $C(T)\approx0.69647\,T/(\log T)^{3/2}$.`,
+    notes: String.raw`<b>Heuristic.</b> The constants are derived before any comparison with the data, and nothing is fitted. A positive prediction does not prove that infinitely many failures exist. The comparison with the counts is the computed node “Model against counts to $10^8$”, and the Charts tab plots it.`,
+    source: [THIS, ['erdos_singular_series.py', '../erdos/erdos_singular_series.py'], ['claims_ledger.md', '../worklog/claims_ledger.md']],
+    section: 'the-pair-formula-constant-and-data' },
+  { id: 'ssdata', label: 'Model against counts to 10⁸ (computed)', status: 'computed', pos: [12, -37, 2],
+    stmt: String.raw`At $X=10^8$ the observed counts divided by the two-term Selberg–Delange predictions lie between $1.000$ and $1.088$ for 14 shift sets. These include the ten sets of the Theorem 6 table, used as an out-of-sample test. All 40 Theorem 6 counts of $L_S$ are reproduced exactly. For $R(X)$ the ratio is $0.98$–$1.00$ from $10^6$ to $10^8$.`,
+    notes: String.raw`Jacobi-branch correlation ratios match the model to within 1% for $\{1,2\}$, $\{1,3\}$, $\{2,3\}$ and $\{1,2,3\}$; the all-failure ratios of the Theorem 6 section differ from it by up to 4.3%; for $\{1,2,3,5\}$ the observed ratio is still rising ($2.89$ against $3.11$ predicted). A residue-class test of the pair survivors finds no empty or depleted admissible class modulo $5,\dots,31$. An excess at $\ell=17$ is unexplained and is to be rechecked at $10^9$. Agreement below $10^8$ is evidence for the model, not a proof.`,
+    source: [['erdos_singular_series_1e8.json', '../data/erdos_singular_series_1e8.json'], ['MANIFEST.json', '../data/MANIFEST.json']],
+    section: 'the-pair-formula-constant-and-data' },
+  { id: 'fhl', label: 'Pair sharpness ⇔ hypothesis FHL(Λ)', status: 'conditional', pos: [-2, -39, 0],
+    stmt: String.raw`Hypothesis FHL$_\Lambda(S,\psi)$, formulated here and not a published conjecture: $\sum_{a\le A}\Lambda(4a-3)\prod_{t\in S_0}1_{\mathcal M_{\psi_t}}(a+t)=(1+o(1))\,\mathfrak S^\psi_S\prod_tc_{\psi_t}\int_2^A(\log u)^{-|S_0|/2}\,du$. Proposition: FHL$_\Lambda(\{1,5\},J)$ holds if and only if $N_{\{1,5\}}(X)\sim0.17412\,X/(\log X)^{5/2}$.`,
+    notes: String.raw`<b>The asymptotic is conditional on FHL$_\Lambda$. The equivalence itself is proved and reviewed</b> (review_sharpness_singular_series.md). It uses the reviewed bound $N_B\ll X/(\log X)^{32/11-\epsilon}$ for the exponent branch. For $\{1,5\}$ the hypothesis is the asymptotic for $C(T)$, a prime-weighted correlation of three multiplicative indicators; Hughes (Remark 43) says three or more correlated factors are out of reach of current methods. No standard named conjecture (Bateman–Horn, Schinzel H, Elliott–Halberstam, Elliott, Chowla) is known to imply it.`,
+    source: [THIS, ['review_sharpness_singular_series.md (referee report)', '../review/review_sharpness_singular_series.md'], ['review_sharpness_literature.md', '../review/review_sharpness_literature.md']],
+    section: 'conditional-asymptotic-and-what-is-missing' },
+  { id: 'hughes', label: 'Hughes 2026: Chowla at shifted primes', status: 'known', pos: [-10, -33, -3],
+    stmt: String.raw`Hughes, “Two-point Chowla and multiplicative functions at shifted primes” (arXiv:2612.15815): asymptotics for $\sum\Lambda(n)f(an+\nu)$, one multiplicative function at one affine shift of the prime, including sparse $f$ (Theorem 7). Remark 43: “three or more correlated factors remain out of reach, because after Cauchy’s inequality a further factor depends on $a$.”`,
+    notes: String.raw`Preprint, <b>unrefereed</b>; its determinant-method sources are unrefereed too. They are Lü–Wang–Wu (arXiv:2610.20242) and, behind its construction, a machine-generated manuscript in the openai/math collection. Hughes proves every step he uses, and his Lean proof of Theorem 7 assumes neither source (review_openai_math_collection.md). The prime weight counts as one factor, so even $N_{\{1\}}$ among residual primes (a prime and two conditions) is beyond Theorem 7; only $R(X)$ fits. Read from the PDF; see review_sharpness_literature.md, section 1.`,
+    source: [['Hughes, arXiv:2612.15815 (v1 2026), not peer reviewed', 'https://arxiv.org/abs/2612.15815'], ['review_sharpness_literature.md', '../review/review_sharpness_literature.md'], ['review_openai_math_collection.md (where the method comes from)', '../review/review_openai_math_collection.md'], ['review_hughes_lean_theorem7.md (Lean statement against the printed one)', '../review/review_hughes_lean_theorem7.md']],
+    section: 'conditional-asymptotic-and-what-is-missing' },
+  { id: 'rasym', label: 'R(X) asymptotic (conditional)', status: 'conditional', pos: [-12, -37, 0],
+    stmt: String.raw`$R(X)\sim c_R\,X/(\log X)^{3/2}$ with $c_R\approx0.20749$, where $R(X)$ counts residual primes up to $X$.`,
+    notes: String.raw`<b>Conditional</b> on Hughes 2026, Theorem 7 (unrefereed), and on an analogue of his Lemma 18 that is sketched but not written out. Hughes’s Lean statement of Theorem 7 matches the printed one, and our use is an instance of it; the kernel check is his record, not reproduced here (review_hughes_lean_theorem7.md). The same constant is the $S=\varnothing$ case of the singular-series model. Observed over predicted: $0.98$–$1.00$ from $10^6$ to $10^8$. A lower bound of the right order appears to follow from Iwaniec 1972 (refereed); that awaits a check of his constant against his own tables.`,
+    source: [THIS, ['review_sharpness_literature.md', '../review/review_sharpness_literature.md'], ['review_hughes_lean_theorem7.md (Lean statement against the printed one)', '../review/review_hughes_lean_theorem7.md']],
+    section: 'conditional-asymptotic-and-what-is-missing' },
+  { id: 'conjB', label: 'Conjecture B · the exponent is sharp (heuristic)', status: 'heuristic', pos: [6, -41, 0],
+    stmt: String.raw`For every finite set $S$ of shifts, $N_S(X)\sim C_S\,X/(\log X)^{3/2+|S|/2}$ with $C_S=\sum_\psi C^\psi_S\ge C^J_S>0$, summed over the leading branches. For $S=\{1,5\}$ this says $N_{\{1,5\}}(X)\sim0.17412\,X/(\log X)^{5/2}$: the $5/2$ exponent of Theorem 6 would be the true scale.`,
+    notes: String.raw`<b>Heuristic; not proved.</b> It refines Conjecture A. It does not show that any set of residual primes is infinite: no result found gives $N_{\{1,5\}}(X)\gg X/(\log X)^A$ for any $A$. For the pair, the asymptotic is equivalent to the hypothesis FHL$_\Lambda$.`,
+    source: [THIS, ['claims_ledger.md', '../worklog/claims_ledger.md']],
+    section: 'the-triple-and-arbitrary-s' },
+  { id: 'lower15', label: 'Lower bound for {1,5} failures (open)', status: 'open', pos: [0, -45, 0],
+    stmt: String.raw`Is $N_{\{1,5\}}(X)\gg X/(\log X)^{A}$ for some $A$? Even the infinitude of residual primes at which shifts 1 and 5 both fail is open.`,
+    notes: String.raw`This is the missing half of the sharpness question. Theorem 6 gives the upper bound $X/(\log X)^{5/2}$, and Conjecture B predicts that it is the truth. A bounded literature search found no lower bound. Iwaniec’s half-dimensional lower sieve handles $S=\varnothing$. Three simultaneous half-dimensional supports have sieve dimension $3/2$ and would need a level of distribution beyond $X$; parity blocks the remaining configurations.`,
+    source: [THIS, ['review_sharpness_literature.md', '../review/review_sharpness_literature.md']],
+    section: 'conditional-asymptotic-and-what-is-missing' },
 ];
 
 const PROOF_DETAILS = {
@@ -454,9 +515,12 @@ const PROOF_DETAILS = {
   cor: 'Outside Mordell’s six residue classes, p is a quadratic nonresidue modulo 5 or modulo 7. The shift-3 criterion handles the former and the shift-1 criterion handles the latter.',
   cor2: 'Combine the previous corollary with Theorem 3: being outside the Mordell classes is ruled out when the minimal shift exceeds 3, while the shift-2 criterion excludes p ≡ 7,10 (mod 11); residual primes also cannot be 8 (mod 11).',
   thm4: 'Apply the upper-bound sieve to the quadratic-character restrictions from the shift criteria. The residual condition contributes sieve dimension 3/2; each additional independent character restriction contributes 1/2. The exact sieve hypotheses and effective-constant statements are written in this section.',
-  thm6: 'For each simultaneous-failure case, sieve primes avoiding the forbidden residues 0, -3, and -m_s. A character-obstruction failure adds one half to the sieve dimension. For safe-prime shifts, isolate the fewer than r_s exceptional prime divisors, sum over their products, and absorb the resulting log-log factor using the extra dimension. The independent review checked these sieve hypotheses and exceptional cases; the full proof is in the linked section.',
+  thm6: 'For each simultaneous-failure case (shifts s ≥ 1), sieve primes avoiding the forbidden residues 0, -3, and -m_s. A character-obstruction failure adds one half to the sieve dimension. For safe-prime shifts, isolate the fewer than r_s exceptional prime divisors, sum over their products, and absorb the resulting log-log factor using the extra dimension. The written review (review_theorem6.md) checked these sieve hypotheses and exceptional cases; the full proof is in the linked section.',
   primecorr: 'The local sieve already counts the prime form and the three half-density factor restrictions, producing dimension 5/2 (or weighted exponent 3/2). Its reviewed reduction identifies the precise additional prime-weighted correlation estimate that would be needed for a strict gain. No known theorem in the bounded search supplies that estimate; the positive-main-term heuristic instead predicts the baseline order.',
   cor3: 'Conditional deduction: FHRSS Proposition 3.8 gives R(X) ≫ X/(log X)^(3/2); Theorem 4.1 gives the matching upper bound. Dividing the reviewed bounds for N_{ {1} } and N_{ {1,3} } by R(X) gives the two stated failure proportions. The conditional deduction and its application are reviewed; the external proposition\'s analytic proof has not been independently reconstructed.',
+  thm7: 'Take p ≡ 1 modulo 8 times the product of the primes in L. If ℓ does not divide m_t and is forbidden, then (−m_t/ℓ) = −1 by Lemma 4(1), so p ≢ −m_t (mod ℓ), and ℓ does not divide x_t by Lemma 4(2). If ℓ divides m_t, then x_t ≡ p/4 (mod ℓ) is a unit by Lemma 4(3). At ℓ = 2: a is odd, and 2 is forbidden only for even t by Lemma 4(4), so x_t = a + t is odd. Finally (x_t/m_t) is the product of (p/ℓ) over the prime factors ℓ of m_t, counted with multiplicity, and each of these is 1.',
+  alphaS: 'For ℓ outside a finite set, the excluded classes have local density ℓ(1 − ρ_ℓ) = 1 + f_ℓ, where f_ℓ counts the shifts at which ℓ is forbidden. By Dirichlet, each nontrivial character ψ_t is −1 on half the primes whether or not the characters are independent, so f_ℓ averages |S_0|/2 and the sieve dimension is 1 + |S_0|/2 = 3/2 + |S|/2. Dependencies among the characters change only the conductor factor: its lower bound gains the factor 2^(|S_0| − r), with equality when no excluded class falls at a conductor prime.',
+  sspos: 'For ℓ larger than every m_t the excluded roots 3/4 and −t are distinct, so ρ_ℓ/μ_ℓ = 1 − binom(1 + f_ℓ, 2)/ℓ² + O(ℓ⁻³) and the Euler product converges absolutely. For the all-Jacobi branch every factor is positive: at ℓ = 2 half the classes remain, since a is odd and 2 is forbidden only at even t; at odd ℓ outside the conductor block at least (ℓ − 1)/2 classes remain, and the conductor block has ρ_C ≥ 1/∏ℓ by Theorem 7. Expanding the product of the indicators 1[ψ_t = 1] into characters gives the rank law ρ_C ≥ 2^(−r) ∏(1 − (1 + e_ℓ)/ℓ).',
 };
 const LOCAL_PROOF_STATUSES = new Set(['reviewed', 'unreviewed', 'rederived']);
 const missingProofDetails = NODES.filter((n) => LOCAL_PROOF_STATUSES.has(n.status) && !PROOF_DETAILS[n.id]);
@@ -471,6 +535,7 @@ const EDGE_TYPES = {
   checks:   { label: 'checks (finite computation / data)', dash: [0.06, 0.2], color: '#3a3a3a' },
   relates:  { label: 'consistent with / context for', dash: [0.5, 0.15, 0.08, 0.15], color: '#7a7a7a' },
   claims:   { label: 'claims (unverified)',           dash: [0.06, 0.2], color: '#9a9a9a' },
+  predicts: { label: 'predicts (heuristic; not a proof)', dash: [0.14, 0.12], color: '#7b4fc9' },
 };
 
 const EDGES = [
@@ -560,6 +625,37 @@ const EDGES = [
   ['tryb', 'thm4', 'relates', 'bounds the exceptional set, not shift failures'],
   ['verify', 'conj', 'checks', 'all n ≤ 10¹⁸ only'],
   ['claim', 'conj', 'claims', 'covering step asserted, not proved'],
+  // sharpness sprint: characters → rank → exponent → positivity → finite covers
+  ['thm7', 'lem2', 'uses', 'the Jacobi branch at every shift'],
+  ['charrank', 'lem2', 'uses', 'the Jacobi character of each shift'],
+  ['charrank', 'thm7', 'checks', 'no Jacobi branch has a zero local factor'],
+  ['charrank', 'sspos', 'checks', 'no set has all leading branches zero'],
+  ['alphaS', 'charrank', 'uses', 'the rank changes the constant only'],
+  ['alphaS', 'thm6', 'relates', 'the same exponent as the sieve bound'],
+  ['sspos', 'thm7', 'uses', 'the conductor factor is positive'],
+  ['sspos', 'alphaS', 'uses', 'local dimension 3/2 + |S|/2'],
+  // sieve → 5/2 bound → C(T) → singular-series heuristic → Conjecture B
+  ['ssmodel', 'sspos', 'uses', 'the constant C_S'],
+  ['ssmodel', 'thm6', 'uses', 'the same exponent, plus a constant'],
+  ['ssmodel', 'primecorr', 'relates', 'predicts C(T) of the baseline order: no saving'],
+  ['ssmodel', 'conjB', 'predicts', 'every finite S, with C_S > 0'],
+  ['ssdata', 'ssmodel', 'checks', 'within 9% at 10⁸ for 14 sets'],
+  ['ssdata', 'thm6', 'checks', 'reproduces all 40 counts of L_S'],
+  ['ssdata', 'rasym', 'checks', '0.98–1.00 from 10⁶ to 10⁸'],
+  ['fhl', 'sspos', 'uses', 'the constant in the hypothesis'],
+  ['fhl', 'thm6', 'uses', 'exponent branch is lower order (32/11)'],
+  ['fhl', 'conjB', 'implies', 'the {1,5} case, and conversely'],
+  ['fhl', 'primecorr', 'relates', 'the same prime-weighted sum'],
+  ['hughes', 'fhl', 'relates', 'Remark 43: three correlated factors are out of reach'],
+  ['rasym', 'hughes', 'uses', 'Theorem 7: one shifted condition'],
+  ['rasym', 'thm4', 'relates', 'matches the upper bound of item 1'],
+  ['rasym', 'cor3', 'relates', 'a stronger, conditional form of its lower bound'],
+  ['ssmodel', 'rasym', 'relates', 'S = ∅: the same constant 0.20749'],
+  ['conjB', 'lower15', 'predicts', 'would give the lower bound (not a proof)'],
+  ['lower15', 'thm6', 'relates', 'the matching upper bound'],
+  ['conjB', 'unb', 'predicts', 'no finite set of shifts covers'],
+  ['unb', 'thm7', 'uses', 'no congruence obstruction to failure'],
+  ['cover', 'unb', 'checks', 'no tested set of at most 4 shifts covers below 10⁸'],
 ];
 
 /* Filters for view 2 (residual-prime scatter). f = flags (1 Thm1 cond, 2 Thm2 cond, 4 shift 3 ok, 8 Mordell). */
@@ -726,18 +822,18 @@ const nodeById = Object.fromEntries(NODES.map((n) => [n.id, n]));
 const selected = { map: null };
 
 /* Family-tree grid layout, computed from EDGES (node `pos` is only the initial left-to-right order).
-   Parent above child: 'reduces' and 'implies' run from → to; 'uses' runs from the ingredient (to) down to the
-   result that uses it (from). 'checks', 'relates' and 'claims' are drawn but do not set the hierarchy.
+   Parent above child: 'reduces', 'implies' and 'predicts' run from → to; 'uses' runs from the ingredient (to) down to
+   the result that uses it (from). 'checks', 'relates' and 'claims' are drawn but do not set the hierarchy.
    Each node gets an integer row (generation) and column on a grid; rows are ordered by parent barycentres. */
 const GRID_DX = 6.2, GRID_DY = 5.2;
-const HIER = { reduces: 'down', implies: 'down', uses: 'up' };
+const HIER = { reduces: 'down', implies: 'down', uses: 'up', predicts: 'down' };
 const GRID = computeGrid();
 function computeGrid() {
   const ids = NODES.map((n) => n.id);
   const par = Object.fromEntries(ids.map((i) => [i, new Set()]));
   const kid = Object.fromEntries(ids.map((i) => [i, new Set()]));
   const reaches = (a, b) => { const st = [a], seen = new Set(st); while (st.length) { const x = st.pop(); if (x === b) return true; for (const c of kid[x]) if (!seen.has(c)) { seen.add(c); st.push(c); } } return false; };
-  for (const kind of ['reduces', 'uses', 'implies']) for (const [f, t, ty] of EDGES) {
+  for (const kind of ['reduces', 'uses', 'implies', 'predicts']) for (const [f, t, ty] of EDGES) {
     if (ty !== kind || !par[f] || !par[t]) continue;
     const [pa, ch] = HIER[ty] === 'down' ? [f, t] : [t, f];
     if (pa === ch || kid[pa].has(ch) || reaches(ch, pa)) continue;   // keep the tree acyclic
@@ -961,7 +1057,7 @@ function renderMapOverview() {
       items.map((n) => `<li data-label="${esc((n.label + ' ' + STATUS[n.status].label).toLowerCase())}"><button class="linklike" data-node="${n.id}">${esc(n.label)}</button></li>`).join('') + '</ul></section>';
   }).join('');
   panel.innerHTML = `<h2>Proof map</h2>
-    <p>The spine runs top to bottom: the conjecture for all <i>n</i> reduces to primes; primes <i>p</i> ≡ 3 (mod 4) are classical; for <i>p</i> ≡ 1 (mod 4) an exact construction settles everything except the <b>residual primes</b>; for those we shift the first denominator to <i>x</i> = (<i>p</i>+3)/4 + <i>s</i>. Theorems 1–3 give exact criteria for shifts 1, 2 and 3. For arbitrary shifts, the reviewed quotient obstruction gives an exact criterion and the Kneser test gives a sufficient one. The reviewed shift-1/5 proposition gives necessary structure but proves no incompatibility. A reviewed exact quotient test now describes E{1,5,7}; it does not compress the survivors into arithmetic families. A separate local theorem proves shift 7 succeeds on one congruence-defined family. The finite pair-to-triple profiles and shift-cover scan remain computation only. A separately reviewed Chebotarev construction gives infinitely many factorization-level obstruction moduli, not residual-prime examples. Theorem 6 gives a reviewed joint-failure bound; a new open node records the prime-weighted correlation required for a stronger pair exponent. Corollary 3 remains conditional on an unrefereed cited result, with its application reviewed.</p>
+    <p>The spine runs top to bottom: the conjecture for all <i>n</i> reduces to primes; primes <i>p</i> ≡ 3 (mod 4) are classical; for <i>p</i> ≡ 1 (mod 4) an exact construction settles everything except the <b>residual primes</b>; for those we shift the first denominator to <i>x</i> = (<i>p</i>+3)/4 + <i>s</i>. Theorems 1–3 give exact criteria for shifts 1, 2 and 3. For arbitrary shifts, the reviewed quotient obstruction gives an exact criterion and the Kneser test gives a sufficient one. The reviewed shift-1/5 proposition gives necessary structure but proves no incompatibility. A reviewed exact quotient test now describes E{1,5,7}; it does not compress the survivors into arithmetic families. A separate local theorem proves shift 7 succeeds on one congruence-defined family. The finite pair-to-triple profiles and shift-cover scan remain computation only. A separately reviewed Chebotarev construction gives infinitely many factorization-level obstruction moduli, not residual-prime examples. Theorem 6 gives a reviewed joint-failure bound; a new open node records the prime-weighted correlation required for a stronger pair exponent. Corollary 3 remains conditional on an unrefereed cited result, with its application reviewed. The bottom rows ask whether the 5/2 pair exponent is the truth. Theorem 7 and the positivity of the singular series are proved and reviewed. The model built on them and Conjecture B are <b>heuristic</b> (purple; “predicts” arrows). Proving the pair asymptotic is equivalent to a correlation hypothesis no current method reaches, and the lower bound is open.</p>
     <p class="muted">Nothing here proves the conjecture: the residual primes remain open, and “almost all” is not “all”. Search or select a statement to see its status, proof sketch, and location in the notes.</p>
     ${glossaryHtml()}
     <label for="node-search"><b>Find a statement</b></label><input id="node-search" type="search" placeholder="Search theorem, shift, or status">
@@ -984,6 +1080,9 @@ function renderMapOverview() {
 function renderPanel() {
   if (active === 'map') {
     if (selected.map) renderNodePanel(nodeById[selected.map]); else renderMapOverview();
+  } else if (active === 'charts') {
+    panel.innerHTML = window.ESCharts ? window.ESCharts.panelHtml()
+      : '<h2>Charts</h2><p>charts.js did not load. Keep charts.js and charts_data.js next to index.html.</p>';
   } else renderScatterPanel();
 }
 
@@ -1255,11 +1354,22 @@ function switchTab(key) {
   active = key;
   document.getElementById('tab-map').setAttribute('aria-selected', key === 'map');
   document.getElementById('tab-scatter').setAttribute('aria-selected', key === 'scatter');
+  document.getElementById('tab-charts').setAttribute('aria-selected', key === 'charts');
   document.getElementById('overlay-map').style.display = key === 'map' ? '' : 'none';
   document.getElementById('overlay-scatter').style.display = key === 'scatter' ? '' : 'none';
   document.getElementById('legend-map').style.display = key === 'map' ? '' : 'none';
   document.getElementById('legend-scatter').style.display = key === 'scatter' ? '' : 'none';
   document.getElementById('toggle-labels').style.display = key === 'map' ? '' : 'none';
+  // The charts are plain SVG: hide the 3D canvas and its controls (the render loop idles: there is no views.charts).
+  const charts = document.getElementById('charts');
+  charts.style.display = key === 'charts' ? '' : 'none';
+  document.querySelector('#stage .toolbar').style.display = key === 'charts' ? 'none' : '';
+  document.getElementById('fail').style.visibility = key === 'charts' ? 'hidden' : '';
+  if (renderer) renderer.domElement.style.display = key === 'charts' ? 'none' : '';
+  if (key === 'charts') {
+    if (window.ESCharts) window.ESCharts.render(charts);
+    else charts.textContent = 'charts.js did not load. Keep charts.js and charts_data.js next to index.html.';
+  }
   for (const [k, v] of Object.entries(views)) v.controls.enabled = k === key;
   tooltip.style.display = 'none';
   renderPanel();
@@ -1267,6 +1377,7 @@ function switchTab(key) {
 
 document.getElementById('tab-map').onclick = () => switchTab('map');
 document.getElementById('tab-scatter').onclick = () => switchTab('scatter');
+document.getElementById('tab-charts').onclick = () => switchTab('charts');
 document.getElementById('reset').onclick = () => {
   const v = views[active]; if (!v) return;
   v.camera.position.set(...v.home.pos); v.controls.target.set(...v.home.target); v.controls.update();
@@ -1315,12 +1426,13 @@ if (renderer) {
   animate();
 }
 renderPanel();
-// Deep links: index.html#scatter, #scatter=s4plus (a FILTERS key), #node=s1 (a NODES id).
+// Deep links: index.html#scatter, #scatter=s4plus (a FILTERS key), #node=s1 (a NODES id), #charts.
 function applyHash() {
   const h = decodeURIComponent(location.hash.slice(1));
   if (h.startsWith('scatter')) { switchTab('scatter'); const k = h.split('=')[1]; if (k && FILTERS[k]) setFilter(k); }
   else if (h.startsWith('node=') && nodeById[h.slice(5)]) { switchTab('map'); selectNode(h.slice(5)); }
   else if (h === 'map') switchTab('map');
+  else if (h === 'charts') switchTab('charts');
 }
 applyHash();
 window.addEventListener('hashchange', applyHash);

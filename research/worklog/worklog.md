@@ -329,3 +329,122 @@ This entry records work done before Entries 17–26 that was never logged when i
   - "The three highest rates are at class-number-one moduli": 43 is fifth.
   - A status row written ahead of its computation.
 - **Updated.** erdos_straus.md (new section, Theorem 6 fixes, the $C_{\{1,3\}}$ remark, next questions 9–11, references), claims_ledger.md, status.md, README.md (new rows; the 3D page is offline now, not CDN), requirements.txt (mpmath pinned), make_manifest.py, MANIFEST.json.
+
+### Entry 29 — 2026-12-13 — Charts tab, sprint nodes in the proof map, openai/math check
+
+- **Charts tab.** Added a third tab, `index.html#charts`. It shows six plain-SVG charts, drawn from saved outputs only:
+  - residual-prime counts against the model;
+  - minimal shifts;
+  - minimal shift by residue class;
+  - joint failures scaled by the Theorem 6 bound;
+  - observed ÷ predicted for the singular-series model;
+  - the next-shift ranking after $\{1,5\}$.
+
+  [make_charts_data.py](../visualization/make_charts_data.py) writes `charts_data.js` and records a sha256 prefix for each input; a rerun is byte-identical. [charts.js](../visualization/charts.js) draws the charts. Each chart is tagged COMPUTED or HEURISTIC and has a data table. The tab needs no WebGL.
+- **Captions checked against the data; five corrected before release.**
+  - No residual prime is $\equiv2\pmod5$, since 5 would divide $(p+3)/4$. Six of the 24 residue classes are therefore always empty; they are dropped, and the caption says why.
+  - A draft said that Theorem 2 forces $s\le3$ in one group. In fact every prime in that group has $s=1$, by Theorem 1 through $5\mid(p+7)/4$.
+  - "The best shift is never the best at any computable size" overstated the data. The caption now gives the figures: $t=40$ has 93% exact failures (the most for $t\le50$), and $t=7$ has the fewest.
+  - "Level from $10^6$" overstated it. The caption now says roughly level, with the largest set moving by up to 13%.
+  - "Within 9%" was checked against all five sets at $10^8$ (largest ratio $1.088$).
+- **Layout.** Fixed collisions of labels with axes and dots, and raw `^{3/2}` in titles. Fixed overflow of source paths and tables, and caption crowding at 400 px. The phone layout was checked by DevTools emulation: a `--window-size=400` screenshot is clipped by Chrome's minimum window width, which is not a page fault.
+- **Proof map, sharpness sprint.** Added 11 nodes from Entry 28: Theorem 7, the character rank, $\alpha(S)$, singular-series positivity, the model, the model-against-data check, FHL$_\Lambda$, Hughes 2026, the $R(X)$ asymptotic, Conjecture B and the open pair lower bound. Also added 29 edges and a "predicts (heuristic; not a proof)" arrow type. The map now has 53 nodes and 115 edges. The Theorem 6 node now links its written review and says that an earlier version of the map called it reviewed before any report existed.
+- **openai/math checked** ([review_openai_math_collection.md](../review/review_openai_math_collection.md); commit `0a7d702`). I read the catalogue and searched 8,332 `.tex` files; nothing was executed.
+  - No manuscript is about Erdős–Straus.
+  - Four families are adjacent: 025, 007, 011 and 003. None applies to our setting as stated.
+  - No priority entry changes.
+- **Provenance found.** Hughes's preprint, on which our conditional $R(X)$ asymptotic rests, cites four of these manuscripts, [23]–[26].
+  - His Theorem 7 uses the determinant method of Lü–Wang–Wu, "whose construction follows [25]"; [25] is family 011's Poisson–Dirichlet manuscript.
+  - He proves every step he needs, and his Lean proof of Theorem 7 assumes neither source. Its only hypotheses are Ford, Khale, Iwaniec–Kowalski (5.80) and Pollack.
+  - Recorded in the ledger's $R(X)$ row and change log, in status.md, in the $R(X)$ status row of [erdos_straus.md](../erdos_straus.md), in [review_sharpness_literature.md](../review/review_sharpness_literature.md), and in the Hughes node of the proof map. The status stays **Conditional**. The priority paragraph of erdos_straus.md now lists the collection among the sources searched.
+- **Draft error corrected.** My first draft of the openai/math note said that Hughes and the collection do not cite each other. I had searched only the collection for Hughes. Extracting Hughes's own bibliography showed the four citations. The note now records both directions and the correction.
+- **Review pending.** The referee agent was resumed when its usage limit reset. It is reviewing the sharpness section of Entry 28. It has written an independent program, `review/check_sharpness_singular_series_independent.py`, and a $10^8$ output, but no report yet. Until a report exists, Theorem 7, the singular-series statements and the FHL$_\Lambda$ proposition stay **unreviewed**.
+- **Checks.**
+  - `node --check` passes on both inline scripts and on `charts.js`.
+  - Static check of the map data: 53 nodes, 115 edges, no duplicate ids, no dangling edges, no missing proof sketch, no isolated node.
+  - Headless Chrome with all network traffic blocked loaded the page, `#scatter`, `#charts` and four node deep links (`sspos`, `hughes`, `conjB`, `thm6`), with no console errors.
+  - The Charts tab renders 6 charts, with no "A chart failed" message and no NaN.
+- **Updated.** erdos_straus.md (two sentences), visualization/index.html, visualization/charts.js, visualization/README.md, README.md, claims_ledger.md, review/review_sharpness_literature.md, status.md, CLAUDE.md (mistake 13), this log. New: review/review_openai_math_collection.md. Nothing committed.
+
+### Entry 30 — 2026-12-13 — Referee report on the sharpness section; fixes applied
+
+This entry supersedes the "Review pending" line of Entry 29.
+
+- **Report.** [review_sharpness_singular_series.md](../review/review_sharpness_singular_series.md), by the referee agent resumed in Entry 29. Scope: the section "Is the 5/2 exponent sharp?" as committed in 1997232. Its program, [check_sharpness_singular_series_independent.py](../review/check_sharpness_singular_series_independent.py), imports nothing from the repository; its output is `review/data/check_sharpness_singular_series_independent_1e8.json`.
+- **Verdicts.**
+  - Correct: Lemma 4; the singular-series derivation and constants; the pair and the triple; the FHL$_\Lambda$ equivalence, with $E_{\{1,5\}}=N_A\sqcup N_B$ exactly; the residue-class test.
+  - Correct with fixes: Theorem 7 (F1, F2), positivity (F4: the prime 2 was not treated), the rank law (F5), the zero search and ranking (F11, F12), the out-of-sample table (F10).
+  - No sentence implies that any failure set is infinite.
+  - Item 13, Iwaniec 1972, was not checked: the source returned HTTP 403. Corollary 3 keeps its FHRSS label.
+- **Checked against our own data before applying.**
+  - Over the 21 prime $m_t$, the Spearman correlation of $h(-m_t)$ with the exact rate is $-0.305$, with class numbers from a helper tested on known values. No variant gives the text's $-0.12$: leading counts give $-0.23$, $\varrho_t$ gives $-0.38$. The referee's side remark, $h/\sqrt{m_t}$ at $-0.64$, is confirmed ($-0.638$).
+  - The model differs from the all-failure ratios $1.137, 1.781, 1.040, 2.244$ by $3.8\%, 0.2\%, 2.8\%, 4.3\%$. It differs from the Jacobi-branch ratios by at most $0.99\%$.
+  - At $10^8$, the first table's six sets have obs./1st in $0.965$–$1.013$, obs./SD2 in $1.000$–$1.081$, and obs./pure up to $1.428$.
+  - $C(T)=5.9641331\times0.11677683=0.69647$.
+  - The five "conductor block" deaths in our JSON are at $t=8,23,29,38,50$. All have $t\equiv2\pmod3$, so $3\mid x_t$, and $\psi(3)=-1$.
+- **Applied** to [erdos_straus.md](../erdos_straus.md): F1–F13, F15 and F16, and the optional softening. F14 does not exist in the report. The labels now read:
+  - Lemma 4, Theorem 7, convergence and positivity, the local dimension, and the rank-law algebra: **PROVED — REVIEWED**;
+  - the FHL$_\Lambda$ equivalence: **PROVED — REVIEWED**; the asymptotic stays **CONDITIONAL**;
+  - the model, Conjecture B and the constants: still **HEURISTIC**.
+- **Records.** The same changes are in [claims_ledger.md](claims_ledger.md), with a change-log line, and in [status.md](status.md). In the proof map, `thm7`, `alphaS` and `sspos` are now reviewed, the `fhl` and `ssdata` notes are corrected, and $C(T)$ reads $0.69647$. Each reviewed node links the report.
+- **Reproduction.** Reran the referee's program in the pinned venv, with output to the scratch folder: it is identical to the saved JSON apart from the runtime (36.9 s against 37.2 s). Added its command to [make_manifest.py](../erdos/make_manifest.py) and regenerated [MANIFEST.json](../data/MANIFEST.json): 26 outputs, one new, no existing hash changed.
+- **My errors that the referee caught.** I wrote all of these in Entry 28:
+  - the statistic $-0.12$, which no saved output records and no variant reproduces;
+  - "within 1%" measured against the wrong ratios;
+  - "bracket the data within 8%" and "no saving is in question", both overstated;
+  - "positive proportion" used for a proportion that tends to 0.
+
+  Recorded as mistake 14 in [CLAUDE.md](../../CLAUDE.md).
+- **Checks.**
+  - `node --check` passes on both inline scripts.
+  - Static check of the map data: 53 nodes, 115 edges, all edge types declared, no isolated node, no missing proof sketch.
+  - Headless Chrome with all network traffic blocked loaded the page, `#charts`, and the nodes `thm7`, `sspos`, `alphaS`, `fhl` and `ssmodel`. There were no console errors and no KaTeX errors.
+- **Not checked by anyone yet:** Iwaniec 1972's own statement and tables; Hughes's Theorem 7 itself; the classification of the 1139 non-Jacobi shift-7 failures.
+- **Updated.** erdos_straus.md, claims_ledger.md, status.md, visualization/index.html, README.md, make_manifest.py, MANIFEST.json, CLAUDE.md, this log. Nothing committed.
+
+### Entry 31 — 2026-12-13 — Hughes's Lean statement of Theorem 7; links in the proof map repaired
+
+**Part 1: Hughes's Lean statement against the printed one.**
+- **Question.** Does the formal statement of Hughes's Theorem 7 say what the printed one says, and does it cover our use of it for $R(X)$?
+- **Sources.** Nothing was built or run.
+  - From github.com/scottdhughes/chowla-shifted-primes-lean, tag `v1.0.0` (commit `3bf815d9b2b0`): the statement and definition files, the audit script with its recorded output, and `docs/NANODA-REPLAY.md`.
+  - From the arXiv PDFs: Ford, arXiv:1910.08209, Theorem 1; Khale, arXiv:2210.06457v1, Theorem 1.1.
+- **Result.** Written up in [review_hughes_lean_theorem7.md](../review/review_hughes_lean_theorem7.md).
+  - `Weighted.WCramBody` matches the printed Theorem 7, in its Theorem 3 form, clause by clause. There is no difference of substance.
+  - Our use ($a=1$, $\nu=3$, $C=1$, $f=F$, $\delta=1/2$) is an instance of it.
+  - The recorded audit type has five literature hypotheses and Lean's three standard axioms. `FordZeta`, `FordHurwitz` and `KhaleZF` match their sources word for word. `SWIK` and `Pollack11` were not checked against theirs.
+- **Status unchanged: Conditional.** What remains:
+  - reproduce the kernel check. That needs `lake build`, which runs the repository's code, so it was not done without the user's go-ahead;
+  - write out our Lemma 18 analogue and have it reviewed;
+  - check `SWIK` and `Pollack11` against their sources, and Khale's published constants.
+- **Correction.** [review_openai_math_collection.md](../review/review_openai_math_collection.md) said "four published hypotheses"; the audit record lists five. Fixed, with a pointer to the new note.
+- **Records.** Updated:
+  - [claims_ledger.md](claims_ledger.md): the $R(X)$ row and a change-log line;
+  - the $R(X)$ rows of erdos_straus.md and status.md;
+  - README.md;
+  - the `rasym` and `hughes` nodes of the map.
+
+**Part 2: links in the proof map.** The user reported that some links in the node panels did not open.
+- **Found.**
+  - Ten link targets did not exist at the paths given:
+    - seven scripts missing the `erdos/` folder;
+    - two reports missing the `review/` folder;
+    - `literature_connections.md`, which is in the git-ignored `research/extra_info/`.
+  - Five section anchors named bold paragraph titles. GitHub gives anchors only to headings.
+  - Three sources were shown as plain text.
+- **Fixed.**
+  - The paths are corrected.
+  - The anchors now name the enclosing headings: "A general law for several shifts" for `pair15`, `triple157`, `shift7local` and `tripledata`, and "A Kneser criterion for arbitrary shifts" for `infmod`.
+  - "This project (erdos_straus.md)" and two other plain-text project sources now link to erdos_straus.md. Mordell's 1969 book stays plain text: it has no URL to link to.
+  - Links into `extra_info/` are labelled "local only".
+- **New.** [check_links.py](../visualization/check_links.py), standard library only.
+  - It checks every relative target, and every anchor against GitHub's heading slugs. `--online` also requests the external URLs.
+  - It passes on the page. On a copy with one broken path and one bold-title anchor planted, it reports both and exits with status 1.
+- **Checks.**
+  - `node --check` passes on both inline scripts and on `charts.js`.
+  - Headless Chrome, with the network blocked, opened every node panel through its deep link. A script in the session's scratch folder, not kept, collected each panel's links: 222 links, none broken, and no console errors.
+  - Chrome displays local `.md`, `.py` and `.json` files and folders. A missing path gives `net::ERR_FILE_NOT_FOUND`.
+  - `check_links.py --online`: all 16 external URLs return HTTP 200. Each page's title matches its label; for OEIS the sequence names were checked.
+- **Not fixed (a limitation).** Opened from disk, a Markdown link shows the raw file from the top. A section anchor scrolls only where the file is rendered, as on GitHub. A text-fragment link did not scroll in a test either.
+- Recorded as mistake 15 in [CLAUDE.md](../../CLAUDE.md). The page rule there now includes the link check.
+- **Updated.** visualization/index.html, visualization/README.md, README.md, CLAUDE.md, claims_ledger.md, erdos_straus.md, status.md, review/review_openai_math_collection.md, this log. New: review/review_hughes_lean_theorem7.md, visualization/check_links.py. Nothing committed.

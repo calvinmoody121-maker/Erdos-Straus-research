@@ -83,11 +83,11 @@ Notation: $R(X)$ counts residual primes $p\le X$, and $N_S(X)$ counts those for 
 | 23 | **$E_{\{1,5,7\}}$ profiles**: exact quotient transitions from pair failures to triple failures | Computation only | Computed only | 2,353 to 807 below $10^7$; 16,558 to 5,483 below $10^8$ |
 | 24 | **Prime-weighted reduction (PW)**: a $C(T)\ll T/(\log T)^{3/2+\delta}$ estimate yields a pair exponent $5/2+\eta$ for $0<\eta<\min(\delta,9/22)$ | Undetermined | Proved here (conditional implication) · **Reviewed** ([review_prime_weighted_reduction.md](../review/review_prime_weighted_reduction.md)) | No new computation required |
 | 25 | **Prime-weighted triple-support correlation** $C(T)$: strict improvement beyond the baseline $T/(\log T)^{3/2}$ | Undetermined | **Open**; local sieve gives only baseline | No scan rerun |
-| 26 | **Theorem 7**: no congruence obstruction to simultaneous Jacobi failure, for any finite set of shifts (with Lemma 4, reciprocity bookkeeping) | Undetermined (shift-by-shift form of the Mordell/Yamamoto/Schinzel obstruction) | Proved · **Unreviewed** (review requested) | 2324 sets, 6801 branch choices: no Jacobi-branch zero |
-| 27 | **Singular series** $\mathfrak S^\psi_S$: convergent, positive on the Jacobi branch, local dimension $\tfrac32+\tfrac{\lvert S\rvert}2$ whatever the character rank | Undetermined | Proved · **Unreviewed** | $\mathfrak S_{1,5}=5.96413$ (two independent codes) |
+| 26 | **Theorem 7**: no congruence obstruction to simultaneous Jacobi failure, for any finite set of shifts (with Lemma 4, reciprocity bookkeeping) | Undetermined (shift-by-shift form of the Yamamoto/Schinzel square-class obstruction) | Proved · **Reviewed** ([review_sharpness_singular_series.md](../review/review_sharpness_singular_series.md)) | 2324 sets, 6801 branch choices: no Jacobi-branch zero |
+| 27 | **Singular series** $\mathfrak S^\psi_S$: convergent, positive on the Jacobi branch, local dimension $\tfrac32+\tfrac{\lvert S\rvert}2$ whatever the character rank | Undetermined | Proved · **Reviewed** (same report) | $\mathfrak S_{1,5}=5.96413$ (three independent codes) |
 | 28 | **Conjecture B** (refines A): $N_S(X)\sim C_SX/(\log X)^{3/2+\lvert S\rvert/2}$, $C_S=\sum_\psi C^\psi_S>0$; $C_{1,5}=0.17412$ | — | **Heuristic** (constants derived before comparison) | obs./SD2 $1.00$–$1.09$ at $10^8$ for 14 sets, including the 10 Theorem 6 sets as an out-of-sample test; predicted correlation $1.785$ against observed $1.781$ for $\{1,3\}$ |
-| 29 | Pair sharpness ⇔ Hypothesis FHL$_\Lambda$ (three-shift prime-weighted Frobenian correlation; Hughes Remark 43 obstruction) | Undetermined | **Conditional** · Unreviewed | — |
-| 30 | $R(X)\sim c_RX/(\log X)^{3/2}$, $c_R\approx0.20749$ | via Hughes 2026 Thm 7 (unrefereed) | **Conditional** | obs./SD2 $0.98$–$1.00$ |
+| 29 | Pair sharpness ⇔ Hypothesis FHL$_\Lambda$ (three-shift prime-weighted Frobenian correlation; Hughes Remark 43 obstruction) | Undetermined | **Conditional**; the equivalence itself is proved and **Reviewed** (same report) | — |
+| 30 | $R(X)\sim c_RX/(\log X)^{3/2}$, $c_R\approx0.20749$ | via Hughes 2026 Thm 7 (unrefereed). His method follows Lü–Wang–Wu and an openai/math manuscript; he reproves the steps and assumes neither ([review_openai_math_collection.md](../review/review_openai_math_collection.md)). His Lean statement of Thm 7 matches the printed one ([review_hughes_lean_theorem7.md](../review/review_hughes_lean_theorem7.md)) | **Conditional** | obs./SD2 $0.98$–$1.00$ |
 | 31 | Any lower bound $N_{\{1,5\}}(X)\gg X/(\log X)^A$ | — | **Open** (no result in a bounded literature search) | — |
 
 **Results not found in our literature search** (the search is documented in the ledger; not finding a source does not prove novelty):
@@ -97,7 +97,7 @@ Notation: $R(X)$ counts residual primes $p\le X$, and $N_S(X)$ counts those for 
 - Theorem 5 (safe-prime shifts): reviewed.
 - Theorem 4.2–4.3: reviewed. These are a routine use of a standard sieve.
 - Theorem 6(b) (several tame shifts at once): **reviewed**; the exponent remains an upper bound, not a sharp asymptotic.
-- Theorem 7 (no congruence obstruction for any finite shift set) and the singular-series statements: proved, **unreviewed**. Conjecture B and the constants $C_S$ are heuristic. Under them, no finite shift set covers every residual prime, and Theorem 7 already rules out every covering argument built from congruences alone.
+- Theorem 7 (no congruence obstruction for any finite shift set) and the singular-series statements: proved and **reviewed** ([review_sharpness_singular_series.md](../review/review_sharpness_singular_series.md)), after four fixes. Conjecture B and the constants $C_S$ are heuristic. Under them, no finite shift set covers every residual prime, and Theorem 7 already rules out every covering argument built from congruences alone.
 - Corollary 3: **conditional on FHRSS Proposition 3.8**; application and deduction reviewed, external analytic proof not independently reconstructed.
 - The subgroup-sensitive Kneser criterion and its Dahan comparison are independently reviewed; **priority remains undetermined**. The exact quotient obstruction and two-prime corollary are reviewed, with no novelty claim.
 
@@ -133,4 +133,4 @@ None of these proves the conjecture. Together they say that each tame shift adde
 - Papers, priority check, and the claimed proofs: [literature_connections.md](../extra_info/literature_connections.md)
 - Researchers by institution: [researchers.md](../extra_info/researchers.md)
 - Independent reviews: [review/](../review/)
-- 3D picture: [visualization/index.html](../visualization/index.html)
+- 3D picture and charts: [visualization/index.html](../visualization/index.html) (the Charts tab is `index.html#charts`)

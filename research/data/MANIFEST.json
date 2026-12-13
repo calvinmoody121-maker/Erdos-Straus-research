@@ -1,6 +1,6 @@
 {
  "note": "Hashes identify the exact files. 'reported_by_output' is what the output itself recorded when it was produced; the environment block below is the machine that wrote this manifest. Outputs written before 2026-12-13 do not all record their environment; rerun the command to regenerate them.",
- "git_commit": "1ec0c2d36a42e2ad99d845a104540f710929ec9c",
+ "git_commit": "199723260988740ba89d066b27d220c4805ad44d",
  "git_working_tree_dirty": true,
  "environment": {
   "python": "3.14.0",
@@ -186,6 +186,20 @@
     "python": "3.14.0",
     "platform": "macOS-26.2-arm64-arm-64bit-Mach-O",
     "command": "python3 research/review/check_kneser_shift.py --limit 1000000 --smax 20"
+   }
+  },
+  {
+   "output": "research/review/data/check_sharpness_singular_series_independent_1e8.json",
+   "sha256": "cca2129f1d23e83c5005f0f4d26ef8579dcda443ed15a4dea9322ddafd2c2f5f",
+   "bytes": 121480,
+   "command": "python3 -B research/review/check_sharpness_singular_series_independent.py --limit 100000000 --out research/review/data/check_sharpness_singular_series_independent_1e8.json",
+   "script": "research/review/check_sharpness_singular_series_independent.py",
+   "script_sha256": "3559e9979003ab24109c3656b510a0094570ae47cf9cd2adab5c8289b87c822d",
+   "reported_by_output": {
+    "runtime_seconds": 37.2,
+    "python": "3.14.0",
+    "platform": "macOS-26.2-arm64-arm-64bit-Mach-O",
+    "limit": 100000000
    }
   },
   {

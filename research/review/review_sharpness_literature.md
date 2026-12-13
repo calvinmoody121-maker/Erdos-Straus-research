@@ -121,7 +121,7 @@ The same local-ratio recipe reproduces Hughes's $C_\nu$ exactly. Taking $\nu=-1$
 
 For comparison, Hughes's $C_{\pm1}$ against $\#\{p:p\pm1=\square+\square\}$ with the same $I_2$ normalization gives ratios 1.098, 1.085 and 1.073 at $10^6$, $10^7$ and $10^8$ (my computation). Iwaniec/Motohashi's original $3/2$ gives about 0.51. Both families therefore show the same $O(1/\log X)$-type drift. The one-shift singular-series normalization used in the repo's heuristics is consistent.
 
-Status of $R(X)\sim c_RX/(\log X)^{3/2}$: **CONDITIONAL** on Hughes Theorem 7 (unrefereed; its determinant-method sources [15], [25] are also unrefereed, though Hughes reproves the steps he uses and reports Lean-checked formal statements under listed literature hypotheses) and on the Lemma 18 analogue above.
+Status of $R(X)\sim c_RX/(\log X)^{3/2}$: **CONDITIONAL** on Hughes Theorem 7 (unrefereed; its determinant-method sources [15], [25] are also unrefereed. [15] is Lü–Wang–Wu, arXiv:2610.20242. [25] is *The Poisson–Dirichlet law for prime predecessors*, a manuscript from the openai/math collection; see [review_openai_math_collection.md](review_openai_math_collection.md). Even so, Hughes reproves the steps he uses and reports Lean-checked formal statements under listed literature hypotheses) and on the Lemma 18 analogue above.
 
 ## Task 2. FHRSS Proposition 3.8 (arXiv:2504.20289v1, 28 Apr 2025)
 
