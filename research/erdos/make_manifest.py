@@ -47,6 +47,15 @@ COMMANDS = {
     "research/data/erdos_joint_failures_1e8.json":
         ("research/erdos/erdos_joint_failures.py",
          "python3 research/erdos/erdos_joint_failures.py --limit 100000000"),
+    "research/data/erdos_pair_failures_1e8.json":
+        ("research/erdos/erdos_joint_failures.py",
+         "python3 research/erdos/erdos_joint_failures.py --limit 100000000 --shifts 1,2,3,4,5,6,7,8,9,10 --max-set-size 2"),
+    "research/data/erdos_triple_failures_123_1e8.json":
+        ("research/erdos/erdos_joint_failures.py",
+         "python3 research/erdos/erdos_joint_failures.py --limit 100000000 --shifts 1,2,3 --max-set-size 3"),
+    "research/review/data/check_kneser_shift_1e6.json":
+        ("research/review/check_kneser_shift.py",
+         "python3 research/review/check_kneser_shift.py --limit 1000000 --smax 20"),
     "research/review/data/check_theorems_independent_1e8.json":
         ("research/review/check_theorems_independent.py",
          "see research/review/review_theorems_1_2.md"),

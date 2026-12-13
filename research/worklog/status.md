@@ -74,6 +74,7 @@ Notation: $R(X)$ counts residual primes $p\le X$, and $N_S(X)$ counts those for 
 | 14 | Corollary 3: $R(X)\asymp X/(\log X)^{3/2}$; $N_{\{1\}}/R=O((\log X)^{-1/2})$ and $N_{\{1,3\}}/R=O((\log X)^{-1})$ | Undetermined | **Conditional** on FHRSS 2025 Prop. 3.8 (parameters and local condition checked) · **Provisional** (external proof not independently audited) · **Unreviewed** here | consistent (21.6% → 18.7%) |
 | 15 | Conjecture A: $N_S(X)\asymp_SX/(\log X)^{3/2+\lvert S\rvert/2}$ | — | Heuristic | consistent with the data, $p<10^8$ |
 | 16 | Records 73, 1129, 1201, 21169, 118801, 8803369 (min shifts 1, 2, 5, 7, 14, 26) | Known (OEIS) | — | two independent searches |
+| 17 | **Subgroup-sensitive Kneser criterion**: subgroup inequalities for the Jacobi-kernel factorization set ⇒ shift success for any $m=4s+3<p$ | **Undetermined** (related Dahan 2026b Thm 2.10; exact relation unestablished) | Proved · Reviewed | independent checker: $p<10^6$, $s\le20$ |
 
 **Results not found in our literature search** (the search is documented in the ledger; not finding a source does not prove novelty):
 
@@ -83,6 +84,9 @@ Notation: $R(X)$ counts residual primes $p\le X$, and $N_S(X)$ counts those for 
 - Theorem 4.2–4.3: reviewed. These are a routine use of a standard sieve.
 - Theorem 6(b) (several tame shifts at once): **unreviewed**.
 - Corollary 3: **provisional**.
+- The subgroup-sensitive Kneser criterion: proof reviewed; **priority undetermined**. Its inequalities are sufficient, not necessary, and do not yet bound failures for non-tame shifts.
+
+The expanded finite scan of all 45 pairs among shifts 1–10 gives pairwise joint-failure ratios between 0.893 and 1.781 at $X=10^8$; the ratio for shifts $\{1,2,3\}$ is 2.244. These are computations, not evidence for asymptotic independence or a proof of the sieve exponent.
 
 None of these proves the conjecture. Together they say that each tame shift added to the list shrinks the set of residual primes defeating all of them by a factor of about $(\log X)^{1/2}$. They do not say that the set ever becomes empty.
 
@@ -92,9 +96,9 @@ None of these proves the conjecture. Together they say that each tame shift adde
 
 | # | Item | What is missing | Difficulty |
 | --- | --- | --- | --- |
-| 1 | Corollary 3 | independently audit FHRSS Proposition 3.8 and review the deduction | moderate |
+| 1 | Corollary 3 | independently audit FHRSS Proposition 3.8's sieve proof and review the deduction (parameter application and residual-prime inclusion checked in Entry 19) | moderate |
 | 2 | Review of Theorem 6 | referee check of the proof of the general law | short |
-| 3 | Theorem 6 for every shift | a Kneser-type replacement for Theorem 5, so that non-tame shifts such as 4, 7, 10 are covered | moderate |
+| 3 | Theorem 6 for every shift | apply or strengthen the subgroup-sensitive Kneser criterion to get the required density bound for non-tame shifts such as 4, 7, 10 | moderate |
 | 4 | Singular series $C_S$ | explain the measured correlations between shifts (e.g. $\{1,3\}$: 1.78) from small-prime local densities | moderate |
 | 5 | Lower bound in Conjecture A | a lower-bound sieve for primes with several half-dimensional conditions; would prove the minimal shift unbounded | hard |
 | 6 | One theorem behind Theorems 1–3 | a statement for general $s$ in terms of the forced small factors of $x$ and the group they generate mod $m_s$ | moderate |
@@ -106,6 +110,7 @@ None of these proves the conjecture. Together they say that each tame shift adde
 
 - Proofs and statements: [erdos_straus.md](../erdos_straus.md)
 - Status of every claim: [claims_ledger.md](claims_ledger.md)
+- Kneser criterion proof review: [review_kneser_shift.md](../review/review_kneser_shift.md)
 - Log of every step: [worklog.md](worklog.md)
 - Provenance of every computation: [MANIFEST.json](../data/MANIFEST.json)
 - The website and forum: [forum_review.md](../extra_info/forum_review.md)

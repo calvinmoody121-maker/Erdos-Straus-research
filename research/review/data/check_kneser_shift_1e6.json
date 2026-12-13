@@ -1,0 +1,134 @@
+{
+ "command": "python3 research/review/check_kneser_shift.py --limit 1000000 --smax 20",
+ "limit_exclusive": 1000000,
+ "smax": 20,
+ "residual_primes": 4540,
+ "nonresidue_q0_cases_checked": 85765,
+ "Kneser_test_passes": 13581,
+ "safe_prime_threshold_cases_checked": 3296,
+ "m31_examples": [
+  {
+   "p": 11730913,
+   "x_factors": {
+    "2": 14,
+    "179": 1
+   },
+   "kernel_order": 15,
+   "obstructing_subgroup": [
+    1,
+    2,
+    4,
+    8,
+    16
+   ],
+   "restricted_product_set": [
+    1,
+    2,
+    4,
+    8,
+    16
+   ],
+   "divisor_residues": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    16,
+    17,
+    18,
+    20,
+    24
+   ],
+   "targets": {
+    "type_ii": 19,
+    "type_i": 23
+   },
+   "kneser_inequalities": [
+    {
+     "subgroup_order": 1,
+     "lhs": 4,
+     "rhs": 14
+    },
+    {
+     "subgroup_order": 3,
+     "lhs": 12,
+     "rhs": 12
+    },
+    {
+     "subgroup_order": 5,
+     "lhs": 0,
+     "rhs": 10
+    }
+   ]
+  },
+  {
+   "p": 22740961,
+   "x_factors": {
+    "2": 14,
+    "347": 1
+   },
+   "kernel_order": 15,
+   "obstructing_subgroup": [
+    1,
+    2,
+    4,
+    8,
+    16
+   ],
+   "restricted_product_set": [
+    1,
+    2,
+    4,
+    8,
+    16
+   ],
+   "divisor_residues": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    16,
+    17,
+    18,
+    20,
+    24
+   ],
+   "targets": {
+    "type_ii": 28,
+    "type_i": 23
+   },
+   "kneser_inequalities": [
+    {
+     "subgroup_order": 1,
+     "lhs": 4,
+     "rhs": 14
+    },
+    {
+     "subgroup_order": 3,
+     "lhs": 12,
+     "rhs": 12
+    },
+    {
+     "subgroup_order": 5,
+     "lhs": 0,
+     "rhs": 10
+    }
+   ]
+  }
+ ],
+ "runtime_seconds": 1.48,
+ "python": "3.14.0",
+ "platform": "macOS-26.2-arm64-arm-64bit-Mach-O"
+}

@@ -19,6 +19,7 @@ What [research/erdos_straus.md](research/erdos_straus.md) contains. The status o
 - **Shift 3 (Theorem 2).** For residual $p$, shift 3 works if and only if $(p+15)/4$ has a prime factor $q$ with $(q/15)=-1$. Reviewed. Not found in our literature search.
 - **Shift 2 (Theorem 3).** For residual $p$, $x=(p+11)/4$ is divisible by $3$. Shift 2 fails if and only if every prime factor of $x$ is a square mod $11$, or $x$ has one explicit exceptional shape $3uw$. Reviewed. The exact condition was not found in our literature search.
 - **Safe-prime shifts (Theorem 5).** If $m=4s+3=2r+1$ with $r$ prime, shift $s$ works once $x$ has a nonresidue factor mod $m$ and at least $r$ prime factors $\not\equiv\pm1\pmod m$. Reviewed. Counterexamples at $m=31$ show the safe-prime hypothesis is needed.
+- **Subgroup-sensitive shift criterion.** A Kneser condition on the factorization progressions in the Jacobi kernel gives a sufficient success test for any shift with $m=4s+3<p$; it recovers Theorem 5 and exposes the order-5 subgroup obstruction in the $m=31$ examples. The proof was independently reviewed and is explicitly sufficient, not a failure classification. Dahan 2026b, Theorem 2.10, has a related Kneser quotient criterion; whether it contains this fixed-shift form is undetermined.
 - **How fast failures thin out (Theorems 4 and 6).** Let $N_S(X)$ count the residual primes $p\le X$ at which every shift in a set $S$ fails.
   - Theorem 4 (reviewed): $N_{\{1\}}(X)=O(X/(\log X)^2)$ and $N_{\{1,3\}}(X)=O(X/(\log X)^{5/2})$, with effective constants.
   - Theorem 6 (**unreviewed**): $N_S(X)=O_S(X/(\log X)^{3/2+|S|/2})$ for every finite set of *tame* shifts ($s=3$, or $4s+3$ a safe prime). Each such shift adds $\tfrac12$ to the exponent. Exponents fitted to data below $10^8$ agree to within about $0.3$.
@@ -40,12 +41,16 @@ None of this proves the conjecture.
 | [research/erdos/erdos_shift_criterion.py](research/erdos/erdos_shift_criterion.py) | Independent search using the divisor criterion; reaches $10^8$ in about a minute. |
 | [research/erdos/erdos_shift_theorems_check.py](research/erdos/erdos_shift_theorems_check.py) | Checks Theorems 1 and 2 and the Mordell corollary against direct computation. |
 | [research/data/](research/data/) | Saved search output. |
+| [research/data/erdos_pair_failures_1e8.json](research/data/erdos_pair_failures_1e8.json) | Counts for all 45 pairs among shifts 1–10, for residual primes below $10^8$. |
+| [research/data/erdos_triple_failures_123_1e8.json](research/data/erdos_triple_failures_123_1e8.json) | Counts for singles, pairs, and the triple $\{1,2,3\}$ below $10^8$. |
 | [research/worklog/status.md](research/worklog/status.md) | What is done (by others and by us) and what is open. |
 | [research/worklog/worklog.md](research/worklog/worklog.md) | Working rules and a numbered log of every step. |
 | [research/extra_info/forum_review.md](research/extra_info/forum_review.md) | The erdosproblems.com page and forum thread for #242, compared with our notes. |
 | [research/extra_info/literature_connections.md](research/extra_info/literature_connections.md) | Paper-by-paper map, priority check, and the claimed proofs. |
 | [research/extra_info/researchers.md](research/extra_info/researchers.md) | Researchers working on this and nearby problems, by institution. |
 | [research/review/](research/review/) | Independent reviews, with their own verification code. |
+| [research/review/check_kneser_shift.py](research/review/check_kneser_shift.py) | Independent standard-library check of the Kneser shift criterion through $p<10^6$, $s\le20$. |
+| [research/review/review_kneser_shift.md](research/review/review_kneser_shift.md) | Referee report on the Kneser criterion, the safe-prime corollary, and the $m=31$ examples. |
 | [research/visualization/index.html](research/visualization/index.html) | 3D proof map and 3D plot of residual primes (open in a browser). |
 | [research/erdos/erdos_shift2_check.py](research/erdos/erdos_shift2_check.py) | Checks Theorem 3 (shift 2), with a brute-force cross-check. |
 | [research/erdos/erdos_safe_prime_check.py](research/erdos/erdos_safe_prime_check.py) | Checks Theorem 5 (safe-prime shifts). |
@@ -57,6 +62,16 @@ None of this proves the conjecture.
 | [research/extra_info/candidates.md](research/extra_info/candidates.md) | Shortlist of conjectures considered, with status and sources. |
 | [research/exact_small/](research/exact_small/) | Paused work on a min–max sign quadratic form ([MathOverflow 413935](https://mathoverflow.net/questions/413935/min-max-of-a-quadratic-form-of-plus-minus-ones)): exact values for $n\le7$ and a coding-theory reformulation. |
 | `research/extra_info/` | Forum review, literature map and priority check, researcher survey, candidate list, social-media leads. **Ignored by Git**, so these files are local only. |
+
+## Interactive visualizations
+
+Open [research/visualization/index.html](research/visualization/index.html) in a modern browser. It works directly from `file://` without a local server; an internet connection is needed to load three.js and KaTeX from the CDN, and the browser must support WebGL. The layout adapts to narrow screens, with the visualization above its details panel on mobile.
+
+- **Proof map:** rotate by dragging, zoom with the scroll wheel, and pan with right-drag. Click a node to highlight its direct connections and open its statement, status, sources, proof sketch (when a proof is recorded), and a link to the relevant section of [research/erdos_straus.md](research/erdos_straus.md). Use **Show labels** when you need node labels in the 3D view; the labels are hidden initially to keep the graph legible. The side-panel search filters statements by name and status.
+- **Residual-prime plot:** select the second tab, hover over a point for its prime, minimal shift, and a checked representation, or click it to pin the details. Use the filter selector to isolate congruence classes, shifts, theorem conditions, or record primes. A theorem node in the proof map can open this plot with its corresponding filter.
+- **Navigation:** **Reset view** restores the camera. The collapsible legends explain status shapes and colours, arrow types, shift colours, and plot groups. Proof-section links open the Markdown notes; when viewing locally, use the repository/editor to read those notes if your browser does not render Markdown.
+
+The map distinguishes published, re-derived, proved, computed, conditional, and open claims. A proof sketch and a link identify where a result is established in the notes; they do not upgrade a conditional or unreviewed result, and the visualization does not claim to prove the still-open Erdős–Straus conjecture.
 
 ## Reproducing the computations
 
@@ -71,6 +86,9 @@ python3 research/erdos/erdos_shift2_check.py --limit 100000000 --brute 1000000  
 python3 research/erdos/erdos_safe_prime_check.py --limit 30000000 --smax 30      # Theorem 5
 python3 research/erdos/erdos_density_counts.py --limit 100000000                 # Theorem 4 table
 python3 research/erdos/erdos_joint_failures.py --limit 100000000            # Theorem 6 table
+python3 research/erdos/erdos_joint_failures.py --limit 100000000 --shifts 1,2,3,4,5,6,7,8,9,10 --max-set-size 2  # all singles and 45 pairs
+python3 research/erdos/erdos_joint_failures.py --limit 100000000 --shifts 1,2,3 --max-set-size 3  # singles, pairs, and the triple {1,2,3}
+python3 research/review/check_kneser_shift.py --limit 1000000 --smax 20      # independent Kneser criterion check
 python3 research/erdos/make_manifest.py                                      # provenance manifest
 python3 research/erdos/erdos_residual_form_check.py --limit 10000000             # quadratic-form description
 python3 research/exact_small/exact_small_orders.py     # min–max values F(2), ..., F(7)

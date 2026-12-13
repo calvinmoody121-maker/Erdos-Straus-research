@@ -2,7 +2,7 @@
 
 `index.html` is a single page with two linked 3D views of [../erdos_straus.md](../erdos_straus.md).
 
-1. **Proof map.** There are 32 statements, each a 3D node. They are layered from the full conjecture at the top, through the reductions, the shift theorems and lemmas, and the corollaries and computations, down to the density results. Status is shown by colour, by shape and by a text label:
+1. **Proof map.** There are 33 statements, each a 3D node. They are layered from the full conjecture at the top, through the reductions, the shift theorems and lemmas, and the corollaries and computations, down to the density results. Status is shown by colour, by shape and by a text label. Node labels start hidden to reduce overlap; use **Show labels** when needed. The side panel has a statement/status search, and its collapsible legend explains node and arrow encoding.
 
    | Status | Shape |
    | --- | --- |
@@ -15,7 +15,7 @@
    | Open | ring |
    | Unverified claim | pyramid |
 
-   The status colours pass the dataviz palette validator for colour-blind separation. Grey for unverified claims is neutral on purpose. Arrows mean "A reduces to / implies / uses / checks / is consistent with B", and each type has its own dash pattern. Clicking a node opens its exact statement (rendered with KaTeX), status, credit, sources, connections, and a link to its section of `erdos_straus.md`. Statuses and credits follow the "Review status and credit (2026-12-13)" section of `erdos_straus.md` and the credit table in `literature_connections.md`.
+   The status colours pass the dataviz palette validator for colour-blind separation. Grey for unverified claims is neutral on purpose. Arrows mean "A reduces to / implies / uses / checks / is consistent with B", and each type has its own dash pattern. Clicking a node opens its exact statement (rendered with KaTeX), status, credit, sources, connections, a concise proof sketch when an argument is in the notes, and a direct link to the relevant section of `erdos_straus.md`. Conditional results remain marked provisional; computations are not presented as proofs. Statuses and credits follow the "Review status and credit (2026-12-13)" section of `erdos_straus.md` and the credit table in `literature_connections.md`.
 2. **Residual primes.** There is one dot per residual prime below 10^7 (35 750 points). The x axis is log10 p and the y axis is the minimal shift s. The z axis has one lane per pair (p mod 5, p mod 7), grouped into Mordell's six classes and the three groups that Theorems 1 and 2 cover. Colour also shows s. The records 73, 1129, 1201, 21169, 118801 and 8803369 are ringed and labelled. Hovering over a dot shows p, s, x = (p+3)/4 + s and a full representation 4/p = 1/x + 1/y + 1/z. The browser recomputes that representation from Lemma 1, using the same search order as `shift_solution`, and checks it exactly with BigInt. Clicking a dot pins its details. These include the factorizations of (p+7)/4, (p+11)/4 and (p+15)/4, and what Theorems 1, 3 and 2 say for each. There are filters for every theorem. For example, "p ≡ 7 or 10 mod 11" shows Theorem 3's congruence clause, and "shifts 1, 2 and 3 all fail" shows Theorems 1–3 together.
 
 The views are linked. A proof-map node such as Theorem 1 or the Corollary has a button that opens view 2 with the matching filter applied. A selected prime in view 2 links back to the theorem that explains it. Deep links also work: `index.html#scatter=s4plus` or `index.html#node=s2`.
@@ -29,7 +29,7 @@ Open `index.html` directly in a browser (from `file://`; no server needed). The 
 All proof-map content is in the clearly marked block at the top of the module script in `index.html`: `STATUS`, `NODES` and `EDGES`. For example:
 
 - The current statuses reflect both referee reports: `review/review_theorems_1_2.md` and `review/review_theorem3_lemma3_theorem4.md`. Theorems 2–5 and the first corollary are "Proved here – reviewed". Theorem 4's item 1 is credited to Dahan. Lemmas 2–3, Theorem 1 and Corollary 2 are "Known – also re-derived here".
-- `resform` (residual primes as a quadratic form) is the only "Proved here – unreviewed" node. Change it to `'reviewed'` once it is reviewed.
+- `resform` (residual primes as a quadratic form) and `thm6` (the joint-shift sieve bound) are "Proved here – unreviewed". Change either to `'reviewed'` only after an independent review.
 - `cor3` is "Conditional". Its lower bound uses FHRSS 2025 Proposition 3.8; the parameter and local-condition checks are recorded in `erdos_straus.md`. The proof of that proposition has not been independently audited, and the corollary is unreviewed.
 - To add a status, add an entry to `STATUS`, then add its shape to `shapeGeometry()` and `statusIcon()`.
 

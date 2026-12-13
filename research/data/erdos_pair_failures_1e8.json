@@ -1,0 +1,2027 @@
+{
+ "command": "python3 research/erdos/erdos_joint_failures.py --limit 100000000 --shifts 1,2,3,4,5,6,7,8,9,10 --max-set-size 2",
+ "shifts": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "max_set_size": 2,
+ "primes_from": 44,
+ "rows": [
+  {
+   "X": 100000,
+   "residual": 606,
+   "sets": {
+    "{1}": {
+     "N_S": 131,
+     "lemma2_only_L_S": 131,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.1736,
+     "share N_S/R": 0.21617,
+     "product of single-shift shares": 0.21617,
+     "share / product": 1.0
+    },
+    "{2}": {
+     "N_S": 229,
+     "lemma2_only_L_S": 190,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.3035,
+     "share N_S/R": 0.37789,
+     "product of single-shift shares": 0.37789,
+     "share / product": 1.0
+    },
+    "{3}": {
+     "N_S": 216,
+     "lemma2_only_L_S": 216,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.2863,
+     "share N_S/R": 0.35644,
+     "product of single-shift shares": 0.35644,
+     "share / product": 1.0
+    },
+    "{4}": {
+     "N_S": 390,
+     "lemma2_only_L_S": 217,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.5169,
+     "share N_S/R": 0.64356,
+     "product of single-shift shares": 0.64356,
+     "share / product": 1.0
+    },
+    "{5}": {
+     "N_S": 191,
+     "lemma2_only_L_S": 181,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.2532,
+     "share N_S/R": 0.31518,
+     "product of single-shift shares": 0.31518,
+     "share / product": 1.0
+    },
+    "{6}": {
+     "N_S": 408,
+     "lemma2_only_L_S": 269,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.5408,
+     "share N_S/R": 0.67327,
+     "product of single-shift shares": 0.67327,
+     "share / product": 1.0
+    },
+    "{7}": {
+     "N_S": 290,
+     "lemma2_only_L_S": 184,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.3844,
+     "share N_S/R": 0.47855,
+     "product of single-shift shares": 0.47855,
+     "share / product": 1.0
+    },
+    "{8}": {
+     "N_S": 366,
+     "lemma2_only_L_S": 232,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.4851,
+     "share N_S/R": 0.60396,
+     "product of single-shift shares": 0.60396,
+     "share / product": 1.0
+    },
+    "{9}": {
+     "N_S": 268,
+     "lemma2_only_L_S": 192,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.3552,
+     "share N_S/R": 0.44224,
+     "product of single-shift shares": 0.44224,
+     "share / product": 1.0
+    },
+    "{10}": {
+     "N_S": 517,
+     "lemma2_only_L_S": 206,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.6853,
+     "share N_S/R": 0.85314,
+     "product of single-shift shares": 0.85314,
+     "share / product": 1.0
+    },
+    "{1,2}": {
+     "N_S": 48,
+     "lemma2_only_L_S": 41,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.2159,
+     "share N_S/R": 0.07921,
+     "product of single-shift shares": 0.08169,
+     "share / product": 0.97
+    },
+    "{1,3}": {
+     "N_S": 90,
+     "lemma2_only_L_S": 90,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4048,
+     "share N_S/R": 0.14851,
+     "product of single-shift shares": 0.07705,
+     "share / product": 1.927
+    },
+    "{1,4}": {
+     "N_S": 71,
+     "lemma2_only_L_S": 31,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.3193,
+     "share N_S/R": 0.11716,
+     "product of single-shift shares": 0.13912,
+     "share / product": 0.842
+    },
+    "{1,5}": {
+     "N_S": 47,
+     "lemma2_only_L_S": 43,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.2114,
+     "share N_S/R": 0.07756,
+     "product of single-shift shares": 0.06813,
+     "share / product": 1.138
+    },
+    "{1,6}": {
+     "N_S": 106,
+     "lemma2_only_L_S": 84,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4767,
+     "share N_S/R": 0.17492,
+     "product of single-shift shares": 0.14554,
+     "share / product": 1.202
+    },
+    "{1,7}": {
+     "N_S": 48,
+     "lemma2_only_L_S": 36,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.2159,
+     "share N_S/R": 0.07921,
+     "product of single-shift shares": 0.10345,
+     "share / product": 0.766
+    },
+    "{1,8}": {
+     "N_S": 104,
+     "lemma2_only_L_S": 98,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4677,
+     "share N_S/R": 0.17162,
+     "product of single-shift shares": 0.13056,
+     "share / product": 1.314
+    },
+    "{1,9}": {
+     "N_S": 62,
+     "lemma2_only_L_S": 47,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.2788,
+     "share N_S/R": 0.10231,
+     "product of single-shift shares": 0.0956,
+     "share / product": 1.07
+    },
+    "{1,10}": {
+     "N_S": 120,
+     "lemma2_only_L_S": 48,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5397,
+     "share N_S/R": 0.19802,
+     "product of single-shift shares": 0.18442,
+     "share / product": 1.074
+    },
+    "{2,3}": {
+     "N_S": 82,
+     "lemma2_only_L_S": 72,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.3688,
+     "share N_S/R": 0.13531,
+     "product of single-shift shares": 0.13469,
+     "share / product": 1.005
+    },
+    "{2,4}": {
+     "N_S": 139,
+     "lemma2_only_L_S": 63,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.6251,
+     "share N_S/R": 0.22937,
+     "product of single-shift shares": 0.2432,
+     "share / product": 0.943
+    },
+    "{2,5}": {
+     "N_S": 74,
+     "lemma2_only_L_S": 50,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.3328,
+     "share N_S/R": 0.12211,
+     "product of single-shift shares": 0.1191,
+     "share / product": 1.025
+    },
+    "{2,6}": {
+     "N_S": 156,
+     "lemma2_only_L_S": 96,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.7016,
+     "share N_S/R": 0.25743,
+     "product of single-shift shares": 0.25442,
+     "share / product": 1.012
+    },
+    "{2,7}": {
+     "N_S": 104,
+     "lemma2_only_L_S": 55,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4677,
+     "share N_S/R": 0.17162,
+     "product of single-shift shares": 0.18084,
+     "share / product": 0.949
+    },
+    "{2,8}": {
+     "N_S": 131,
+     "lemma2_only_L_S": 66,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5892,
+     "share N_S/R": 0.21617,
+     "product of single-shift shares": 0.22823,
+     "share / product": 0.947
+    },
+    "{2,9}": {
+     "N_S": 105,
+     "lemma2_only_L_S": 78,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4722,
+     "share N_S/R": 0.17327,
+     "product of single-shift shares": 0.16712,
+     "share / product": 1.037
+    },
+    "{2,10}": {
+     "N_S": 194,
+     "lemma2_only_L_S": 55,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.8725,
+     "share N_S/R": 0.32013,
+     "product of single-shift shares": 0.32239,
+     "share / product": 0.993
+    },
+    "{3,4}": {
+     "N_S": 126,
+     "lemma2_only_L_S": 61,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5667,
+     "share N_S/R": 0.20792,
+     "product of single-shift shares": 0.22939,
+     "share / product": 0.906
+    },
+    "{3,5}": {
+     "N_S": 51,
+     "lemma2_only_L_S": 46,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.2294,
+     "share N_S/R": 0.08416,
+     "product of single-shift shares": 0.11234,
+     "share / product": 0.749
+    },
+    "{3,6}": {
+     "N_S": 176,
+     "lemma2_only_L_S": 141,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.7915,
+     "share N_S/R": 0.29043,
+     "product of single-shift shares": 0.23998,
+     "share / product": 1.21
+    },
+    "{3,7}": {
+     "N_S": 84,
+     "lemma2_only_L_S": 58,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.3778,
+     "share N_S/R": 0.13861,
+     "product of single-shift shares": 0.17057,
+     "share / product": 0.813
+    },
+    "{3,8}": {
+     "N_S": 142,
+     "lemma2_only_L_S": 99,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.6386,
+     "share N_S/R": 0.23432,
+     "product of single-shift shares": 0.21527,
+     "share / product": 1.088
+    },
+    "{3,9}": {
+     "N_S": 96,
+     "lemma2_only_L_S": 71,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4318,
+     "share N_S/R": 0.15842,
+     "product of single-shift shares": 0.15763,
+     "share / product": 1.005
+    },
+    "{3,10}": {
+     "N_S": 191,
+     "lemma2_only_L_S": 86,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.859,
+     "share N_S/R": 0.31518,
+     "product of single-shift shares": 0.30409,
+     "share / product": 1.036
+    },
+    "{4,5}": {
+     "N_S": 128,
+     "lemma2_only_L_S": 71,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5757,
+     "share N_S/R": 0.21122,
+     "product of single-shift shares": 0.20284,
+     "share / product": 1.041
+    },
+    "{4,6}": {
+     "N_S": 259,
+     "lemma2_only_L_S": 89,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.1648,
+     "share N_S/R": 0.42739,
+     "product of single-shift shares": 0.43329,
+     "share / product": 0.986
+    },
+    "{4,7}": {
+     "N_S": 185,
+     "lemma2_only_L_S": 64,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.832,
+     "share N_S/R": 0.30528,
+     "product of single-shift shares": 0.30798,
+     "share / product": 0.991
+    },
+    "{4,8}": {
+     "N_S": 232,
+     "lemma2_only_L_S": 85,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.0434,
+     "share N_S/R": 0.38284,
+     "product of single-shift shares": 0.38869,
+     "share / product": 0.985
+    },
+    "{4,9}": {
+     "N_S": 180,
+     "lemma2_only_L_S": 66,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.8095,
+     "share N_S/R": 0.29703,
+     "product of single-shift shares": 0.28461,
+     "share / product": 1.044
+    },
+    "{4,10}": {
+     "N_S": 332,
+     "lemma2_only_L_S": 72,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.4931,
+     "share N_S/R": 0.54785,
+     "product of single-shift shares": 0.54905,
+     "share / product": 0.998
+    },
+    "{5,6}": {
+     "N_S": 132,
+     "lemma2_only_L_S": 79,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5937,
+     "share N_S/R": 0.21782,
+     "product of single-shift shares": 0.2122,
+     "share / product": 1.026
+    },
+    "{5,7}": {
+     "N_S": 95,
+     "lemma2_only_L_S": 55,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4273,
+     "share N_S/R": 0.15677,
+     "product of single-shift shares": 0.15083,
+     "share / product": 1.039
+    },
+    "{5,8}": {
+     "N_S": 120,
+     "lemma2_only_L_S": 70,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5397,
+     "share N_S/R": 0.19802,
+     "product of single-shift shares": 0.19036,
+     "share / product": 1.04
+    },
+    "{5,9}": {
+     "N_S": 73,
+     "lemma2_only_L_S": 47,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.3283,
+     "share N_S/R": 0.12046,
+     "product of single-shift shares": 0.13939,
+     "share / product": 0.864
+    },
+    "{5,10}": {
+     "N_S": 157,
+     "lemma2_only_L_S": 57,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.7061,
+     "share N_S/R": 0.25908,
+     "product of single-shift shares": 0.26889,
+     "share / product": 0.963
+    },
+    "{6,7}": {
+     "N_S": 186,
+     "lemma2_only_L_S": 75,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.8365,
+     "share N_S/R": 0.30693,
+     "product of single-shift shares": 0.32219,
+     "share / product": 0.953
+    },
+    "{6,8}": {
+     "N_S": 242,
+     "lemma2_only_L_S": 95,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.0884,
+     "share N_S/R": 0.39934,
+     "product of single-shift shares": 0.40663,
+     "share / product": 0.982
+    },
+    "{6,9}": {
+     "N_S": 175,
+     "lemma2_only_L_S": 77,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.787,
+     "share N_S/R": 0.28878,
+     "product of single-shift shares": 0.29775,
+     "share / product": 0.97
+    },
+    "{6,10}": {
+     "N_S": 349,
+     "lemma2_only_L_S": 85,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.5696,
+     "share N_S/R": 0.57591,
+     "product of single-shift shares": 0.57439,
+     "share / product": 1.003
+    },
+    "{7,8}": {
+     "N_S": 170,
+     "lemma2_only_L_S": 66,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.7646,
+     "share N_S/R": 0.28053,
+     "product of single-shift shares": 0.28902,
+     "share / product": 0.971
+    },
+    "{7,9}": {
+     "N_S": 126,
+     "lemma2_only_L_S": 54,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5667,
+     "share N_S/R": 0.20792,
+     "product of single-shift shares": 0.21164,
+     "share / product": 0.982
+    },
+    "{7,10}": {
+     "N_S": 248,
+     "lemma2_only_L_S": 64,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.1154,
+     "share N_S/R": 0.40924,
+     "product of single-shift shares": 0.40827,
+     "share / product": 1.002
+    },
+    "{8,9}": {
+     "N_S": 157,
+     "lemma2_only_L_S": 74,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.7061,
+     "share N_S/R": 0.25908,
+     "product of single-shift shares": 0.2671,
+     "share / product": 0.97
+    },
+    "{8,10}": {
+     "N_S": 312,
+     "lemma2_only_L_S": 69,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.4032,
+     "share N_S/R": 0.51485,
+     "product of single-shift shares": 0.51526,
+     "share / product": 0.999
+    },
+    "{9,10}": {
+     "N_S": 233,
+     "lemma2_only_L_S": 55,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.0479,
+     "share N_S/R": 0.38449,
+     "product of single-shift shares": 0.37729,
+     "share / product": 1.019
+    }
+   }
+  },
+  {
+   "X": 1000000,
+   "residual": 4540,
+   "sets": {
+    "{1}": {
+     "N_S": 989,
+     "lemma2_only_L_S": 989,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.1888,
+     "share N_S/R": 0.21784,
+     "product of single-shift shares": 0.21784,
+     "share / product": 1.0
+    },
+    "{2}": {
+     "N_S": 1664,
+     "lemma2_only_L_S": 1411,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.3176,
+     "share N_S/R": 0.36652,
+     "product of single-shift shares": 0.36652,
+     "share / product": 1.0
+    },
+    "{3}": {
+     "N_S": 1576,
+     "lemma2_only_L_S": 1576,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.3008,
+     "share N_S/R": 0.34714,
+     "product of single-shift shares": 0.34714,
+     "share / product": 1.0
+    },
+    "{4}": {
+     "N_S": 2705,
+     "lemma2_only_L_S": 1531,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.5163,
+     "share N_S/R": 0.59581,
+     "product of single-shift shares": 0.59581,
+     "share / product": 1.0
+    },
+    "{5}": {
+     "N_S": 1398,
+     "lemma2_only_L_S": 1334,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.2668,
+     "share N_S/R": 0.30793,
+     "product of single-shift shares": 0.30793,
+     "share / product": 1.0
+    },
+    "{6}": {
+     "N_S": 2714,
+     "lemma2_only_L_S": 1804,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.518,
+     "share N_S/R": 0.5978,
+     "product of single-shift shares": 0.5978,
+     "share / product": 1.0
+    },
+    "{7}": {
+     "N_S": 1999,
+     "lemma2_only_L_S": 1329,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.3815,
+     "share N_S/R": 0.44031,
+     "product of single-shift shares": 0.44031,
+     "share / product": 1.0
+    },
+    "{8}": {
+     "N_S": 2502,
+     "lemma2_only_L_S": 1652,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.4776,
+     "share N_S/R": 0.5511,
+     "product of single-shift shares": 0.5511,
+     "share / product": 1.0
+    },
+    "{9}": {
+     "N_S": 1692,
+     "lemma2_only_L_S": 1311,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.3229,
+     "share N_S/R": 0.37269,
+     "product of single-shift shares": 0.37269,
+     "share / product": 1.0
+    },
+    "{10}": {
+     "N_S": 3641,
+     "lemma2_only_L_S": 1405,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.695,
+     "share N_S/R": 0.80198,
+     "product of single-shift shares": 0.80198,
+     "share / product": 1.0
+    },
+    "{1,2}": {
+     "N_S": 395,
+     "lemma2_only_L_S": 347,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.2802,
+     "share N_S/R": 0.087,
+     "product of single-shift shares": 0.07984,
+     "share / product": 1.09
+    },
+    "{1,3}": {
+     "N_S": 605,
+     "lemma2_only_L_S": 605,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4292,
+     "share N_S/R": 0.13326,
+     "product of single-shift shares": 0.07562,
+     "share / product": 1.762
+    },
+    "{1,4}": {
+     "N_S": 524,
+     "lemma2_only_L_S": 328,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.3717,
+     "share N_S/R": 0.11542,
+     "product of single-shift shares": 0.12979,
+     "share / product": 0.889
+    },
+    "{1,5}": {
+     "N_S": 350,
+     "lemma2_only_L_S": 335,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.2483,
+     "share N_S/R": 0.07709,
+     "product of single-shift shares": 0.06708,
+     "share / product": 1.149
+    },
+    "{1,6}": {
+     "N_S": 719,
+     "lemma2_only_L_S": 573,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5101,
+     "share N_S/R": 0.15837,
+     "product of single-shift shares": 0.13023,
+     "share / product": 1.216
+    },
+    "{1,7}": {
+     "N_S": 362,
+     "lemma2_only_L_S": 284,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.2568,
+     "share N_S/R": 0.07974,
+     "product of single-shift shares": 0.09592,
+     "share / product": 0.831
+    },
+    "{1,8}": {
+     "N_S": 754,
+     "lemma2_only_L_S": 707,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5349,
+     "share N_S/R": 0.16608,
+     "product of single-shift shares": 0.12005,
+     "share / product": 1.383
+    },
+    "{1,9}": {
+     "N_S": 437,
+     "lemma2_only_L_S": 360,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.31,
+     "share N_S/R": 0.09626,
+     "product of single-shift shares": 0.08119,
+     "share / product": 1.186
+    },
+    "{1,10}": {
+     "N_S": 817,
+     "lemma2_only_L_S": 336,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5796,
+     "share N_S/R": 0.17996,
+     "product of single-shift shares": 0.1747,
+     "share / product": 1.03
+    },
+    "{2,3}": {
+     "N_S": 587,
+     "lemma2_only_L_S": 516,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4164,
+     "share N_S/R": 0.1293,
+     "product of single-shift shares": 0.12723,
+     "share / product": 1.016
+    },
+    "{2,4}": {
+     "N_S": 974,
+     "lemma2_only_L_S": 500,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.691,
+     "share N_S/R": 0.21454,
+     "product of single-shift shares": 0.21838,
+     "share / product": 0.982
+    },
+    "{2,5}": {
+     "N_S": 520,
+     "lemma2_only_L_S": 406,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.3689,
+     "share N_S/R": 0.11454,
+     "product of single-shift shares": 0.11286,
+     "share / product": 1.015
+    },
+    "{2,6}": {
+     "N_S": 993,
+     "lemma2_only_L_S": 628,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.7045,
+     "share N_S/R": 0.21872,
+     "product of single-shift shares": 0.2191,
+     "share / product": 0.998
+    },
+    "{2,7}": {
+     "N_S": 733,
+     "lemma2_only_L_S": 436,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.52,
+     "share N_S/R": 0.16145,
+     "product of single-shift shares": 0.16138,
+     "share / product": 1.0
+    },
+    "{2,8}": {
+     "N_S": 918,
+     "lemma2_only_L_S": 529,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.6513,
+     "share N_S/R": 0.2022,
+     "product of single-shift shares": 0.20199,
+     "share / product": 1.001
+    },
+    "{2,9}": {
+     "N_S": 665,
+     "lemma2_only_L_S": 511,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4718,
+     "share N_S/R": 0.14648,
+     "product of single-shift shares": 0.1366,
+     "share / product": 1.072
+    },
+    "{2,10}": {
+     "N_S": 1304,
+     "lemma2_only_L_S": 419,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.9251,
+     "share N_S/R": 0.28722,
+     "product of single-shift shares": 0.29394,
+     "share / product": 0.977
+    },
+    "{3,4}": {
+     "N_S": 888,
+     "lemma2_only_L_S": 506,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.63,
+     "share N_S/R": 0.19559,
+     "product of single-shift shares": 0.20683,
+     "share / product": 0.946
+    },
+    "{3,5}": {
+     "N_S": 408,
+     "lemma2_only_L_S": 392,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.2895,
+     "share N_S/R": 0.08987,
+     "product of single-shift shares": 0.10689,
+     "share / product": 0.841
+    },
+    "{3,6}": {
+     "N_S": 1162,
+     "lemma2_only_L_S": 920,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.8244,
+     "share N_S/R": 0.25595,
+     "product of single-shift shares": 0.20752,
+     "share / product": 1.233
+    },
+    "{3,7}": {
+     "N_S": 606,
+     "lemma2_only_L_S": 440,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4299,
+     "share N_S/R": 0.13348,
+     "product of single-shift shares": 0.15285,
+     "share / product": 0.873
+    },
+    "{3,8}": {
+     "N_S": 928,
+     "lemma2_only_L_S": 686,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.6584,
+     "share N_S/R": 0.20441,
+     "product of single-shift shares": 0.19131,
+     "share / product": 1.068
+    },
+    "{3,9}": {
+     "N_S": 611,
+     "lemma2_only_L_S": 477,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4335,
+     "share N_S/R": 0.13458,
+     "product of single-shift shares": 0.12937,
+     "share / product": 1.04
+    },
+    "{3,10}": {
+     "N_S": 1308,
+     "lemma2_only_L_S": 604,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.928,
+     "share N_S/R": 0.28811,
+     "product of single-shift shares": 0.2784,
+     "share / product": 1.035
+    },
+    "{4,5}": {
+     "N_S": 873,
+     "lemma2_only_L_S": 470,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.6193,
+     "share N_S/R": 0.19229,
+     "product of single-shift shares": 0.18347,
+     "share / product": 1.048
+    },
+    "{4,6}": {
+     "N_S": 1565,
+     "lemma2_only_L_S": 605,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.1103,
+     "share N_S/R": 0.34471,
+     "product of single-shift shares": 0.35618,
+     "share / product": 0.968
+    },
+    "{4,7}": {
+     "N_S": 1169,
+     "lemma2_only_L_S": 454,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.8293,
+     "share N_S/R": 0.25749,
+     "product of single-shift shares": 0.26234,
+     "share / product": 0.981
+    },
+    "{4,8}": {
+     "N_S": 1485,
+     "lemma2_only_L_S": 566,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.0535,
+     "share N_S/R": 0.32709,
+     "product of single-shift shares": 0.32835,
+     "share / product": 0.996
+    },
+    "{4,9}": {
+     "N_S": 1081,
+     "lemma2_only_L_S": 476,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.7669,
+     "share N_S/R": 0.23811,
+     "product of single-shift shares": 0.22205,
+     "share / product": 1.072
+    },
+    "{4,10}": {
+     "N_S": 2150,
+     "lemma2_only_L_S": 493,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.5253,
+     "share N_S/R": 0.47357,
+     "product of single-shift shares": 0.47783,
+     "share / product": 0.991
+    },
+    "{5,6}": {
+     "N_S": 833,
+     "lemma2_only_L_S": 526,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.591,
+     "share N_S/R": 0.18348,
+     "product of single-shift shares": 0.18408,
+     "share / product": 0.997
+    },
+    "{5,7}": {
+     "N_S": 607,
+     "lemma2_only_L_S": 369,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4306,
+     "share N_S/R": 0.1337,
+     "product of single-shift shares": 0.13558,
+     "share / product": 0.986
+    },
+    "{5,8}": {
+     "N_S": 803,
+     "lemma2_only_L_S": 513,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5697,
+     "share N_S/R": 0.17687,
+     "product of single-shift shares": 0.1697,
+     "share / product": 1.042
+    },
+    "{5,9}": {
+     "N_S": 521,
+     "lemma2_only_L_S": 372,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.3696,
+     "share N_S/R": 0.11476,
+     "product of single-shift shares": 0.11476,
+     "share / product": 1.0
+    },
+    "{5,10}": {
+     "N_S": 1086,
+     "lemma2_only_L_S": 375,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.7705,
+     "share N_S/R": 0.23921,
+     "product of single-shift shares": 0.24695,
+     "share / product": 0.969
+    },
+    "{6,7}": {
+     "N_S": 1141,
+     "lemma2_only_L_S": 508,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.8095,
+     "share N_S/R": 0.25132,
+     "product of single-shift shares": 0.26322,
+     "share / product": 0.955
+    },
+    "{6,8}": {
+     "N_S": 1467,
+     "lemma2_only_L_S": 648,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.0408,
+     "share N_S/R": 0.32313,
+     "product of single-shift shares": 0.32945,
+     "share / product": 0.981
+    },
+    "{6,9}": {
+     "N_S": 984,
+     "lemma2_only_L_S": 517,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.6981,
+     "share N_S/R": 0.21674,
+     "product of single-shift shares": 0.22279,
+     "share / product": 0.973
+    },
+    "{6,10}": {
+     "N_S": 2162,
+     "lemma2_only_L_S": 542,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.5338,
+     "share N_S/R": 0.47621,
+     "product of single-shift shares": 0.47942,
+     "share / product": 0.993
+    },
+    "{7,8}": {
+     "N_S": 1110,
+     "lemma2_only_L_S": 480,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.7875,
+     "share N_S/R": 0.24449,
+     "product of single-shift shares": 0.24265,
+     "share / product": 1.008
+    },
+    "{7,9}": {
+     "N_S": 776,
+     "lemma2_only_L_S": 405,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5505,
+     "share N_S/R": 0.17093,
+     "product of single-shift shares": 0.1641,
+     "share / product": 1.042
+    },
+    "{7,10}": {
+     "N_S": 1597,
+     "lemma2_only_L_S": 415,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.133,
+     "share N_S/R": 0.35176,
+     "product of single-shift shares": 0.35312,
+     "share / product": 0.996
+    },
+    "{8,9}": {
+     "N_S": 946,
+     "lemma2_only_L_S": 496,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.6711,
+     "share N_S/R": 0.20837,
+     "product of single-shift shares": 0.20539,
+     "share / product": 1.015
+    },
+    "{8,10}": {
+     "N_S": 2027,
+     "lemma2_only_L_S": 528,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.438,
+     "share N_S/R": 0.44648,
+     "product of single-shift shares": 0.44197,
+     "share / product": 1.01
+    },
+    "{9,10}": {
+     "N_S": 1337,
+     "lemma2_only_L_S": 390,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.9485,
+     "share N_S/R": 0.29449,
+     "product of single-shift shares": 0.29889,
+     "share / product": 0.985
+    }
+   }
+  },
+  {
+   "X": 10000000,
+   "residual": 35750,
+   "sets": {
+    "{1}": {
+     "N_S": 7144,
+     "lemma2_only_L_S": 7144,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.1856,
+     "share N_S/R": 0.19983,
+     "product of single-shift shares": 0.19983,
+     "share / product": 1.0
+    },
+    "{2}": {
+     "N_S": 11962,
+     "lemma2_only_L_S": 10214,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.3108,
+     "share N_S/R": 0.3346,
+     "product of single-shift shares": 0.3346,
+     "share / product": 1.0
+    },
+    "{3}": {
+     "N_S": 11601,
+     "lemma2_only_L_S": 11601,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.3014,
+     "share N_S/R": 0.3245,
+     "product of single-shift shares": 0.3245,
+     "share / product": 1.0
+    },
+    "{4}": {
+     "N_S": 19636,
+     "lemma2_only_L_S": 11285,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.5101,
+     "share N_S/R": 0.54926,
+     "product of single-shift shares": 0.54926,
+     "share / product": 1.0
+    },
+    "{5}": {
+     "N_S": 10087,
+     "lemma2_only_L_S": 9653,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.2621,
+     "share N_S/R": 0.28215,
+     "product of single-shift shares": 0.28215,
+     "share / product": 1.0
+    },
+    "{6}": {
+     "N_S": 19684,
+     "lemma2_only_L_S": 13218,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.5114,
+     "share N_S/R": 0.5506,
+     "product of single-shift shares": 0.5506,
+     "share / product": 1.0
+    },
+    "{7}": {
+     "N_S": 14354,
+     "lemma2_only_L_S": 9854,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.3729,
+     "share N_S/R": 0.40151,
+     "product of single-shift shares": 0.40151,
+     "share / product": 1.0
+    },
+    "{8}": {
+     "N_S": 17756,
+     "lemma2_only_L_S": 11721,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.4613,
+     "share N_S/R": 0.49667,
+     "product of single-shift shares": 0.49667,
+     "share / product": 1.0
+    },
+    "{9}": {
+     "N_S": 12029,
+     "lemma2_only_L_S": 9298,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.3125,
+     "share N_S/R": 0.33648,
+     "product of single-shift shares": 0.33648,
+     "share / product": 1.0
+    },
+    "{10}": {
+     "N_S": 27347,
+     "lemma2_only_L_S": 10544,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.7105,
+     "share N_S/R": 0.76495,
+     "product of single-shift shares": 0.76495,
+     "share / product": 1.0
+    },
+    "{1,2}": {
+     "N_S": 2681,
+     "lemma2_only_L_S": 2366,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.2796,
+     "share N_S/R": 0.07499,
+     "product of single-shift shares": 0.06686,
+     "share / product": 1.122
+    },
+    "{1,3}": {
+     "N_S": 4122,
+     "lemma2_only_L_S": 4122,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4299,
+     "share N_S/R": 0.1153,
+     "product of single-shift shares": 0.06485,
+     "share / product": 1.778
+    },
+    "{1,4}": {
+     "N_S": 3611,
+     "lemma2_only_L_S": 2358,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.3766,
+     "share N_S/R": 0.10101,
+     "product of single-shift shares": 0.10976,
+     "share / product": 0.92
+    },
+    "{1,5}": {
+     "N_S": 2353,
+     "lemma2_only_L_S": 2256,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.2454,
+     "share N_S/R": 0.06582,
+     "product of single-shift shares": 0.05638,
+     "share / product": 1.167
+    },
+    "{1,6}": {
+     "N_S": 4869,
+     "lemma2_only_L_S": 3974,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5078,
+     "share N_S/R": 0.1362,
+     "product of single-shift shares": 0.11003,
+     "share / product": 1.238
+    },
+    "{1,7}": {
+     "N_S": 2483,
+     "lemma2_only_L_S": 1955,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.259,
+     "share N_S/R": 0.06945,
+     "product of single-shift shares": 0.08023,
+     "share / product": 0.866
+    },
+    "{1,8}": {
+     "N_S": 5008,
+     "lemma2_only_L_S": 4653,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5223,
+     "share N_S/R": 0.14008,
+     "product of single-shift shares": 0.09925,
+     "share / product": 1.411
+    },
+    "{1,9}": {
+     "N_S": 2814,
+     "lemma2_only_L_S": 2369,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.2935,
+     "share N_S/R": 0.07871,
+     "product of single-shift shares": 0.06724,
+     "share / product": 1.171
+    },
+    "{1,10}": {
+     "N_S": 5793,
+     "lemma2_only_L_S": 2405,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.6042,
+     "share N_S/R": 0.16204,
+     "product of single-shift shares": 0.15286,
+     "share / product": 1.06
+    },
+    "{2,3}": {
+     "N_S": 4022,
+     "lemma2_only_L_S": 3547,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4195,
+     "share N_S/R": 0.1125,
+     "product of single-shift shares": 0.10858,
+     "share / product": 1.036
+    },
+    "{2,4}": {
+     "N_S": 6408,
+     "lemma2_only_L_S": 3346,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.6684,
+     "share N_S/R": 0.17924,
+     "product of single-shift shares": 0.18378,
+     "share / product": 0.975
+    },
+    "{2,5}": {
+     "N_S": 3535,
+     "lemma2_only_L_S": 2851,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.3687,
+     "share N_S/R": 0.09888,
+     "product of single-shift shares": 0.09441,
+     "share / product": 1.047
+    },
+    "{2,6}": {
+     "N_S": 6643,
+     "lemma2_only_L_S": 4249,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.6929,
+     "share N_S/R": 0.18582,
+     "product of single-shift shares": 0.18423,
+     "share / product": 1.009
+    },
+    "{2,7}": {
+     "N_S": 4832,
+     "lemma2_only_L_S": 3012,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.504,
+     "share N_S/R": 0.13516,
+     "product of single-shift shares": 0.13435,
+     "share / product": 1.006
+    },
+    "{2,8}": {
+     "N_S": 5961,
+     "lemma2_only_L_S": 3496,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.6217,
+     "share N_S/R": 0.16674,
+     "product of single-shift shares": 0.16619,
+     "share / product": 1.003
+    },
+    "{2,9}": {
+     "N_S": 4502,
+     "lemma2_only_L_S": 3408,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4696,
+     "share N_S/R": 0.12593,
+     "product of single-shift shares": 0.11259,
+     "share / product": 1.119
+    },
+    "{2,10}": {
+     "N_S": 8973,
+     "lemma2_only_L_S": 2936,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.9359,
+     "share N_S/R": 0.25099,
+     "product of single-shift shares": 0.25595,
+     "share / product": 0.981
+    },
+    "{3,4}": {
+     "N_S": 6024,
+     "lemma2_only_L_S": 3652,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.6283,
+     "share N_S/R": 0.1685,
+     "product of single-shift shares": 0.17824,
+     "share / product": 0.945
+    },
+    "{3,5}": {
+     "N_S": 3006,
+     "lemma2_only_L_S": 2881,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.3135,
+     "share N_S/R": 0.08408,
+     "product of single-shift shares": 0.09156,
+     "share / product": 0.918
+    },
+    "{3,6}": {
+     "N_S": 7940,
+     "lemma2_only_L_S": 6330,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.8281,
+     "share N_S/R": 0.2221,
+     "product of single-shift shares": 0.17867,
+     "share / product": 1.243
+    },
+    "{3,7}": {
+     "N_S": 4146,
+     "lemma2_only_L_S": 3083,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4324,
+     "share N_S/R": 0.11597,
+     "product of single-shift shares": 0.13029,
+     "share / product": 0.89
+    },
+    "{3,8}": {
+     "N_S": 6191,
+     "lemma2_only_L_S": 4548,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.6457,
+     "share N_S/R": 0.17317,
+     "product of single-shift shares": 0.16117,
+     "share / product": 1.074
+    },
+    "{3,9}": {
+     "N_S": 3928,
+     "lemma2_only_L_S": 3086,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4097,
+     "share N_S/R": 0.10987,
+     "product of single-shift shares": 0.10919,
+     "share / product": 1.006
+    },
+    "{3,10}": {
+     "N_S": 9431,
+     "lemma2_only_L_S": 4171,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.9837,
+     "share N_S/R": 0.2638,
+     "product of single-shift shares": 0.24823,
+     "share / product": 1.063
+    },
+    "{4,5}": {
+     "N_S": 5683,
+     "lemma2_only_L_S": 3170,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5927,
+     "share N_S/R": 0.15897,
+     "product of single-shift shares": 0.15498,
+     "share / product": 1.026
+    },
+    "{4,6}": {
+     "N_S": 10493,
+     "lemma2_only_L_S": 4156,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.0944,
+     "share N_S/R": 0.29351,
+     "product of single-shift shares": 0.30242,
+     "share / product": 0.971
+    },
+    "{4,7}": {
+     "N_S": 7732,
+     "lemma2_only_L_S": 3113,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.8064,
+     "share N_S/R": 0.21628,
+     "product of single-shift shares": 0.22053,
+     "share / product": 0.981
+    },
+    "{4,8}": {
+     "N_S": 9808,
+     "lemma2_only_L_S": 3844,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.023,
+     "share N_S/R": 0.27435,
+     "product of single-shift shares": 0.2728,
+     "share / product": 1.006
+    },
+    "{4,9}": {
+     "N_S": 7082,
+     "lemma2_only_L_S": 3326,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.7387,
+     "share N_S/R": 0.1981,
+     "product of single-shift shares": 0.18481,
+     "share / product": 1.072
+    },
+    "{4,10}": {
+     "N_S": 15003,
+     "lemma2_only_L_S": 3501,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.5648,
+     "share N_S/R": 0.41966,
+     "product of single-shift shares": 0.42016,
+     "share / product": 0.999
+    },
+    "{5,6}": {
+     "N_S": 5591,
+     "lemma2_only_L_S": 3652,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5831,
+     "share N_S/R": 0.15639,
+     "product of single-shift shares": 0.15535,
+     "share / product": 1.007
+    },
+    "{5,7}": {
+     "N_S": 4103,
+     "lemma2_only_L_S": 2647,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4279,
+     "share N_S/R": 0.11477,
+     "product of single-shift shares": 0.11329,
+     "share / product": 1.013
+    },
+    "{5,8}": {
+     "N_S": 5242,
+     "lemma2_only_L_S": 3433,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5467,
+     "share N_S/R": 0.14663,
+     "product of single-shift shares": 0.14014,
+     "share / product": 1.046
+    },
+    "{5,9}": {
+     "N_S": 3365,
+     "lemma2_only_L_S": 2470,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.351,
+     "share N_S/R": 0.09413,
+     "product of single-shift shares": 0.09494,
+     "share / product": 0.991
+    },
+    "{5,10}": {
+     "N_S": 7447,
+     "lemma2_only_L_S": 2740,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.7767,
+     "share N_S/R": 0.20831,
+     "product of single-shift shares": 0.21583,
+     "share / product": 0.965
+    },
+    "{6,7}": {
+     "N_S": 7435,
+     "lemma2_only_L_S": 3568,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.7755,
+     "share N_S/R": 0.20797,
+     "product of single-shift shares": 0.22107,
+     "share / product": 0.941
+    },
+    "{6,8}": {
+     "N_S": 9600,
+     "lemma2_only_L_S": 4352,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.0013,
+     "share N_S/R": 0.26853,
+     "product of single-shift shares": 0.27347,
+     "share / product": 0.982
+    },
+    "{6,9}": {
+     "N_S": 6359,
+     "lemma2_only_L_S": 3471,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.6632,
+     "share N_S/R": 0.17787,
+     "product of single-shift shares": 0.18526,
+     "share / product": 0.96
+    },
+    "{6,10}": {
+     "N_S": 14922,
+     "lemma2_only_L_S": 3871,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.5564,
+     "share N_S/R": 0.4174,
+     "product of single-shift shares": 0.42118,
+     "share / product": 0.991
+    },
+    "{7,8}": {
+     "N_S": 7128,
+     "lemma2_only_L_S": 3269,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.7435,
+     "share N_S/R": 0.19938,
+     "product of single-shift shares": 0.19942,
+     "share / product": 1.0
+    },
+    "{7,9}": {
+     "N_S": 4984,
+     "lemma2_only_L_S": 2813,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5198,
+     "share N_S/R": 0.13941,
+     "product of single-shift shares": 0.1351,
+     "share / product": 1.032
+    },
+    "{7,10}": {
+     "N_S": 10932,
+     "lemma2_only_L_S": 2935,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.1402,
+     "share N_S/R": 0.30579,
+     "product of single-shift shares": 0.30714,
+     "share / product": 0.996
+    },
+    "{8,9}": {
+     "N_S": 6057,
+     "lemma2_only_L_S": 3205,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.6317,
+     "share N_S/R": 0.16943,
+     "product of single-shift shares": 0.16712,
+     "share / product": 1.014
+    },
+    "{8,10}": {
+     "N_S": 13770,
+     "lemma2_only_L_S": 3726,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.4362,
+     "share N_S/R": 0.38517,
+     "product of single-shift shares": 0.37993,
+     "share / product": 1.014
+    },
+    "{9,10}": {
+     "N_S": 8999,
+     "lemma2_only_L_S": 2574,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.9386,
+     "share N_S/R": 0.25172,
+     "product of single-shift shares": 0.25739,
+     "share / product": 0.978
+    }
+   }
+  },
+  {
+   "X": 100000000,
+   "residual": 289372,
+   "sets": {
+    "{1}": {
+     "N_S": 54226,
+     "lemma2_only_L_S": 54226,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.184,
+     "share N_S/R": 0.18739,
+     "product of single-shift shares": 0.18739,
+     "share / product": 1.0
+    },
+    "{2}": {
+     "N_S": 88571,
+     "lemma2_only_L_S": 76220,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.3005,
+     "share N_S/R": 0.30608,
+     "product of single-shift shares": 0.30608,
+     "share / product": 1.0
+    },
+    "{3}": {
+     "N_S": 87425,
+     "lemma2_only_L_S": 87425,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.2967,
+     "share N_S/R": 0.30212,
+     "product of single-shift shares": 0.30212,
+     "share / product": 1.0
+    },
+    "{4}": {
+     "N_S": 147295,
+     "lemma2_only_L_S": 84855,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.4998,
+     "share N_S/R": 0.50902,
+     "product of single-shift shares": 0.50902,
+     "share / product": 1.0
+    },
+    "{5}": {
+     "N_S": 75443,
+     "lemma2_only_L_S": 72557,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.256,
+     "share N_S/R": 0.26071,
+     "product of single-shift shares": 0.26071,
+     "share / product": 1.0
+    },
+    "{6}": {
+     "N_S": 149090,
+     "lemma2_only_L_S": 100778,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.5059,
+     "share N_S/R": 0.51522,
+     "product of single-shift shares": 0.51522,
+     "share / product": 1.0
+    },
+    "{7}": {
+     "N_S": 106715,
+     "lemma2_only_L_S": 74068,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.3621,
+     "share N_S/R": 0.36878,
+     "product of single-shift shares": 0.36878,
+     "share / product": 1.0
+    },
+    "{8}": {
+     "N_S": 131443,
+     "lemma2_only_L_S": 87920,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.446,
+     "share N_S/R": 0.45424,
+     "product of single-shift shares": 0.45424,
+     "share / product": 1.0
+    },
+    "{9}": {
+     "N_S": 89917,
+     "lemma2_only_L_S": 70538,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.3051,
+     "share N_S/R": 0.31073,
+     "product of single-shift shares": 0.31073,
+     "share / product": 1.0
+    },
+    "{10}": {
+     "N_S": 210325,
+     "lemma2_only_L_S": 80012,
+     "alpha_predicted": 2.0,
+     "N_S / (X/(log X)^alpha)": 0.7137,
+     "share N_S/R": 0.72683,
+     "product of single-shift shares": 0.72683,
+     "share / product": 1.0
+    },
+    "{1,2}": {
+     "N_S": 18868,
+     "lemma2_only_L_S": 16813,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.2748,
+     "share N_S/R": 0.0652,
+     "product of single-shift shares": 0.05736,
+     "share / product": 1.137
+    },
+    "{1,3}": {
+     "N_S": 29171,
+     "lemma2_only_L_S": 29171,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4248,
+     "share N_S/R": 0.10081,
+     "product of single-shift shares": 0.05661,
+     "share / product": 1.781
+    },
+    "{1,4}": {
+     "N_S": 25462,
+     "lemma2_only_L_S": 16950,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.3708,
+     "share N_S/R": 0.08799,
+     "product of single-shift shares": 0.09539,
+     "share / product": 0.922
+    },
+    "{1,5}": {
+     "N_S": 16558,
+     "lemma2_only_L_S": 15936,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.2411,
+     "share N_S/R": 0.05722,
+     "product of single-shift shares": 0.04886,
+     "share / product": 1.171
+    },
+    "{1,6}": {
+     "N_S": 34824,
+     "lemma2_only_L_S": 28385,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5072,
+     "share N_S/R": 0.12034,
+     "product of single-shift shares": 0.09655,
+     "share / product": 1.246
+    },
+    "{1,7}": {
+     "N_S": 17864,
+     "lemma2_only_L_S": 14216,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.2602,
+     "share N_S/R": 0.06173,
+     "product of single-shift shares": 0.06911,
+     "share / product": 0.893
+    },
+    "{1,8}": {
+     "N_S": 35499,
+     "lemma2_only_L_S": 32629,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.517,
+     "share N_S/R": 0.12268,
+     "product of single-shift shares": 0.08512,
+     "share / product": 1.441
+    },
+    "{1,9}": {
+     "N_S": 20269,
+     "lemma2_only_L_S": 17164,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.2952,
+     "share N_S/R": 0.07004,
+     "product of single-shift shares": 0.05823,
+     "share / product": 1.203
+    },
+    "{1,10}": {
+     "N_S": 42136,
+     "lemma2_only_L_S": 17625,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.6136,
+     "share N_S/R": 0.14561,
+     "product of single-shift shares": 0.1362,
+     "share / product": 1.069
+    },
+    "{2,3}": {
+     "N_S": 27841,
+     "lemma2_only_L_S": 24778,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4055,
+     "share N_S/R": 0.09621,
+     "product of single-shift shares": 0.09247,
+     "share / product": 1.04
+    },
+    "{2,4}": {
+     "N_S": 44154,
+     "lemma2_only_L_S": 23534,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.643,
+     "share N_S/R": 0.15259,
+     "product of single-shift shares": 0.1558,
+     "share / product": 0.979
+    },
+    "{2,5}": {
+     "N_S": 24732,
+     "lemma2_only_L_S": 20384,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.3602,
+     "share N_S/R": 0.08547,
+     "product of single-shift shares": 0.0798,
+     "share / product": 1.071
+    },
+    "{2,6}": {
+     "N_S": 46390,
+     "lemma2_only_L_S": 29946,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.6756,
+     "share N_S/R": 0.16031,
+     "product of single-shift shares": 0.1577,
+     "share / product": 1.017
+    },
+    "{2,7}": {
+     "N_S": 33627,
+     "lemma2_only_L_S": 21600,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4897,
+     "share N_S/R": 0.11621,
+     "product of single-shift shares": 0.11288,
+     "share / product": 1.03
+    },
+    "{2,8}": {
+     "N_S": 40803,
+     "lemma2_only_L_S": 24662,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5942,
+     "share N_S/R": 0.14101,
+     "product of single-shift shares": 0.13903,
+     "share / product": 1.014
+    },
+    "{2,9}": {
+     "N_S": 31317,
+     "lemma2_only_L_S": 23964,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4561,
+     "share N_S/R": 0.10822,
+     "product of single-shift shares": 0.09511,
+     "share / product": 1.138
+    },
+    "{2,10}": {
+     "N_S": 62551,
+     "lemma2_only_L_S": 20646,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.911,
+     "share N_S/R": 0.21616,
+     "product of single-shift shares": 0.22247,
+     "share / product": 0.972
+    },
+    "{3,4}": {
+     "N_S": 41788,
+     "lemma2_only_L_S": 25624,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.6086,
+     "share N_S/R": 0.14441,
+     "product of single-shift shares": 0.15378,
+     "share / product": 0.939
+    },
+    "{3,5}": {
+     "N_S": 21344,
+     "lemma2_only_L_S": 20509,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.3108,
+     "share N_S/R": 0.07376,
+     "product of single-shift shares": 0.07877,
+     "share / product": 0.936
+    },
+    "{3,6}": {
+     "N_S": 56529,
+     "lemma2_only_L_S": 44899,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.8233,
+     "share N_S/R": 0.19535,
+     "product of single-shift shares": 0.15566,
+     "share / product": 1.255
+    },
+    "{3,7}": {
+     "N_S": 29004,
+     "lemma2_only_L_S": 21983,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4224,
+     "share N_S/R": 0.10023,
+     "product of single-shift shares": 0.11142,
+     "share / product": 0.9
+    },
+    "{3,8}": {
+     "N_S": 43058,
+     "lemma2_only_L_S": 31950,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.6271,
+     "share N_S/R": 0.1488,
+     "product of single-shift shares": 0.13723,
+     "share / product": 1.084
+    },
+    "{3,9}": {
+     "N_S": 27911,
+     "lemma2_only_L_S": 22390,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4065,
+     "share N_S/R": 0.09645,
+     "product of single-shift shares": 0.09388,
+     "share / product": 1.027
+    },
+    "{3,10}": {
+     "N_S": 68228,
+     "lemma2_only_L_S": 29616,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.9936,
+     "share N_S/R": 0.23578,
+     "product of single-shift shares": 0.21959,
+     "share / product": 1.074
+    },
+    "{4,5}": {
+     "N_S": 39762,
+     "lemma2_only_L_S": 22503,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5791,
+     "share N_S/R": 0.13741,
+     "product of single-shift shares": 0.13271,
+     "share / product": 1.035
+    },
+    "{4,6}": {
+     "N_S": 73449,
+     "lemma2_only_L_S": 29837,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.0697,
+     "share N_S/R": 0.25382,
+     "product of single-shift shares": 0.26225,
+     "share / product": 0.968
+    },
+    "{4,7}": {
+     "N_S": 53212,
+     "lemma2_only_L_S": 22223,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.775,
+     "share N_S/R": 0.18389,
+     "product of single-shift shares": 0.18772,
+     "share / product": 0.98
+    },
+    "{4,8}": {
+     "N_S": 67250,
+     "lemma2_only_L_S": 27250,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.9794,
+     "share N_S/R": 0.2324,
+     "product of single-shift shares": 0.23121,
+     "share / product": 1.005
+    },
+    "{4,9}": {
+     "N_S": 49084,
+     "lemma2_only_L_S": 23741,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.7148,
+     "share N_S/R": 0.16962,
+     "product of single-shift shares": 0.15817,
+     "share / product": 1.072
+    },
+    "{4,10}": {
+     "N_S": 106952,
+     "lemma2_only_L_S": 24906,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.5576,
+     "share N_S/R": 0.3696,
+     "product of single-shift shares": 0.36997,
+     "share / product": 0.999
+    },
+    "{5,6}": {
+     "N_S": 38990,
+     "lemma2_only_L_S": 25822,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5678,
+     "share N_S/R": 0.13474,
+     "product of single-shift shares": 0.13432,
+     "share / product": 1.003
+    },
+    "{5,7}": {
+     "N_S": 28356,
+     "lemma2_only_L_S": 18924,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.413,
+     "share N_S/R": 0.09799,
+     "product of single-shift shares": 0.09615,
+     "share / product": 1.019
+    },
+    "{5,8}": {
+     "N_S": 35965,
+     "lemma2_only_L_S": 24269,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.5238,
+     "share N_S/R": 0.12429,
+     "product of single-shift shares": 0.11843,
+     "share / product": 1.049
+    },
+    "{5,9}": {
+     "N_S": 23416,
+     "lemma2_only_L_S": 17780,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.341,
+     "share N_S/R": 0.08092,
+     "product of single-shift shares": 0.08101,
+     "share / product": 0.999
+    },
+    "{5,10}": {
+     "N_S": 52932,
+     "lemma2_only_L_S": 19496,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.7709,
+     "share N_S/R": 0.18292,
+     "product of single-shift shares": 0.18949,
+     "share / product": 0.965
+    },
+    "{6,7}": {
+     "N_S": 51766,
+     "lemma2_only_L_S": 25367,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.7539,
+     "share N_S/R": 0.17889,
+     "product of single-shift shares": 0.19,
+     "share / product": 0.942
+    },
+    "{6,8}": {
+     "N_S": 66149,
+     "lemma2_only_L_S": 30857,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.9634,
+     "share N_S/R": 0.2286,
+     "product of single-shift shares": 0.23403,
+     "share / product": 0.977
+    },
+    "{6,9}": {
+     "N_S": 44759,
+     "lemma2_only_L_S": 24747,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.6518,
+     "share N_S/R": 0.15468,
+     "product of single-shift shares": 0.16009,
+     "share / product": 0.966
+    },
+    "{6,10}": {
+     "N_S": 107516,
+     "lemma2_only_L_S": 27782,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.5658,
+     "share N_S/R": 0.37155,
+     "product of single-shift shares": 0.37448,
+     "share / product": 0.992
+    },
+    "{7,8}": {
+     "N_S": 49010,
+     "lemma2_only_L_S": 23166,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.7138,
+     "share N_S/R": 0.16937,
+     "product of single-shift shares": 0.16751,
+     "share / product": 1.011
+    },
+    "{7,9}": {
+     "N_S": 34143,
+     "lemma2_only_L_S": 19904,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.4972,
+     "share N_S/R": 0.11799,
+     "product of single-shift shares": 0.11459,
+     "share / product": 1.03
+    },
+    "{7,10}": {
+     "N_S": 76847,
+     "lemma2_only_L_S": 20890,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.1192,
+     "share N_S/R": 0.26556,
+     "product of single-shift shares": 0.26804,
+     "share / product": 0.991
+    },
+    "{8,9}": {
+     "N_S": 41432,
+     "lemma2_only_L_S": 22799,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.6034,
+     "share N_S/R": 0.14318,
+     "product of single-shift shares": 0.14115,
+     "share / product": 1.014
+    },
+    "{8,10}": {
+     "N_S": 96821,
+     "lemma2_only_L_S": 26271,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 1.41,
+     "share N_S/R": 0.33459,
+     "product of single-shift shares": 0.33015,
+     "share / product": 1.013
+    },
+    "{9,10}": {
+     "N_S": 63586,
+     "lemma2_only_L_S": 18745,
+     "alpha_predicted": 2.5,
+     "N_S / (X/(log X)^alpha)": 0.926,
+     "share N_S/R": 0.21974,
+     "product of single-shift shares": 0.22585,
+     "share / product": 0.973
+    }
+   }
+  }
+ ],
+ "runtime_seconds": 99.0,
+ "python": "3.14.0",
+ "sympy": "1.14.0",
+ "platform": "macOS-26.2-arm64-arm-64bit-Mach-O"
+}

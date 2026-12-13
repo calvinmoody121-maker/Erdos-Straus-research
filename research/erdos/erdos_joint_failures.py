@@ -38,8 +38,26 @@ DEFAULT_SETS = [(1,), (2,), (3,), (5,), (1, 2), (1, 3), (2, 3), (1, 2, 3),
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--limit", type=int, default=10**8)
+    parser.add_argument("--shifts", help="comma-separated shifts; count all subsets up to --max-set-size")
+    parser.add_argument("--max-set-size", type=int, default=2,
+                        help="largest subset size when --shifts is given (default: 2)")
     args = parser.parse_args()
-    sets = DEFAULT_SETS
+    if args.shifts is not None:
+        try:
+            requested_shifts = [int(value) for value in args.shifts.split(",")]
+        except ValueError:
+            parser.error("--shifts must be a comma-separated list of positive integers")
+        if not requested_shifts or any(s < 1 for s in requested_shifts):
+            parser.error("--shifts must contain positive integers")
+        if len(set(requested_shifts)) != len(requested_shifts):
+            parser.error("--shifts must not contain duplicates")
+        if args.max_set_size < 1:
+            parser.error("--max-set-size must be at least 1")
+        shifts_requested = sorted(requested_shifts)
+        sets = [combo for size in range(1, min(args.max_set_size, len(shifts_requested)) + 1)
+                for combo in combinations(shifts_requested, size)]
+    else:
+        sets = DEFAULT_SETS
     shifts = sorted({s for S in sets for s in S})
     start = 4 * max(shifts) + 4
     checkpoints = [10**k for k in range(5, 20) if 10**k < args.limit] + [args.limit]
@@ -92,8 +110,13 @@ def main() -> None:
             }
         out.append(entry)
 
+    command = "python3 research/erdos/erdos_joint_failures.py --limit %d" % args.limit
+    if args.shifts is not None:
+        command += " --shifts %s --max-set-size %d" % (args.shifts, args.max_set_size)
     print(json.dumps({
-        "command": "python3 research/erdos/erdos_joint_failures.py --limit %d" % args.limit,
+        "command": command,
+        "shifts": shifts,
+        "max_set_size": max(map(len, sets)),
         "primes_from": start,
         "rows": out,
         "runtime_seconds": round(time.perf_counter() - t0, 1),

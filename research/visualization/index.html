@@ -40,20 +40,20 @@
   html, body { margin: 0; height: 100%; background: var(--surface); color: var(--text);
     font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   body { display: flex; flex-direction: column; }
-  header { padding: 12px 18px 8px; border-bottom: 1px solid var(--border); }
-  header h1 { font-size: 18px; margin: 0 0 4px; }
-  header p { margin: 2px 0; max-width: 1100px; }
-  header .how { color: var(--text-2); font-size: 13px; }
+  header { padding: 10px 18px 7px; border-bottom: 1px solid var(--border); }
+  header h1 { font-size: 19px; margin: 0 0 3px; }
+  header p { margin: 2px 0; max-width: 1300px; }
+  header .how { color: var(--text-2); font-size: 12px; }
   .tabs { display: flex; gap: 6px; margin-top: 8px; }
   .tabs button { font: inherit; padding: 6px 14px; border: 1px solid var(--border); background: var(--surface-2);
     border-radius: 6px 6px 0 0; cursor: pointer; color: var(--text); }
   .tabs button[aria-selected="true"] { background: var(--surface); border-bottom-color: var(--surface); font-weight: 600;
     box-shadow: inset 0 3px 0 var(--link); }
-  main { flex: 1; display: flex; min-height: 0; }
+  main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(330px, 400px); min-height: 0; }
   #stage { position: relative; flex: 1; min-width: 0; overflow: hidden; background: #fbfbfa; }
   #stage canvas { display: block; }
   .overlay { position: absolute; inset: 0; pointer-events: none; }
-  aside { width: 400px; max-width: 45vw; border-left: 1px solid var(--border); overflow-y: auto; padding: 14px 16px; }
+  aside { min-width: 0; border-left: 1px solid var(--border); overflow-y: auto; padding: 14px 16px; }
   aside h2 { font-size: 17px; margin: 0 0 6px; }
   aside h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--text-2); margin: 16px 0 6px; }
   aside .stmt { background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; overflow-x: auto; }
@@ -65,8 +65,11 @@
   .btn { font: inherit; padding: 5px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-2); cursor: pointer; color: var(--text); }
   .btn.primary { background: var(--link); color: #fff; border-color: var(--link); }
   .statusline { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
-  .legend { position: absolute; left: 8px; right: 8px; bottom: 8px; background: rgba(255,255,255,.95); border: 1px solid var(--border);
-    border-radius: 8px; padding: 4px 10px; font-size: 11px; pointer-events: auto; display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; row-gap: 2px; }
+  .legend { position: absolute; left: 8px; bottom: 8px; max-width: min(620px, calc(100% - 16px)); max-height: 45%;
+    background: rgba(255,255,255,.97); border: 1px solid var(--border); border-radius: 8px;
+    font-size: 11px; pointer-events: auto; overflow: auto; }
+  .legend summary { cursor: pointer; padding: 6px 10px; font-weight: 600; }
+  .legend-content { display: flex; flex-wrap: wrap; align-items: center; column-gap: 14px; row-gap: 3px; padding: 4px 10px 8px; }
   .legend .row { display: inline-flex; align-items: center; gap: 5px; }
   .legend .ttl { font-weight: 600; }
   .legend .br { flex-basis: 100%; height: 0; }
@@ -90,16 +93,44 @@
   table.small { border-collapse: collapse; font-size: 12.5px; }
   table.small td, table.small th { padding: 2px 8px 2px 0; text-align: left; vertical-align: top; }
   .muted { color: var(--text-2); }
+  .proof-card { background: #f0f6ff; border: 1px solid #c9ddf5; border-radius: 8px; padding: 10px 12px; }
+  .proof-card p { margin: 0 0 7px; }
+  .proof-card p:last-child { margin-bottom: 0; }
+  .proof-card .provisional { color: #825500; }
+  .proof-method { line-height: 1.55; }
+  .statement-group[hidden], .statement-group li[hidden] { display: none; }
+  #node-search { width: 100%; margin: 4px 0 8px; padding: 7px 9px; border: 1px solid var(--border); border-radius: 6px; font: inherit; }
+  .statement-list { max-height: 38vh; overflow-y: auto; }
   .swatch { width: 12px; height: 12px; border-radius: 50%; display: inline-block; border: 1px solid #333; }
   select { font: inherit; padding: 3px 6px; }
   .sr { position: absolute; left: -9999px; }
+  @media (max-width: 900px) {
+    html, body { height: auto; min-height: 100%; }
+    body { min-height: 100vh; }
+    main { flex: none; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(380px, 56vh) auto; }
+    #stage { min-height: 0; }
+    aside { border-left: 0; border-top: 1px solid var(--border); overflow: visible; padding: 12px 16px; }
+    .statement-list { max-height: none; }
+    .legend { max-height: 38%; }
+  }
+  @media (max-width: 600px) {
+    header { padding: 9px 12px 6px; }
+    header h1 { font-size: 17px; }
+    header p { font-size: 12px; }
+    .tabs button { flex: 1; padding: 6px 8px; }
+    main { grid-template-rows: minmax(320px, 48vh) auto; }
+    .toolbar { right: 6px; top: 6px; gap: 4px; }
+    .btn { padding: 4px 7px; font-size: 12px; }
+    .legend { left: 6px; bottom: 6px; max-width: calc(100% - 12px); }
+    aside { padding: 11px 12px; }
+  }
 </style>
 </head>
 <body>
 <header>
   <h1>Erdős–Straus conjecture: how the pieces fit</h1>
   <p><b>The problem.</b> For every integer <i>n</i>&nbsp;&gt;&nbsp;2, can 4/<i>n</i> be written as 1/<i>x</i>&nbsp;+&nbsp;1/<i>y</i>&nbsp;+&nbsp;1/<i>z</i> with distinct positive integers <i>x</i>&nbsp;&lt;&nbsp;<i>y</i>&nbsp;&lt;&nbsp;<i>z</i>? This is open; it has been checked by computer for all <i>n</i>&nbsp;≤&nbsp;10<sup>18</sup>.</p>
-  <p class="how"><b>How to read this.</b> <b>1 · Proof map:</b> each shape is one statement, from the full conjecture (top) down to the cases still open; colour <i>and</i> shape give its status (legend at the bottom), and an arrow A&nbsp;→&nbsp;B reads “A reduces to / implies / uses / checks B”. Click a statement for its exact wording, source and section of <code>erdos_straus.md</code>. <b>2 · Residual primes:</b> one dot per prime the simple construction misses (<span id="npts">…</span> below <span id="plim">…</span>): right = larger <i>p</i>, up = shift needed, depth = (<i>p</i> mod 5, <i>p</i> mod 7). Drag to rotate, scroll to zoom, right-drag to pan.</p>
+  <p class="how"><b>Use the tabs</b> to switch between the proof map and residual-prime plot. Click a node or dot for details; use the side panel to open proof locations and sources. Drag to rotate, scroll to zoom, and right-drag to pan.</p>
   <div class="tabs" role="tablist">
     <button role="tab" id="tab-map" aria-selected="true">1 · Proof map</button>
     <button role="tab" id="tab-scatter" aria-selected="false">2 · Residual primes</button>
@@ -109,9 +140,15 @@
   <div id="stage">
     <div id="overlay-map" class="overlay"></div>
     <div id="overlay-scatter" class="overlay" style="display:none"></div>
-    <div id="legend-map" class="legend"></div>
-    <div id="legend-scatter" class="legend" style="display:none"></div>
-    <div class="toolbar"><button class="btn" id="reset">Reset view</button><button class="btn" id="toggle-labels">Hide labels</button></div>
+    <details id="legend-map" class="legend">
+      <summary>Map legend · status and arrows</summary>
+      <div id="legend-map-content" class="legend-content"></div>
+    </details>
+    <details id="legend-scatter" class="legend" style="display:none">
+      <summary>Plot legend · shifts and groups</summary>
+      <div id="legend-scatter-content" class="legend-content"></div>
+    </details>
+    <div class="toolbar"><button class="btn" id="reset">Reset view</button><button class="btn" id="toggle-labels">Show labels</button></div>
     <div id="tooltip"></div>
     <div id="fail"><b>The 3D view could not start.</b> <span id="fail-msg"></span><br>
       This page loads three.js and KaTeX from cdn.jsdelivr.net, so it needs an internet connection and a browser with WebGL.
@@ -135,7 +172,7 @@ import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer
              `scatter` (optional) is a filter key for view 2 (see FILTERS below).
    - EDGES:  [from, to, type, label]. Read "from → to". Types are in EDGE_TYPES.
    Typical updates: when a statement is reviewed, change its status 'unreviewed' → 'reviewed'
-   (still unreviewed: 'resform'; 'cor3' stays 'conditional' while it rests on the FHRSS preprint).
+   (still unreviewed: 'resform' and 'thm6'; 'cor3' stays 'conditional' while it rests on the FHRSS preprint).
    Status as of erdos_straus.md "Review status and credit (2026-12-13)", including the second referee report
    (review/review_theorem3_lemma3_theorem4.md).
    ===================================================================================== */
@@ -159,7 +196,7 @@ const THIS = ['This project (erdos_straus.md)', null];
 const NODES = [
   // ---------------- top: the problem, the claimed proof, the finite verification ----------------
   { id: 'conj', label: 'Erdős–Straus conjecture (all n > 2)', status: 'open', pos: [0, 15, 0], size: 1.5,
-    stmt: String.raw`For every integer $n>2$ there are distinct positive integers $x<y<z$ with $$\frac4n=\frac1x+\frac1y+\frac1z.$$`,
+    stmt: String.raw`For every integer $n>2$ there are distinct positive integers $x\lt y\lt z$ with $$\frac4n=\frac1x+\frac1y+\frac1z.$$`,
     notes: String.raw`Listed as open on Erdős Problem #242 (checked 2026-12-12). A finite check does not establish the universal statement.`,
     source: [['T. F. Bloom, Erdős Problem #242', 'https://www.erdosproblems.com/forum/thread/242']],
     section: 'statement-and-status' },
@@ -189,7 +226,7 @@ const NODES = [
              ['Discussed in Elsholtz & Tao, arXiv:1107.1010', 'https://arxiv.org/abs/1107.1010']],
     section: 'consequences-and-limits' },
   { id: 'p3', label: 'p ≡ 3 (mod 4)', status: 'known', pos: [-7, 5, 0],
-    stmt: String.raw`For a prime $p\equiv3\pmod4$, with $k=(p+1)/4$, $$\frac4p=\frac1k+\frac1{pk}=\frac1k+\frac1{pk+1}+\frac1{pk(pk+1)},$$ and $k<pk+1<pk(pk+1)$.`,
+    stmt: String.raw`For a prime $p\equiv3\pmod4$, with $k=(p+1)/4$, $$\frac4p=\frac1k+\frac1{pk}=\frac1k+\frac1{pk+1}+\frac1{pk(pk+1)},$$ and $k\lt pk+1\lt pk(pk+1)$.`,
     notes: String.raw`A classical identity; this case is settled.`,
     source: [['Classical identity, as stated in erdos_straus.md', null]],
     section: 'consequences-and-limits' },
@@ -198,7 +235,7 @@ const NODES = [
     notes: String.raw`Open as a whole, because the residual primes are open.`,
     source: [THIS], section: 'an-exact-construction' },
   { id: 'constr', label: 'Exact construction (q ≡ 2 mod 3)', status: 'reviewed', pos: [18, 6, 2],
-    stmt: String.raw`Let $p>3$ be prime with $p\equiv1\pmod4$, $a=\frac{p+3}4$, $A=pa$. If $A$ has a prime divisor $q\equiv2\pmod3$, then $$x=a,\qquad y=\frac{A+q}3,\qquad z=\frac{A+A^2/q}3$$ are integers with $x<y<z$ and $\frac4p=\frac1x+\frac1y+\frac1z$.`,
+    stmt: String.raw`Let $p>3$ be prime with $p\equiv1\pmod4$, $a=\frac{p+3}4$, $A=pa$. If $A$ has a prime divisor $q\equiv2\pmod3$, then $$x=a,\qquad y=\frac{A+q}3,\qquad z=\frac{A+A^2/q}3$$ are integers with $x\lt y\lt z$ and $\frac4p=\frac1x+\frac1y+\frac1z$.`,
     notes: String.raw`Proof: $\frac1y+\frac1z=\frac3A=\frac4p-\frac1a$. Proved in erdos_straus.md and covered by the 2026-12-12 audit of the note's earlier claims. literature_connections.md finds the sufficient direction in Ionascu–Wilson (Props 1.2–1.3, by congruences).`,
     source: [THIS, ['literature_connections.md (credit table)', LIT]],
     section: 'an-exact-construction' },
@@ -246,10 +283,15 @@ const NODES = [
     source: [['This project (erdos_straus.md, Next questions)', null]],
     section: 'next-questions' },
   { id: 'thm5', label: 'Theorem 5 · safe-prime shifts', status: 'reviewed', pos: [31, -6, -2],
-    stmt: String.raw`Let $p$ be a residual prime and $s\ge1$, and suppose $m=4s+3<p$ is a safe prime, $m=2r+1$ with $r$ prime. If $x=a+s$ has a prime factor that is a quadratic nonresidue modulo $m$, and $\Omega_m(x)\ge r$, then shift $s$ succeeds. Here $\Omega_m(x)=\sum v_q(x)$ over primes $q\mid x$ with $q\not\equiv\pm1\pmod m$.`,
+    stmt: String.raw`Let $p$ be a residual prime and $s\ge1$, and suppose $m=4s+3\lt p$ is a safe prime, $m=2r+1$ with $r$ prime. If $x=a+s$ has a prime factor that is a quadratic nonresidue modulo $m$, and $\Omega_m(x)\ge r$, then shift $s$ succeeds. Here $\Omega_m(x)=\sum v_q(x)$ over primes $q\mid x$ with $q\not\equiv\pm1\pmod m$.`,
     notes: String.raw`Safe-prime shifts: $s=1,2,5,11,14,20,26,\dots$ ($m=7,11,23,47,59,83,107,\dots$). <b>The safe-prime hypothesis is needed:</b> for $m=31$ ($r=15$ not prime) the statement fails at $p=11730913$, $x=2^{14}\cdot179$, and at $p=22740961$, $x=2^{14}\cdot347$ (shift 7 fails although $\Omega_{31}(x)=15$), because $2$ has order $5$ modulo $31$ (11 such failures below $10^8$). <b>Reviewed</b> (2026-12-13, review/review_theorem3_lemma3_theorem4.md): correct. Computed: no counterexample for $m=7,11,23,47,59,83,107$ over the 96&thinsp;724 residual primes in $[124,3\cdot10^7)$, $s\le30$; but <b>below $3\cdot10^7$ the hypothesis is met only for $m=7,11,23$</b>, so for $m\ge47$ that check is vacuous. The referee's independent program checked Theorem 5 to $10^8$, with the same finding. A Selberg–Delange count suggesting Lemma 2 is asymptotically the whole story for these shifts is a heuristic only.`,
     source: [THIS, ['erdos_safe_prime_check.py', '../erdos_safe_prime_check.py'], ['review/review_theorem3_lemma3_theorem4.md', '../review/review_theorem3_lemma3_theorem4.md']],
     section: 'safe-prime-shifts-many-prime-factors-suffice' },
+  { id: 'kneser', label: 'Kneser criterion · arbitrary shifts', status: 'reviewed', pos: [35, -8, 3],
+    stmt: String.raw`For residual $p$, $s\ge1$, $m=4s+3\lt p$, and $x=(p+m)/4$, let $K$ be the Jacobi kernel modulo $m$, choose a prime $q_0\mid x$ with $\left(\frac{q_0}{m}\right)=-1$, and form the product set $B$ of the factorization progressions $B_q\subset K$ specified in the proof. If $\sum_{q\mid x}(|B_qH|-|H|)\ge|K|-|H|$ for every proper subgroup $H\lt K$, then $B=K$ and shift $s$ succeeds. This is sufficient, not necessary.`,
+    notes: String.raw`The proof applies Kneser's addition theorem to the product set $B$ and then uses Lemma 1. It recovers Theorem 5 for safe-prime moduli. The independent review confirmed the proof and both $m=31$ examples; a standard-library checker tested $p<10^6$, $s\le20$ (85,765 nonresidue-factor cases). The finite check is not a proof. Dahan 2026b, Theorem 2.10, has a related Kneser quotient criterion for intersected blind sets; whether it contains this fixed-shift criterion is unestablished, so priority is <b>undetermined</b>. Failure of the inequality does not imply shift failure, and the criterion does not yet prove a density bound for non-tame shifts.`,
+    source: [THIS, DAHAN_B, ['review_kneser_shift.md', '../review/review_kneser_shift.md'], ['check_kneser_shift.py', '../review/check_kneser_shift.py']],
+    section: 'a-kneser-criterion-for-arbitrary-shifts' },
   // ---------------- lemmas ----------------
   { id: 'et', label: 'Elsholtz–Tao: counting solutions', status: 'known', pos: [-13, -10.5, -3],
     stmt: String.raw`Elsholtz and Tao study how many representations $\frac4n=\frac1x+\frac1y+\frac1z$ exist. Their §2 records the classical fact that $m/N$ is a sum of two unit fractions exactly when two divisors of $N$ have a sum divisible by $m$; they call a solution Type I if $p$ divides exactly one denominator and Type II if it divides two.`,
@@ -257,7 +299,7 @@ const NODES = [
     source: [['C. Elsholtz & T. Tao, J. Aust. Math. Soc. 94 (2013), 50–105; arXiv:1107.1010', 'https://arxiv.org/abs/1107.1010']],
     section: 'an-exact-criterion-for-a-fixed-shift' },
   { id: 'lem1', label: "Lemma 1 = Bradford's criterion", status: 'known', pos: [-3, -10.5, -3],
-    stmt: String.raw`Let $p$ be residual, $s\ge1$, $x=a+s$, $m=4s+3<p$, $D=px$. Then $4/p=1/x+1/y+1/z$ has a solution in integers $y<z$ with this $x$ if and only if $x^2$ has a divisor $t$ with $$t\equiv-x\pmod m\qquad\text{or}\qquad t\equiv-\tfrac14\equiv-(s+1)\pmod m.$$ First case: $d=pt$ (Type II, $p$ divides $y$ and $z$). Second case: $d=p^2t$ (Type I, $p$ divides exactly one). Then $y<z$ are $(D+d)/m$ and $(D+D^2/d)/m$, sorted.`,
+    stmt: String.raw`Let $p$ be residual, $s\ge1$, $x=a+s$, $m=4s+3\lt p$, $D=px$. Then $4/p=1/x+1/y+1/z$ has a solution in integers $y\lt z$ with this $x$ if and only if $x^2$ has a divisor $t$ with $$t\equiv-x\pmod m\qquad\text{or}\qquad t\equiv-\tfrac14\equiv-(s+1)\pmod m.$$ First case: $d=pt$ (Type II, $p$ divides $y$ and $z$). Second case: $d=p^2t$ (Type I, $p$ divides exactly one). Then $y\lt z$ are $(D+d)/m$ and $(D+D^2/d)/m$, sorted.`,
     notes: String.raw`Not new: Bradford's criterion for a fixed first denominator [Bradford 2024, Propositions 1–4]; Dahan states it as untwisted/twisted branches [Dahan 2026a, Thm 2.6 and Cor 2.7]. Restated in this project's notation with a short proof (using Lemma 0: $\gcd(D,m)=1$). It rests on the classical fact in Elsholtz–Tao §2.`,
     source: [['K. Bradford, “Elemental patterns from the Erdős Straus conjecture”, arXiv:2403.16047 (2024)', 'https://arxiv.org/abs/2403.16047'], DAHAN_A],
     section: 'an-exact-criterion-for-a-fixed-shift' },
@@ -307,6 +349,11 @@ const NODES = [
     notes: String.raw`<b>Item 1 is known</b>: Dahan 2026a, Prop 4.14 (v2); his counts below $10^4,\dots,10^7$ (84, 606, 4540, 35&thinsp;750) agree with ours. <b>Items 2–3 are ours</b> (not found stated; they follow from the same standard upper-bound sieve, using Theorems 1 and 2). <b>Reviewed</b> (2026-12-13, review/review_theorem3_lemma3_theorem4.md): correct with fixes (sieve theorem and hypotheses now written out in erdos_straus.md). Computed: ratios to the predicted orders are stable up to $10^8$ (about $0.23$, $0.18$, $0.43$).`,
     source: [THIS, DAHAN_A, ['erdos_density_counts.py', '../erdos_density_counts.py'], ['review/review_theorem3_lemma3_theorem4.md', '../review/review_theorem3_lemma3_theorem4.md']],
     section: 'density-upper-bounds-from-the-sieve' },
+  { id: 'thm6', label: 'Theorem 6 · joint-shift sieve bound', status: 'unreviewed', pos: [-2, -25, 0],
+    stmt: String.raw`Let $m_s=4s+3$. For finite $S$, let $N_S(X)$ count residual primes $p\le X$ with $m_s\lt p$ for every $s\in S$, at which every shift in $S$ fails; let $L_S(X)$ count those where each failure is forced by Lemma 2. Then $L_S(X)\ll_S X/(\log X)^{3/2+|S|/2}$. If every shift is tame ($s=3$ or $m_s$ is a safe prime), the same bound holds for $N_S(X)$. The implied constants depend effectively on $S$.`,
+    notes: String.raw`Part (a) is rediscovered in substance from Dahan 2026a, Theorem 4.3; part (b), which includes exponent failures for tame shifts, is apparently original. <b>Proof written; independent review pending.</b> Computation through $10^8$ for ten shift sets is consistent with the exponents but does not prove them.`,
+    source: [THIS, DAHAN_A, ['erdos_joint_failures.py', '../erdos_joint_failures.py'], ['claims_ledger.md', '../worklog/claims_ledger.md']],
+    section: 'a-general-law-for-several-shifts' },
   { id: 'cor3', label: 'Corollary 3: almost all succeed at s = 1', status: 'conditional', pos: [11, -20.5, 0], scatter: 'thm1fail',
     stmt: String.raw`Assume FHRSS 2025, Proposition 3.8 (an unrefereed preprint). Then the number of residual primes up to $X$ is $\asymp X/(\log X)^{3/2}$. Among them, the share for which shift $1$ fails is $O((\log X)^{-1/2})$, and the share for which shifts $1$ and $3$ both fail is $O((\log X)^{-1})$. In particular, almost all residual primes succeed at shift $1$.`,
     notes: String.raw`<b>Provisional; conditional on FHRSS 2025, Proposition 3.8.</b> Its parameter substitution and local condition are checked in the notes: $f=u^2+uv+v^2$, $D=-3$, $A=-3$, $B=4$, $\bar m=1$, and $2\mid AB$. FHRSS Lemma 4.1 supplies an admissible local pair. Since the genus of discriminant $-3$ has one class, Proposition 3.8 gives a lower bound for a subset of residual primes; this avoids their Theorem 3.9, whose bounded-exponent extension they say is not proved in the paper. The proof of Proposition 3.8 has not been independently audited, and this corollary is unreviewed. Divide Theorems 4.2 and 4.3 by the resulting lower bound for $R(X)$. Observed shift-1 failure share: $21.6\%$ below $10^5$, $20.0\%$ below $10^7$, $18.7\%$ below $10^8$ — consistent with a slow $(\log X)^{-1/2}$ decay.`,
@@ -328,6 +375,34 @@ const NODES = [
     source: [['D. Trybushnyi, arXiv:2611.14167 (v2 Dec 2026), not peer reviewed', 'https://arxiv.org/abs/2611.14167']],
     section: 'references' },
 ];
+
+const PROOF_DETAILS = {
+  primes: 'For composite n choose a prime q dividing n. If 4/q = 1/a + 1/b + 1/c, multiply all three denominators by n/q; the identity scales to 4/n and preserves positivity and distinctness. The case n = 4 is explicit.',
+  p3: 'Put k = (p+1)/4. First write 4/p = 1/k + 1/(pk), then split 1/(pk) as 1/(pk+1) + 1/(pk(pk+1)); the displayed inequalities order the denominators.',
+  constr: 'Set a = (p+3)/4 and A = pa. For q | A with q ≡ 2 (mod 3), choose y = (A+q)/3 and z = (A+A²/q)/3. Divisibility makes them integers, and 1/y + 1/z = 3/A = 4/p - 1/a; ordering and positivity are checked in the cited section.',
+  p5m8: 'When p ≡ 5 (mod 8), a = (p+3)/4 is even, so q = 2 divides A = pa and is 2 (mod 3). Apply the exact construction.',
+  p17: 'When p ≡ 17 (mod 24), p ≡ 2 (mod 3), so q = p divides A = pa and has the required residue. Apply the exact construction.',
+  s0: 'The two-unit-fraction identity gives (3y-D)(3z-D) = D² at shift 0. The fixed-shift criterion would require a divisor of a² congruent to 2 (mod 3), but every prime factor of a is 1 (mod 3), so every such divisor is 1 (mod 3).',
+  resform: 'Use the norm form U²+UV+V² in the Eisenstein integers: a positive integer prime to 3 is primitively represented exactly when its prime factors are 1 (mod 3). Substituting p = 4a-3 gives the residual-prime description and the required congruences.',
+  s1: 'Apply the fixed-shift divisor criterion with m = 7. The residual-prime hypotheses force the small divisor factors; reducing the possible divisors modulo 7 shows shift 1 succeeds exactly when (p+7)/4 has a prime factor that is a quadratic nonresidue mod 7.',
+  s2: 'Use the fixed-shift criterion with m = 11 and the forced factor 3 | (p+11)/4. Split the two solution types, apply the Jacobi obstruction, then use Cauchy–Davenport on the generated residue classes. The remaining cases are exactly alternatives (a) and (b) in the theorem.',
+  s3: 'Apply the fixed-shift criterion with m = 15; the residual hypotheses force 2 | (p+15)/4. The Jacobi obstruction and the possible divisor residues show that shift 3 succeeds exactly when a prime factor has Jacobi symbol -1 modulo 15.',
+  thm5: 'For m = 2r+1 with r prime, convert the prime factors of x into a subset of the additive group Z/rZ. The nonresidue and factor-count hypotheses let Cauchy–Davenport force a divisor in the target class; Lemma 1 then constructs y and z.',
+  kneser: 'Factor the Type I target as q₀b with b in the Jacobi kernel. Kneser’s addition theorem shows that if the subgroup-expansion inequalities hold for every proper subgroup, the product set B must be the whole kernel. Then b exists and Lemma 1 constructs the solution; the full proof is in the linked section.',
+  lem1: 'Rearrange 4/p - 1/x = m/D as (my-D)(mz-D) = D². Factoring D² gives the two divisor congruences (Type I and Type II); conversely, either admissible divisor produces integer denominators and the identity.',
+  lem2: 'Apply the Jacobi character to the divisor congruences in Lemma 1. If all prime factors of x have symbol +1, the required target has the wrong character in the relevant solution type, so success forces a prime factor with symbol -1.',
+  lem3: 'Every divisor residue generated by the prime factors of x lies in the subgroup G_x. Lemma 1 therefore forces one of its two target residues into G_x; for prime powers, the character kernel gives the stated reduction to Lemma 2.',
+  cor: 'Outside Mordell’s six residue classes, p is a quadratic nonresidue modulo 5 or modulo 7. The shift-3 criterion handles the former and the shift-1 criterion handles the latter.',
+  cor2: 'Combine the previous corollary with Theorem 3: being outside the Mordell classes is ruled out when the minimal shift exceeds 3, while the shift-2 criterion excludes p ≡ 7,10 (mod 11); residual primes also cannot be 8 (mod 11).',
+  thm4: 'Apply the upper-bound sieve to the quadratic-character restrictions from the shift criteria. The residual condition contributes sieve dimension 3/2; each additional independent character restriction contributes 1/2. The exact sieve hypotheses and effective-constant statements are written in this section.',
+  thm6: 'For each simultaneous-failure case, sieve primes avoiding the forbidden residues 0, -3, and -m_s. A character-obstruction failure adds one half to the sieve dimension. For safe-prime shifts, isolate the fewer than r_s exceptional prime divisors, sum over their products, and absorb the resulting log-log factor using the extra dimension. This gives the stated exponent; the full argument is in the linked section and remains unreviewed.',
+  cor3: 'Conditional deduction: FHRSS Proposition 3.8 gives R(X) ≫ X/(log X)^(3/2); Theorem 4.1 gives the matching upper bound. Dividing the reviewed bounds for N_{ {1} } and N_{ {1,3} } by R(X) gives the two stated failure proportions. The external proposition remains provisional here.',
+};
+const LOCAL_PROOF_STATUSES = new Set(['reviewed', 'unreviewed', 'rederived']);
+const missingProofDetails = NODES.filter((n) => LOCAL_PROOF_STATUSES.has(n.status) && !PROOF_DETAILS[n.id]);
+if (missingProofDetails.length) {
+  throw new Error('Missing proof sketches for: ' + missingProofDetails.map((n) => n.id).join(', '));
+}
 
 const EDGE_TYPES = {
   reduces:  { label: 'reduces to (enough to prove)', dash: null,        color: '#3a3a3a' },
@@ -370,6 +445,9 @@ const EDGES = [
   ['s4', 'lem3', 'uses', 'only exponent failures (prime-power m)'],
   ['thm5', 'lem1', 'uses', 'Type I target'],
   ['thm5', 's4', 'implies', 'partial: safe-prime m, Ω_m(x) ≥ r'],
+  ['kneser', 'lem1', 'uses', 'Type I target'],
+  ['kneser', 'thm5', 'implies', 'recovers safe-prime case'],
+  ['s4', 'kneser', 'uses', 'subgroup-sensitive sufficient test'],
   ['s1', 'cor', 'implies', 'p nonresidue mod 7'],
   ['s3', 'cor', 'implies', 'p nonresidue mod 5'],
   ['cor', 'mordell', 'relates', 'recovers its congruence half (residual p)'],
@@ -389,6 +467,9 @@ const EDGES = [
   ['unb', 'lem2', 'uses', 'heuristic'],
   ['thm4', 's1', 'uses', 'sieve condition from Theorem 1'],
   ['thm4', 's3', 'uses', 'sieve condition from Theorem 2'],
+  ['thm6', 'thm4', 'uses', 'joint version of the upper-bound sieve'],
+  ['thm6', 's2', 'uses', 'Theorem 3 for shift 2'],
+  ['thm6', 'thm5', 'uses', 'exponent-failure bound for safe-prime shifts'],
   ['thm4', 'cor3', 'implies', 'with the lower bound'],
   ['cor3', 'fhrss', 'uses', 'lower bound (conditional)'],
   ['cor3', 'resform', 'uses', 'residual primes as a shifted form'],
@@ -519,7 +600,7 @@ try {
 }
 const views = {};
 let active = 'map';
-let labelsOn = true;
+let labelsOn = false;
 
 if (renderer) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -608,10 +689,11 @@ function buildMap() {
     div.innerHTML = `${esc(n.label)}<br><span class="st">${statusIcon(n.status, 10)} ${esc(st.label)}</span>`;
     div.addEventListener('click', (e) => { e.stopPropagation(); selectNode(n.id); });
     const lab = new CSS2DObject(div);
+    lab.visible = false;
     lab.position.set(0, -r * 1.25, 0);
     lab.center.set(0.5, 0);
     mesh.add(lab);
-    n._mesh = mesh; n._label = div;
+    n._mesh = mesh; n._label = div; n._labelObject = lab;
   }
   // edges
   const up = new THREE.Vector3(0, 1, 0);
@@ -658,7 +740,7 @@ function buildMap() {
   v.meshes = meshes;
   v.edges = v.scene.children.filter((c) => c.userData && c.userData.mat);
   // legend
-  const lg = document.getElementById('legend-map');
+  const lg = document.getElementById('legend-map-content');
   lg.innerHTML = `<div class="ttl">Status (colour + shape)</div>` +
     Object.keys(STATUS).map((k) => `<div class="row">${statusIcon(k)} ${esc(STATUS[k].label)}</div>`).join('') +
     `<div class="br"></div><div class="ttl">Arrow A → B: A …</div>` +
@@ -678,6 +760,7 @@ function selectNode(id) {
       n._mesh.scale.setScalar(n.id === id ? 1.25 : 1);
       n._label.classList.toggle('sel', n.id === id);
       n._label.classList.toggle('dim', !on);
+      n._labelObject.visible = labelsOn && (!id || rel.has(n.id));
     }
     for (const g of v.edges) {
       const inc = id && (g.userData.from === id || g.userData.to === id);
@@ -695,6 +778,7 @@ function sourceHtml(n) {
 function renderNodePanel(n) {
   const st = STATUS[n.status];
   const out = EDGES.filter((e) => e[0] === n.id), inn = EDGES.filter((e) => e[1] === n.id);
+  const proof = PROOF_DETAILS[n.id];
   const conn = (list, dirOut) => list.map(([f, t, type, label]) => {
     const other = nodeById[dirOut ? t : f];
     const verb = EDGE_TYPES[type].label.split(' (')[0];
@@ -708,6 +792,10 @@ function renderNodePanel(n) {
     <h3>Statement</h3>
     <div class="stmt">${n.stmt}</div>
     <div class="notes">${n.notes.replace('%RESID%', residCount)}</div>
+    ${proof ? `<h3>Proof sketch</h3><div class="proof-card"><p>${esc(proof)}</p>
+      <p><b>Where:</b> <a href="${MD}#${n.section}" target="_blank" rel="noopener">erdos_straus.md · ${esc(n.section)} ↗</a></p>
+      ${n.status === 'conditional' ? '<p class="provisional"><b>Provisional:</b> depends on an external result whose proof has not been independently audited.</p>' : ''}
+    </div>` : ''}
     <h3>Source</h3><ul>${sourceHtml(n)}</ul>
     <p><a href="${MD}#${n.section}" target="_blank">Section in erdos_straus.md ↗</a>
       <span class="muted">(GitHub-style anchor <code>#${esc(n.section)}</code>)</span></p>
@@ -725,13 +813,27 @@ function renderMapOverview() {
   const groups = Object.keys(STATUS).map((k) => {
     const items = NODES.filter((n) => n.status === k);
     if (!items.length) return '';
-    return `<h3>${statusIcon(k)} ${esc(STATUS[k].label)} (${items.length})</h3><ul>` +
-      items.map((n) => `<li><button class="linklike" data-node="${n.id}">${esc(n.label)}</button></li>`).join('') + '</ul>';
+    return `<section class="statement-group"><h3>${statusIcon(k)} ${esc(STATUS[k].label)} (${items.length})</h3><ul>` +
+      items.map((n) => `<li data-label="${esc((n.label + ' ' + STATUS[n.status].label).toLowerCase())}"><button class="linklike" data-node="${n.id}">${esc(n.label)}</button></li>`).join('') + '</ul></section>';
   }).join('');
   panel.innerHTML = `<h2>Proof map</h2>
     <p>The spine runs top to bottom: the conjecture for all <i>n</i> reduces to primes; primes <i>p</i> ≡ 3 (mod 4) are classical; for <i>p</i> ≡ 1 (mod 4) an exact construction settles everything except the <b>residual primes</b>; for those we shift the first denominator to <i>x</i> = (<i>p</i>+3)/4 + <i>s</i> and ask which shift <i>s</i> works. Shifts 1, 2 and 3 now have exact criteria: Theorem 1 (known, Dahan), Theorem 2 and Theorem 3 (ours, both reviewed). Shifts ≥ 4 in general are open. At the bottom, sieve bounds (Theorem 4, reviewed) show shift failures are rare, and, modulo an unrefereed cited lower bound, almost all residual primes succeed at shift 1 (Corollary 3).</p>
-    <p class="muted">Nothing here proves the conjecture: the residual primes remain open, and “almost all” is not “all”. All statements, grouped by status (click one):</p>${groups}`;
+    <p class="muted">Nothing here proves the conjecture: the residual primes remain open, and “almost all” is not “all”. Search or select a statement to see its status, proof sketch, and location in the notes.</p>
+    <label for="node-search"><b>Find a statement</b></label><input id="node-search" type="search" placeholder="Search theorem, shift, or status">
+    <div class="statement-list">${groups}</div>`;
   panel.querySelectorAll('[data-node]').forEach((b) => (b.onclick = () => selectNode(b.dataset.node)));
+  panel.querySelector('#node-search').addEventListener('input', (event) => {
+    const query = event.target.value.trim().toLowerCase();
+    panel.querySelectorAll('.statement-group').forEach((group) => {
+      let matches = 0;
+      group.querySelectorAll('li[data-label]').forEach((item) => {
+        const visible = item.dataset.label.includes(query);
+        item.hidden = !visible;
+        if (visible) matches++;
+      });
+      group.hidden = matches === 0;
+    });
+  });
 }
 
 function renderPanel() {
@@ -878,7 +980,7 @@ function buildScatter() {
     (v.rings ||= []).push(ring);
   }
   // legend
-  const lg = document.getElementById('legend-scatter');
+  const lg = document.getElementById('legend-scatter-content');
   lg.innerHTML = `<div class="ttl">Colour = minimal shift (also the height)</div>` +
     SHIFT_BINS.map((b) => `<div class="row"><span class="swatch" style="background:${b.color}"></span> ${b.label}</div>`).join('') +
     `<div class="row"><svg width="14" height="14"><circle cx="7" cy="7" r="5" fill="none" stroke="#191919" stroke-width="2"/></svg> record prime (OEIS A400619)</div>
@@ -1009,6 +1111,7 @@ function switchTab(key) {
   document.getElementById('overlay-scatter').style.display = key === 'scatter' ? '' : 'none';
   document.getElementById('legend-map').style.display = key === 'map' ? '' : 'none';
   document.getElementById('legend-scatter').style.display = key === 'scatter' ? '' : 'none';
+  document.getElementById('toggle-labels').style.display = key === 'map' ? '' : 'none';
   for (const [k, v] of Object.entries(views)) v.controls.enabled = k === key;
   tooltip.style.display = 'none';
   renderPanel();
@@ -1023,8 +1126,6 @@ document.getElementById('reset').onclick = () => {
 document.getElementById('toggle-labels').onclick = (e) => {
   labelsOn = !labelsOn;
   e.target.textContent = labelsOn ? 'Hide labels' : 'Show labels';
-  document.getElementById('overlay-map').style.visibility = labelsOn ? '' : 'hidden';
-  document.getElementById('overlay-scatter').style.visibility = labelsOn ? '' : 'hidden';
   if (active === 'map') selectNode(selected.map);
 };
 
@@ -1064,10 +1165,6 @@ if (renderer) {
     else if (res !== null && res !== undefined) selectPoint(res);
   });
   animate();
-}
-if (DATA) {
-  document.getElementById('npts').textContent = fmt(DATA.count);
-  document.getElementById('plim').innerHTML = `10<sup>${Math.round(Math.log10(DATA.limit))}</sup>`;
 }
 renderPanel();
 // Deep links: index.html#scatter, #scatter=s4plus (a FILTERS key), #node=s1 (a NODES id).

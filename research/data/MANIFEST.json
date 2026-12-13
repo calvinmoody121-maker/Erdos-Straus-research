@@ -1,6 +1,6 @@
 {
  "note": "Hashes identify the exact files. 'reported_by_output' is what the output itself recorded when it was produced; the environment block below is the machine that wrote this manifest. Outputs written before 2026-12-13 do not all record their environment; rerun the command to regenerate them.",
- "git_commit": "a96feff49d0f1137024d74d51d84e0b43870fd2f",
+ "git_commit": "0db3027f26d855d305a65bb59879d33359c53af5",
  "git_working_tree_dirty": true,
  "environment": {
   "python": "3.14.0",
@@ -30,13 +30,28 @@
    "bytes": 10251,
    "command": "python3 research/erdos/erdos_joint_failures.py --limit 100000000",
    "script": "research/erdos/erdos_joint_failures.py",
-   "script_sha256": "3af271e4c1e34b7a9199f6ef81371b2fd98ad8dcdcf6aab8066fa1b995f9006f",
+   "script_sha256": "bed940bcd1a007e9a5cc2c3bdbd88736cd40b7d9096f07ca42754f5abf2c15b5",
    "reported_by_output": {
     "runtime_seconds": 67.8,
     "python": "3.14.0",
     "sympy": "1.14.0",
     "platform": "macOS-26.2-arm64-arm-64bit-Mach-O",
     "command": "python3 research/erdos/erdos_joint_failures.py --limit 100000000"
+   }
+  },
+  {
+   "output": "research/data/erdos_pair_failures_1e8.json",
+   "sha256": "2e300548a359e32f23e5b9bc762a2a48b60f8a63771847dbe08288a1487e9525",
+   "bytes": 54417,
+   "command": "python3 research/erdos/erdos_joint_failures.py --limit 100000000 --shifts 1,2,3,4,5,6,7,8,9,10 --max-set-size 2",
+   "script": "research/erdos/erdos_joint_failures.py",
+   "script_sha256": "bed940bcd1a007e9a5cc2c3bdbd88736cd40b7d9096f07ca42754f5abf2c15b5",
+   "reported_by_output": {
+    "runtime_seconds": 99.0,
+    "python": "3.14.0",
+    "sympy": "1.14.0",
+    "platform": "macOS-26.2-arm64-arm-64bit-Mach-O",
+    "command": "python3 research/erdos/erdos_joint_failures.py --limit 100000000 --shifts 1,2,3,4,5,6,7,8,9,10 --max-set-size 2"
    }
   },
   {
@@ -95,6 +110,35 @@
    "script_sha256": "d091363ab03c732c15ad97b1895b32daa431c4cfc19f7f513ac8f7ff321c466d",
    "reported_by_output": {
     "limit": 100000000
+   }
+  },
+  {
+   "output": "research/data/erdos_triple_failures_123_1e8.json",
+   "sha256": "e27ac07269f34b933f68d6ceae923ec90b7daa760987b5fda53a53aaf9f0a366",
+   "bytes": 7396,
+   "command": "python3 research/erdos/erdos_joint_failures.py --limit 100000000 --shifts 1,2,3 --max-set-size 3",
+   "script": "research/erdos/erdos_joint_failures.py",
+   "script_sha256": "bed940bcd1a007e9a5cc2c3bdbd88736cd40b7d9096f07ca42754f5abf2c15b5",
+   "reported_by_output": {
+    "runtime_seconds": 57.5,
+    "python": "3.14.0",
+    "sympy": "1.14.0",
+    "platform": "macOS-26.2-arm64-arm-64bit-Mach-O",
+    "command": "python3 research/erdos/erdos_joint_failures.py --limit 100000000 --shifts 1,2,3 --max-set-size 3"
+   }
+  },
+  {
+   "output": "research/review/data/check_kneser_shift_1e6.json",
+   "sha256": "e622708c5d2d86ba29f399841711a489185d9f05973a97ab04a6509a06bf07c9",
+   "bytes": 1755,
+   "command": "python3 research/review/check_kneser_shift.py --limit 1000000 --smax 20",
+   "script": "research/review/check_kneser_shift.py",
+   "script_sha256": "aba2ca2cb1e751aa2f6b864b714ce8a8996951a213450452a974c28f12e07d49",
+   "reported_by_output": {
+    "runtime_seconds": 1.48,
+    "python": "3.14.0",
+    "platform": "macOS-26.2-arm64-arm-64bit-Mach-O",
+    "command": "python3 research/review/check_kneser_shift.py --limit 1000000 --smax 20"
    }
   },
   {

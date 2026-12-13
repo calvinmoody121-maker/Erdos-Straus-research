@@ -317,7 +317,65 @@ Each such $t$ has first coordinate $1$. For each $q$ with $c_q\ne0$, the second 
 
 Theorem 5 confines the exponent failures of a safe-prime shift to $x$ with fewer than $r=2s+1$ prime factors outside $\pm1\pmod m$, counted with multiplicity. Integers with so few such factors are much rarer than those caught by Lemma 2: by the standard Selberg–Delange estimates, their count up to $X$ is $\ll X(\log\log X)^{r-1}(\log X)^{-1+2/(m-1)}$, against roughly $X(\log X)^{-1/2}$. We have not written this estimate out for our setting, so take it as a heuristic. Its meaning is that, for safe-prime shifts, Lemma 2 is asymptotically the whole story. The bound is far from sharp. Below $3\cdot10^7$ the largest $\Omega_m(x)$ of any failing $x$ with a nonresidue factor is $3$ for $m=11$ ($r=5$), $4$ for $m=23$ ($r=11$), and $11$ for $m=107$ ($r=53$).
 
-**The safe-prime hypothesis is needed.** For $m=31$, where $r=15$ is not prime, the same statement fails. At $p=11730913$, $x=2^{14}\cdot179$, where $179\equiv24$ is a nonresidue and $\Omega_{31}(x)=15$. At $p=22740961$, $x=2^{14}\cdot347$, with $347\equiv6$. In both cases shift $7$ fails. The reason is that $2$ has order $5$ modulo $31$, so even a large power of $2$ supplies only $5$ residues. For general prime $m$, the right count must weigh each prime by the subgroup it generates, as in Kneser's theorem. We have not worked this out.
+#### A Kneser criterion for arbitrary shifts
+
+The fixed-shift criterion (Lemma 1) is exact for every $s$. The following factorization test is a general sufficient condition for success; it is not a classification of failures.
+
+Let $p$ be residual, $s\ge1$, $m=4s+3<p$, $x=(p+m)/4$, and $\chi(q)=\left(\frac qm\right)$. Let $K=\{u\in(\mathbb Z/m)^*:\chi(u)=1\}$. This is an index-two subgroup: $m\equiv3\pmod4$ makes $\chi$ nonprincipal. Suppose $q_0\mid x$ is prime with $\chi(q_0)=-1$, and write $e_q=v_q(x)$. Define subsets of $K$ by
+
+$$
+B_{q_0}=\{q_0^{2j}:0\le j<e_{q_0}\},\qquad
+B_q=
+\begin{cases}
+\{q^{2j}:0\le j\le e_q\},&q\ne q_0,\ \chi(q)=-1,\\
+\{q^j:0\le j\le2e_q\},&\chi(q)=1.
+\end{cases}
+$$
+
+All residues here are modulo $m$. Let $B=\prod_{q\mid x}B_q$ be the product set in $K$.
+
+**Proposition (Kneser shift criterion).** If $B=K$, then shift $s$ succeeds by a Type I solution. In particular, it suffices that for every proper subgroup $H<K$,
+
+$$
+\sum_{q\mid x}\bigl(|B_qH|-|H|\bigr)\ge |K|-|H|,
+\tag{K}
+$$
+
+where $B_qH=\{bh:b\in B_q,\ h\in H\}$. This sufficient test may fail even when $B=K$; failure of (K) alone says nothing about whether the shift succeeds.
+
+Equivalently, let $(n_q,g_q)=(e_{q_0},q_0^2)$ for $q=q_0$, $(e_q+1,q^2)$ for another Jacobi-nonresidue factor, and $(2e_q+1,q)$ for a Jacobi-residue factor. Then (K) is
+
+$$
+\sum_{q\mid x}\left(\min\{n_q,\operatorname{ord}_{K/H}(g_qH)\}-1\right)
+\ge [K:H]-1
+\quad\text{for every proper }H<K.
+\tag{K'}
+$$
+
+*Proof.* The Type I target $T=-1/4$ has $\chi(T)=-1$, so $q_0^{-1}T\in K$. A product $b\in B$ corresponds to a divisor $t=q_0b\mid x^2$: the exponent of $q_0$ is odd, the exponents of the other Jacobi-nonresidue primes are even, and those of the Jacobi-residue primes are unrestricted. Thus if $B=K$, some such $t$ equals $T$ modulo $m$, and Lemma 1 gives a Type I solution.
+
+For (K), let $H$ be the stabilizer of the product set $B$. If $B\ne K$, then $H<K$. Kneser's addition theorem in the finite abelian group $K$ gives
+
+$$
+|B|\ge\sum_{q\mid x}|B_qH|-(\omega(x)-1)|H|
+=|H|+\sum_{q\mid x}(|B_qH|-|H|).
+$$
+
+Condition (K) would force $|B|\ge|K|$, a contradiction; hence (K) implies $B=K$. Each $B_q$ is a geometric progression of length $n_q$ and ratio $g_q$. Its image in $K/H$ has $\min\{n_q,\operatorname{ord}_{K/H}(g_qH)\}$ elements, giving (K'). $\square$
+
+**Relation to prior work.** Dahan's Theorem 2.10 applies a Kneser quotient criterion to intersections of blind sets over prime shifts. The present proposition concerns the factorization progressions for one fixed shift. These are related uses of Kneser, but we have not established that the formulations are equivalent or that this single-shift criterion appears in prior work. Priority for this formulation is therefore **undetermined**; see the comparison in [`literature_connections.md`](extra_info/literature_connections.md).
+
+When $m=2r+1$ is a safe prime, $K$ has prime order $r$, so (K') has only the trivial-subgroup check. For a factor $q\not\equiv\pm1\pmod m$, its image in $K$ has order $r$. In (K'), its contribution is at least $\min(e_q,r-1)$, except that the distinguished $q_0$ contributes at least $\min(e_{q_0},r)-1$; if $q_0\equiv-1\pmod m$, it contributes $0$ and is excluded from $\Omega_m$. Thus $\Omega_m(x)\ge r$ forces the sum in (K') to be at least $r-1$, recovering Theorem 5. For non-safe moduli, (K') makes the relevant subgroup orders explicit; it is a sufficient criterion, not a necessary condition for shift success.
+
+**Why $m=31$ fails the $\Omega_m$ threshold.** Here $K$ has order $15$, and $H=\langle2\rangle=\{1,2,4,8,16\}$ has order $5$ because $2$ has order $5$ modulo $31$. For $x=2^{14}q_0$ with $q_0=179$ or $347$, the distinguished factor has exponent one, so $B_{q_0}=\{1\}$; meanwhile $B_2=\{2^j:0\le j\le28\}=H$. Hence $B=H$, and (K) fails at this subgroup: its left side is $0$, while $|K|-|H|=10$. The full divisor residues of $x^2$ modulo $31$ are
+
+$$
+\{1,2,3,4,5,6,8,9,10,12,16,17,18,20,24\}.
+$$
+
+The Type I target is $23$ in both examples. The Type II target $-x$ is $19$ for $q_0=179$ and $28$ for $q_0=347$. All three targets are absent from the divisor-residue set, proving that both shifts fail despite $\Omega_{31}(x)=15$. The subgroup test identifies the obstruction, while the divisor-residue check—not failure of (K)—establishes failure.
+
+**The safe-prime hypothesis is needed for the $\Omega_m$ shortcut.** The $m=31$ examples show that merely requiring $\Omega_m(x)\ge(m-1)/2$ does not suffice when $(m-1)/2$ is composite. Criterion (K) replaces this count with checks against the subgroups generated by the prime-factor residue progressions.
 
 **Computational check.** [`erdos_safe_prime_check.py`](erdos/erdos_safe_prime_check.py) `--limit 30000000 --smax 30` tests every residual prime in $[124,3\cdot10^7)$ (96724 primes) at every shift $s\le30$ with $m$ prime. It finds no counterexample to Theorem 5 for the safe primes $m=7,11,23,47,59,83,107$. It also finds the two failures above for $m=31$. The test has content only for $m=7$, $11$, and $23$. In this range, no $x$ with a nonresidue factor has $\Omega_m(x)\ge r$ for $m\ge47$, so the hypothesis of Theorem 5 is never met there. The referee's independent program found the same to $10^8$, with 11 failures of the $m=31$ kind. Output: [`data/erdos_safe_prime_check_3e7.json`](data/erdos_safe_prime_check_3e7.json).
 
@@ -382,7 +440,7 @@ A route was found on 2026-12-13 (see [literature_connections.md](extra_info/lite
 
 The lower bound needed here follows already from Proposition 3.8 of Fuchs, Hsu, Rickards, Schindler and Stange (FHRSS 2025), in the proof of their Theorem 1.1. Proposition 3.8 counts primes for which $(p-A)/B$ is squarefree outside $\{2,3\}$ and primitively represented by a form in the genus of $f$. Use $f=u^2+uv+v^2$, $D=-3$, $A=-3$, $B=4$, and no progression restriction ($\bar m=1$). The hypotheses $\gcd(A,B)=1$, $\gcd(a,2D)=1$, and $2\mid AB$ hold. The local-admissibility condition is also met: their Lemma 4.1 has no exceptional case when $2\mid AB$. The form of discriminant $-3$ has class number one, so its genus consists only of $f$. The residual-prime/form equivalence above therefore shows that every prime counted by Proposition 3.8, apart from at most finitely many small primes, is residual. In particular, $R(X)\gg X/(\log X)^{3/2}$. This route does not use FHRSS Theorem 3.9, whose discussion says the bounded-exponent extension is not proved there. Dahan uses FHRSS Theorem 1.1 for discriminant $-7$ in his Theorem 4.15.
 
-> **Provisional — external proof check and independent review pending.** The application of FHRSS Proposition 3.8, including its local condition, has been checked. The preprint's proof of that proposition has not been independently audited, and Corollary 3 itself has not been independently reviewed.
+> **Provisional — external proof check and independent review pending.** The parameter substitution, local condition, and inclusion of the primes counted by FHRSS Proposition 3.8 among residual primes have been checked. The proposition's half-dimensional sieve proof has not been independently audited, and Corollary 3 itself has not been independently reviewed.
 
 **Corollary 3.** Assume [FHRSS 2025, Proposition 3.8], which appears in an unrefereed preprint. Then $R(X)\asymp X/(\log X)^{3/2}$, and
 
@@ -395,7 +453,7 @@ In particular, almost all residual primes succeed at shift $1$.
 
 *Proof.* The lower bound above and Theorem 4.1 give $R(X)\asymp X/(\log X)^{3/2}$. Divide Theorem 4.2 and Theorem 4.3 by this lower bound. $\square$
 
-**Status.** The substitution into Proposition 3.8 is $f=u^2+uv+v^2$, $D=-3$, $a=1$, $A=-3$, $B=4$, $\bar m=1$, and $\ell=0$. Thus $\gcd(a,2D)=1$, $\gcd(A,B)=1$, and $2\mid AB$; the congruence hypotheses for $\bar m$ are automatic. FHRSS Lemma 4.1 supplies the required local admissible pair in this case. The paper's proof of Proposition 3.8 has not been independently audited; the proof of Corollary 3 here is also unreviewed. So the corollary remains **provisional, conditional on the FHRSS preprint**. The predicted decay $(\log X)^{-1/2}$ fits the slow fall in the shift-1 failure share, from $21.6\%$ to $18.7\%$.
+**Status.** The substitution into Proposition 3.8 is $f=u^2+uv+v^2$, $D=-3$, $a=1$, $A=-3$, $B=4$, $\bar m=1$, and $\ell=1$. Thus $\gcd(a,2D)=1$, $\gcd(A,B)=1$, and $2\mid AB$; the congruence hypotheses for $\bar m$ are automatic. FHRSS Lemma 4.1 supplies the required local admissible pair in this case. The paper's proof of Proposition 3.8 has not been independently audited; the proof of Corollary 3 here is also unreviewed. So the corollary remains **provisional, conditional on the FHRSS preprint**. The predicted decay $(\log X)^{-1/2}$ fits the slow fall in the shift-1 failure share, from $21.6\%$ to $18.7\%$.
 
 ## A general law for several shifts
 
@@ -477,11 +535,13 @@ The fitted exponents follow $\tfrac32+\tfrac{|S|}2$ to within about $0.3$. Three
 
 It comes from small primes, which the sieve dimension ignores. For example, if $7\mid x_3$, then $a\equiv4\pmod7$, so $x_1=a+1\equiv5$, a nonresidue modulo $7$, and shift 1 succeeds by Theorem 1. Also $\left(\frac7{15}\right)=-1$, so shift 3 succeeds by Theorem 2. One small-prime event makes both shifts succeed together, so their failures are positively correlated. The prediction is a singular-series constant $C_S$ that is not multiplicative over shifts. We have not computed it.
 
+**Pairwise scan.** A separate run counts all 45 pairs among shifts $1$–$10$ for the 289372 residual primes below $10^8$. At that endpoint, the joint-failure share divided by the product of the two single-failure shares ranges from $0.893$ for $\{1,7\}$ to $1.781$ for $\{1,3\}$. This is a finite-range diagnostic, not evidence that the pairs are asymptotically independent. The all-pairs output is [`data/erdos_pair_failures_1e8.json`](data/erdos_pair_failures_1e8.json). A focused computation gives $N_{\{1,2,3\}}(10^8)=11250$ and a corresponding three-way ratio of $2.244$; see [`data/erdos_triple_failures_123_1e8.json`](data/erdos_triple_failures_123_1e8.json). These calculations do not establish the sieve exponent or a limiting correlation constant.
+
 **Conjecture A (heuristic).** For every finite set $S$ of shifts, $N_S(X)\asymp_SX/(\log X)^{3/2+|S|/2}$.
 
 Conjecture A would imply that no finite set of shifts covers every residual prime, so the minimal shift is unbounded, as the records suggest. It would also imply that the share of residual primes failing all of $S$ tends to $0$, like $(\log X)^{-|S|/2}$. A proof of the lower bound would need a lower-bound sieve for primes with several half-dimensional conditions at once. FHRSS Proposition 3.8 supplies the case $S=\varnothing$, conditional on its proof (Corollary 3). We do not know a method for $|S|\ge1$.
 
-**Not covered by Theorem 6(b).** Shifts that are not tame, such as $s=4$ ($m=19$), $s=7$ ($m=31$), and $s=10$ ($m=43$), still lack an exponent-failure bound. The $m=31$ counterexamples show that the count $\Omega_m$ alone is not enough there. A Kneser-type replacement for Theorem 5 would extend (b) to every shift.
+**Not covered by Theorem 6(b).** Shifts that are not tame, such as $s=4$ ($m=19$), $s=7$ ($m=31$), and $s=10$ ($m=43$), still lack an exponent-failure bound. The $m=31$ counterexamples show that the count $\Omega_m$ alone is not enough there. The Kneser criterion above supplies a subgroup-sensitive sufficient condition, but bounding the exceptional factorizations that fail it is still open; the criterion alone does not extend Theorem 6(b) to every shift.
 
 ## Counterexample: shifts 1 to 7 do not always suffice
 
@@ -590,9 +650,9 @@ In priority order:
 
 1. **Corollary 3.** Independently audit the proof of FHRSS Proposition 3.8 and review the deduction.
 2. **Review Theorem 6.**
-3. **Extend Theorem 6(b) to every shift.** This needs a Kneser-type bound on exponent failures for prime $m$ that are not safe primes. The $m=31$ examples show that $\Omega_m$ alone is not enough; the right count must weigh each prime by the subgroup it generates.
+3. **Extend Theorem 6(b) to every shift.** The Kneser criterion above reduces success to subgroup-sensitive factorization data, but it remains to bound the number of residual primes whose factorizations fail the test, especially for $m=19,31,43$.
 4. **Explain the correlations.** Compute the singular-series constants $C_S$ from local densities at small primes. The ratios to compare against are $1.78$ for $\{1,3\}$, $1.04$ for $\{2,3\}$, and $2.24$ for $\{1,2,3\}$.
-5. **One theorem for every shift.** Theorems 1–3 share a pattern: a small prime $\pi_s$ is forced to divide $x$ (2 for $s=1,3$; 3 for $s=2$), and its powers generate part of $(\mathbb Z/m_s)^*$. Is there a statement for general $s$ in terms of the subgroup that the forced small factors generate and the exponents available to them, with Theorems 1–3 as instances?
+5. **Exact exceptional shapes for general shifts.** The Kneser criterion is sufficient, not exact. Determine whether the exact Lemma 1 divisor test can be simplified to a bounded list of factorization shapes for each $s$, and whether shifts 1–3 arise from a parameterized theorem about forced small factors.
 6. **Lower bounds** in Conjecture A. These would prove that the minimal shift is unbounded.
 7. **Lean formalisation** of the chain definitions → Lemma 0 → Lemma 1 → Lemma 2 → Theorems 2 and 3, as verification rather than presentation.
 
